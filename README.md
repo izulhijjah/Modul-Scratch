@@ -27,7 +27,8 @@ Level 1 menawarkan pengenalan coding kepada siswa. Siswa akan belajar mengenal b
 
 ```text
 Modul-Scratch/
-├── index.html                 # Situs GitHub Pages (materi + simpan progres)
+├── index.html                 # Situs GitHub Pages (materi + login + simpan ke Google Sheets)
+├── google-apps-script.gs      # Backend Google Apps Script untuk Google Sheets
 ├── INSTRUCTIONS.md            # Panduan deploy & penggunaan
 ├── README.md                  # Daftar isi & ringkasan modul
 ├── panduan-mentor.md          # Panduan mengajar untuk mentor
@@ -78,6 +79,18 @@ Setelah menyelesaikan Level 1, siswa diharapkan mampu:
 2. Ikuti materi secara berurutan dari `01-intro` sampai `10-project`.
 3. Setiap materi memiliki bagian: **Tujuan Pembelajaran**, **Estimasi Waktu**, **Prasyarat**, **Materi**, **Aktivitas**, **Latihan**, **Latihan Literasi** (kuis pilihan ganda), **Praktek Langsung di Scratch**, dan **Checklist**.
 4. Gunakan [rubrik-penilaian.md](./10-project/rubrik-penilaian.md) untuk menilai proyek akhir.
+
+---
+
+## Situs GitHub Pages & Data Siswa
+
+`index.html` menyajikan seluruh modul dalam satu halaman. Data siswa dan progres belajar disimpan di **Google Sheets**:
+
+- **Register** — email belum terdaftar: isi email, nama, kelas, dan absen.
+- **Login** — email sudah terdaftar di Google Sheets: cukup masukkan email, progres otomatis dimuat.
+- Progres (checklist, jawaban kuis, catatan, rubrik) tersimpan otomatis ke Google Sheets.
+
+Langkah menyiapkan spreadsheet dan menghubungkannya ke `index.html` ada di [INSTRUCTIONS.md](./INSTRUCTIONS.md).
 
 ---
 

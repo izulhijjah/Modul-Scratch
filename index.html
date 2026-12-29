@@ -52,25 +52,7 @@
     gap: 10px;
     align-items: center;
   }
-  .student-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, .18);
-    border: 1px solid rgba(255, 255, 255, .35);
-    border-radius: 12px;
-    padding: 6px 10px;
-  }
-  .student-box label { font-size: .82rem; opacity: .95; white-space: nowrap; }
-  .student-box input {
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-size: .9rem;
-    width: 170px;
-    outline: none;
-    color: var(--text);
-  }
+  .header-tools[hidden] { display: none; }
   .btn {
     border: none;
     border-radius: 10px;
@@ -87,6 +69,90 @@
   .btn-ghost { background: rgba(255, 255, 255, .2); color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
   .btn-danger { background: #fee2e2; color: #b91c1c; }
   .btn-primary { background: var(--blue); color: #fff; }
+
+  /* Auth gate */
+  .auth-gate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff8c1a 0%, #ff6680 45%, #9966ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .auth-gate[hidden] { display: none; }
+  .auth-card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 28px 24px;
+  }
+  .auth-card h2 { margin: 0 0 4px; font-size: 1.4rem; }
+  .auth-card .auth-sub { color: var(--muted); font-size: .88rem; margin: 0 0 18px; }
+  .auth-tabs { display: flex; gap: 8px; background: #f1f5f9; border-radius: 12px; padding: 4px; margin-bottom: 18px; }
+  .auth-tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .auth-tab.active { background: #fff; color: #1d4ed8; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+  .auth-form { display: flex; flex-direction: column; gap: 12px; }
+  .auth-form[hidden] { display: none; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: .82rem; font-weight: 600; color: #374151; }
+  .field input {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: .92rem;
+    outline: none;
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .field input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(76, 151, 255, .18); }
+  .auth-msg { font-size: .85rem; padding: 9px 12px; border-radius: 9px; display: none; }
+  .auth-msg.show { display: block; }
+  .auth-msg.error { background: #fef2f2; color: #991b1b; }
+  .auth-msg.ok { background: #f0fdf4; color: #166534; }
+  .auth-msg.info { background: #eff6ff; color: #1d4ed8; }
+  .auth-submit { width: 100%; padding: 11px; font-size: .95rem; }
+  .auth-note { font-size: .78rem; color: var(--muted); margin-top: 14px; text-align: center; }
+
+  /* User chip */
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 12px;
+    padding: 6px 12px 6px 8px;
+  }
+  .user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    color: #7c3aed;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: .9rem;
+  }
+  .user-info { display: flex; flex-direction: column; line-height: 1.2; }
+  .user-info strong { font-size: .88rem; }
+  .user-info span { font-size: .74rem; opacity: .9; }
 
   .progress-wrap {
     max-width: 1180px;
@@ -435,15 +501,15 @@
       <h1>🧩 Modul Scratch Level 1</h1>
       <p>Belajar coding visual block secara sekuensial — untuk pemula</p>
     </div>
-    <div class="header-tools">
-      <div class="student-box">
-        <label for="studentName">Nama siswa</label>
-        <input id="studentName" type="text" placeholder="Tulis namamu..." autocomplete="off">
+    <div class="header-tools" id="userTools" hidden>
+      <div class="user-chip">
+        <span class="user-avatar" id="userAvatar">?</span>
+        <div class="user-info">
+          <strong id="userName">—</strong>
+          <span id="userMeta">—</span>
+        </div>
       </div>
-      <button class="btn btn-light" id="btnExport" title="Unduh data progres sebagai file JSON">⬇️ Ekspor Data</button>
-      <button class="btn btn-ghost" id="btnImport" title="Muat data progres dari file JSON">⬆️ Impor Data</button>
-      <input type="file" id="fileImport" accept="application/json,.json" hidden>
-      <button class="btn btn-ghost" id="btnReset" title="Hapus semua data tersimpan">🗑️ Reset</button>
+      <button class="btn btn-ghost" id="btnLogout" title="Keluar dari akun">Keluar</button>
     </div>
   </div>
   <div class="progress-wrap">
@@ -467,10 +533,54 @@
 </div>
 
 <footer>
-  Modul Scratch Level 1 · Data progres disimpan otomatis di browser ini (localStorage) ·
+  Modul Scratch Level 1 · Data progres disimpan di Google Sheets ·
   <a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch</a> ·
   <a href="https://code.org" target="_blank" rel="noopener">Code.org</a>
 </footer>
+
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <h2>🧩 Modul Scratch Level 1</h2>
+    <p class="auth-sub">Masuk dengan email yang sudah terdaftar, atau daftar jika belum.</p>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin">Login</button>
+      <button type="button" class="auth-tab" id="tabRegister">Register</button>
+    </div>
+
+    <div class="auth-msg" id="authMsg"></div>
+
+    <form class="auth-form" id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit" id="loginSubmit">Masuk</button>
+    </form>
+
+    <form class="auth-form" id="registerForm" hidden>
+      <div class="field">
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="regNama">Nama</label>
+        <input id="regNama" type="text" placeholder="Nama lengkap" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="regKelas">Kelas</label>
+        <input id="regKelas" type="text" placeholder="Contoh: 5A" required>
+      </div>
+      <div class="field">
+        <label for="regAbsen">Absen</label>
+        <input id="regAbsen" type="number" min="1" placeholder="Nomor absen" required>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit" id="registerSubmit">Daftar</button>
+    </form>
+
+    <p class="auth-note">Data siswa dan progres belajar tersimpan di Google Sheets.</p>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1277,10 +1387,56 @@
   };
 
   /* =========================================================
-     STATE & STORAGE
+     KONFIGURASI GOOGLE SHEETS
      ========================================================= */
-  const STORAGE_KEY = "modul-scratch-level1-v1";
+  // Tempel URL Web App Google Apps Script di sini (lihat INSTRUCTIONS.md).
+  const SHEETS_API_URL = "GANTI_DENGAN_URL_WEB_APP_ANDA";
+  const SESSION_KEY = "modul-scratch-session";
 
+  function apiConfigured() {
+    return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(SHEETS_API_URL);
+  }
+
+  function apiRequest(payload) {
+    if (!apiConfigured()) {
+      return Promise.reject(new Error("URL Google Sheets belum dikonfigurasi. Lihat INSTRUCTIONS.md."));
+    }
+    return fetch(SHEETS_API_URL, {
+      method: "POST",
+      // text/plain menghindari preflight CORS yang ditolak Apps Script
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("Gagal menghubungi Google Sheets (" + res.status + ")");
+      return res.json().catch(function () {
+        throw new Error("Respons Google Sheets tidak valid. Pastikan Web App di-deploy dengan akses \"Anyone\".");
+      });
+    }, function () {
+      throw new Error("Tidak dapat terhubung ke Google Sheets. Periksa koneksi internet.");
+    });
+  }
+
+  function apiGetStudent(email) {
+    return apiRequest({ action: "get", email: email });
+  }
+
+  function apiRegister(student) {
+    return apiRequest({
+      action: "register",
+      email: student.email,
+      nama: student.nama,
+      kelas: student.kelas,
+      absen: student.absen
+    });
+  }
+
+  function apiSaveProgress(email, data) {
+    return apiRequest({ action: "save", email: email, progress: data });
+  }
+
+  /* =========================================================
+     STATE
+     ========================================================= */
   function defaultState() {
     const progress = {};
     MODULES.forEach(function (m) {
@@ -1302,56 +1458,65 @@
     };
   }
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      const base = defaultState();
-      // Merge defensively so older/partial data still works
-      const state = {
-        studentName: typeof parsed.studentName === "string" ? parsed.studentName : "",
-        progress: base.progress,
-        rubric: base.rubric,
-        lastModule: parsed.lastModule || base.lastModule
-      };
-      if (parsed.progress && typeof parsed.progress === "object") {
-        MODULES.forEach(function (m) {
-          const p = parsed.progress[m.id];
-          if (!p) return;
-          state.progress[m.id] = {
-            exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
-            checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
-            practice: m.practice.map(function (_, i) { return !!(p.practice && p.practice[i]); }),
-            literacy: m.literacy.map(function (_, i) {
-              const v = p.literacy && p.literacy[i];
-              return (typeof v === "number" && v >= 0 && v < m.literacy[i].options.length) ? v : null;
-            }),
-            notes: typeof p.notes === "string" ? p.notes : ""
-          };
-        });
-      }
-      if (parsed.rubric && typeof parsed.rubric === "object") {
-        RUBRIC.forEach(function (r) {
-          const v = Number(parsed.rubric[r.key]);
-          state.rubric[r.key] = (v >= 1 && v <= 4) ? v : 0;
-        });
-      }
-      return state;
-    } catch (e) {
-      return defaultState();
+  function normalizeState(parsed) {
+    const base = defaultState();
+    const next = {
+      progress: base.progress,
+      rubric: base.rubric,
+      lastModule: (parsed && parsed.lastModule) || base.lastModule
+    };
+    if (parsed && parsed.progress && typeof parsed.progress === "object") {
+      MODULES.forEach(function (m) {
+        const p = parsed.progress[m.id];
+        if (!p) return;
+        next.progress[m.id] = {
+          exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
+          checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
+          practice: m.practice.map(function (_, i) { return !!(p.practice && p.practice[i]); }),
+          literacy: m.literacy.map(function (_, i) {
+            const v = p.literacy && p.literacy[i];
+            return (typeof v === "number" && v >= 0 && v < m.literacy[i].options.length) ? v : null;
+          }),
+          notes: typeof p.notes === "string" ? p.notes : ""
+        };
+      });
     }
+    if (parsed && parsed.rubric && typeof parsed.rubric === "object") {
+      RUBRIC.forEach(function (r) {
+        const v = Number(parsed.rubric[r.key]);
+        next.rubric[r.key] = (v >= 1 && v <= 4) ? v : 0;
+      });
+    }
+    return next;
   }
 
-  let state = loadState();
+  let state = defaultState();
+  let currentUser = null;
   let currentId = state.lastModule || MODULES[0].id;
 
+  let saveTimer = null;
+  let saving = false;
+  let pendingSave = false;
+
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {
-      showToast("Gagal menyimpan data (penyimpanan browser penuh?)");
-    }
+    if (!currentUser) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushState, 700);
+  }
+
+  function pushState() {
+    if (!currentUser) return;
+    if (saving) { pendingSave = true; return; }
+    saving = true;
+    pendingSave = false;
+    apiSaveProgress(currentUser.email, state)
+      .catch(function (err) {
+        showToast("Gagal menyimpan ke Google Sheets: " + err.message);
+      })
+      .then(function () {
+        saving = false;
+        if (pendingSave) pushState();
+      });
   }
 
   /* =========================================================
@@ -1543,7 +1708,7 @@
 
     html += '<h3 class="section-title">Catatan</h3>';
     html += '<textarea class="notes" id="notes" placeholder="Tulis catatan belajarmu di sini...">' + escapeHtml(p.notes) + '</textarea>';
-    html += '<div class="save-hint">💾 Catatan dan checklist tersimpan otomatis di browser ini.</div>';
+    html += '<div class="save-hint">💾 Catatan dan checklist tersimpan otomatis ke Google Sheets.</div>';
 
     if (m.rubric) {
       html += '<h3 class="section-title">Rubrik Penilaian Proyek</h3>';
@@ -1644,116 +1809,158 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+
   /* =========================================================
-     EXPORT / IMPORT / RESET
+     AUTH (LOGIN / REGISTER)
      ========================================================= */
-  function exportData() {
-    const payload = {
-      app: "modul-scratch-level1",
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      data: state
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const safeName = (state.studentName || "siswa").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase();
-    a.href = url;
-    a.download = "progres-scratch-" + safeName + ".json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("Data progres berhasil diekspor");
+  function setAuthMsg(text, type) {
+    const el = $("#authMsg");
+    el.textContent = text || "";
+    el.className = "auth-msg" + (text ? " show " + (type || "info") : "");
   }
 
-  function importData(file) {
-    const reader = new FileReader();
-    reader.onload = function () {
-      try {
-        const parsed = JSON.parse(reader.result);
-        const incoming = parsed && parsed.data ? parsed.data : parsed;
-        if (!incoming || typeof incoming !== "object") throw new Error("Format tidak valid");
-
-        const base = defaultState();
-        const next = {
-          studentName: typeof incoming.studentName === "string" ? incoming.studentName : "",
-          progress: base.progress,
-          rubric: base.rubric,
-          lastModule: incoming.lastModule || base.lastModule
-        };
-        if (incoming.progress && typeof incoming.progress === "object") {
-          MODULES.forEach(function (m) {
-            const p = incoming.progress[m.id];
-            if (!p) return;
-            next.progress[m.id] = {
-              exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
-              checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
-              practice: m.practice.map(function (_, i) { return !!(p.practice && p.practice[i]); }),
-              literacy: m.literacy.map(function (_, i) {
-                const v = p.literacy && p.literacy[i];
-                return (typeof v === "number" && v >= 0 && v < m.literacy[i].options.length) ? v : null;
-              }),
-              notes: typeof p.notes === "string" ? p.notes : ""
-            };
-          });
-        }
-        if (incoming.rubric && typeof incoming.rubric === "object") {
-          RUBRIC.forEach(function (r) {
-            const v = Number(incoming.rubric[r.key]);
-            next.rubric[r.key] = (v >= 1 && v <= 4) ? v : 0;
-          });
-        }
-        state = next;
-        saveState();
-        $("#studentName").value = state.studentName;
-        currentId = state.lastModule || MODULES[0].id;
-        renderNav();
-        renderModule(currentId);
-        renderProgress();
-        showToast("Data progres berhasil diimpor");
-      } catch (e) {
-        showToast("Gagal mengimpor: file tidak valid");
-      }
-    };
-    reader.readAsText(file);
+  function switchAuthTab(tab) {
+    const isLogin = tab === "login";
+    $("#tabLogin").classList.toggle("active", isLogin);
+    $("#tabRegister").classList.toggle("active", !isLogin);
+    $("#loginForm").hidden = !isLogin;
+    $("#registerForm").hidden = isLogin;
+    setAuthMsg("");
   }
 
-  function resetData() {
-    if (!confirm("Hapus semua data progres, catatan, dan nilai rubrik? Tindakan ini tidak dapat dibatalkan.")) return;
-    state = defaultState();
-    saveState();
-    $("#studentName").value = "";
-    currentId = MODULES[0].id;
+  function showAuthGate(tab) {
+    $("#authGate").hidden = false;
+    $("#userTools").hidden = true;
+    switchAuthTab(tab || "login");
+  }
+
+  function hideAuthGate() {
+    $("#authGate").hidden = true;
+    $("#userTools").hidden = false;
+  }
+
+  function renderUserChip() {
+    if (!currentUser) return;
+    const nama = currentUser.nama || currentUser.email;
+    $("#userName").textContent = nama;
+    $("#userMeta").textContent = "Kelas " + (currentUser.kelas || "-") + " · Absen " + (currentUser.absen || "-");
+    const initials = nama.trim().split(/\s+/).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+    $("#userAvatar").textContent = initials || "?";
+  }
+
+  function applySession(user, savedState) {
+    currentUser = user;
+    state = normalizeState(savedState);
+    currentId = state.lastModule || MODULES[0].id;
+    try { sessionStorage.setItem(SESSION_KEY, user.email); } catch (e) {}
+    hideAuthGate();
+    renderUserChip();
     renderNav();
-    renderModule(currentId);
     renderProgress();
-    showToast("Semua data telah direset");
+    renderModule(currentId);
+  }
+
+  function clearSession() {
+    currentUser = null;
+    state = defaultState();
+    currentId = MODULES[0].id;
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    showAuthGate("login");
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = $("#loginEmail").value.trim().toLowerCase();
+    if (!email) return;
+    const btn = $("#loginSubmit");
+    btn.disabled = true;
+    btn.textContent = "Memeriksa...";
+    setAuthMsg("");
+    apiGetStudent(email)
+      .then(function (res) {
+        if (!res || !res.found) {
+          switchAuthTab("register");
+          $("#regEmail").value = email;
+          setAuthMsg("Email belum terdaftar. Lengkapi data untuk mendaftar.", "info");
+          return;
+        }
+        applySession(res.student, res.progress);
+        showToast("Selamat datang, " + (res.student.nama || email) + "!");
+      })
+      .catch(function (err) {
+        setAuthMsg(err.message || "Gagal memeriksa email.", "error");
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Masuk";
+      });
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const email = $("#regEmail").value.trim().toLowerCase();
+    const nama = $("#regNama").value.trim();
+    const kelas = $("#regKelas").value.trim();
+    const absen = $("#regAbsen").value.trim();
+    if (!email || !nama || !kelas || !absen) {
+      setAuthMsg("Semua data wajib diisi.", "error");
+      return;
+    }
+    const btn = $("#registerSubmit");
+    btn.disabled = true;
+    btn.textContent = "Mendaftar...";
+    setAuthMsg("");
+    apiRegister({ email: email, nama: nama, kelas: kelas, absen: absen })
+      .then(function (res) {
+        if (!res || !res.ok) {
+          setAuthMsg((res && res.message) || "Pendaftaran gagal.", "error");
+          return;
+        }
+        applySession(res.student, res.progress);
+        showToast("Pendaftaran berhasil. Selamat belajar, " + nama + "!");
+      })
+      .catch(function (err) {
+        setAuthMsg(err.message || "Gagal mendaftar.", "error");
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Daftar";
+      });
+  }
+
+  function resumeSession() {
+    let email = "";
+    try { email = sessionStorage.getItem(SESSION_KEY) || ""; } catch (e) {}
+    if (!email) { showAuthGate("login"); return; }
+    showAuthGate("login");
+    setAuthMsg("Memuat data...", "info");
+    apiGetStudent(email)
+      .then(function (res) {
+        if (res && res.found) applySession(res.student, res.progress);
+        else clearSession();
+      })
+      .catch(function () {
+        clearSession();
+      });
   }
 
   /* =========================================================
      INIT
      ========================================================= */
   function init() {
-    const nameInput = $("#studentName");
-    nameInput.value = state.studentName || "";
-    nameInput.addEventListener("input", function () {
-      state.studentName = nameInput.value;
-      saveState();
+    $("#tabLogin").addEventListener("click", function () { switchAuthTab("login"); });
+    $("#tabRegister").addEventListener("click", function () { switchAuthTab("register"); });
+    $("#loginForm").addEventListener("submit", handleLogin);
+    $("#registerForm").addEventListener("submit", handleRegister);
+    $("#btnLogout").addEventListener("click", function () {
+      if (confirm("Keluar dari akun ini?")) clearSession();
     });
-
-    $("#btnExport").addEventListener("click", exportData);
-    $("#btnImport").addEventListener("click", function () { $("#fileImport").click(); });
-    $("#fileImport").addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (file) importData(file);
-      e.target.value = "";
-    });
-    $("#btnReset").addEventListener("click", resetData);
 
     renderNav();
     renderProgress();
     renderModule(currentId);
+    resumeSession();
   }
 
   init();
