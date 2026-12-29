@@ -41,6 +41,32 @@ Code.org adalah platform belajar coding yang menyediakan kursus interaktif untuk
 - [ ] Berhasil masuk ke akun Code.org.
 - [ ] Berhasil membuka kursus pengenalan.
 
+## Latihan Literasi
+
+1. Apa fungsi utama Code.org?
+   - a. Bermain game
+   - b. Belajar coding melalui kursus interaktif
+   - c. Mengedit foto
+   - d. Menonton video
+2. Mengapa siswa perlu email sebelum membuat akun Code.org?
+   - a. Agar bisa bermain game
+   - b. Email digunakan untuk mendaftar akun dan terhubung ke Google Classroom
+   - c. Email membuat komputer cepat
+   - d. Email adalah blok code
+3. Siapa yang memandu pembuatan email dan akun?
+   - a. Teman sekelas
+   - b. Mentor
+   - c. Tidak ada
+   - d. Kepala sekolah
+
+**Kunci Jawaban:** 1-b, 2-b, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Buka code.org dan buat akun Student dengan email dari Google Classroom.
+- [ ] Masuk ke kelas yang sudah disiapkan mentor.
+- [ ] Buka satu kursus pengenalan dan selesaikan level pertamanya.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menyebutkan fungsi Code.org.

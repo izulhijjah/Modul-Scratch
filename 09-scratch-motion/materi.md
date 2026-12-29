@@ -50,6 +50,32 @@ glide 1 secs to x: 100 y: 0
 - [ ] Menggerakkan Sprite dengan `move`.
 - [ ] Memindahkan Sprite ke posisi `x: 100 y: 0`.
 
+## Latihan Literasi
+
+1. Blok Motion berwarna...
+   - a. Biru
+   - b. Ungu
+   - c. Kuning
+   - d. Merah muda
+2. Blok untuk memindahkan Sprite ke posisi tertentu adalah...
+   - a. `say [Halo!]`
+   - b. `go to x: 0 y: 0`
+   - c. `switch costume`
+   - d. `when green flag clicked`
+3. Perbedaan `go to` dan `glide` adalah...
+   - a. `go to` langsung pindah, `glide` meluncur halus
+   - b. Sama saja
+   - c. `glide` menghapus sprite
+   - d. `go to` mengubah kostum
+
+**Kunci Jawaban:** 1-a, 2-b, 3-a
+
+## Praktek Langsung di Scratch
+
+- [ ] Gerakkan Sprite dengan `move 10 steps`.
+- [ ] Pindahkan Sprite ke `x: 100 y: 0` dengan `go to`.
+- [ ] Buat Sprite meluncur dari `x: -100 y: 0` ke `x: 100 y: 0` dengan `glide 1 secs`.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menggunakan blok Motion.

@@ -44,6 +44,32 @@ Jika urutannya dibalik, hasilnya tidak masuk akal.
 - [ ] Menyusun 4 langkah sederhana dalam urutan yang benar.
 - [ ] Menjelaskan mengapa urutan itu penting.
 
+## Latihan Literasi
+
+1. Apa itu sequencing?
+   - a. Urutan langkah yang dijalankan satu per satu dari atas ke bawah
+   - b. Menggambar karakter
+   - c. Menghapus blok
+   - d. Menambah sprite
+2. Bagaimana komputer menjalankan instruksi?
+   - a. Acak
+   - b. Sekuensial (berurutan)
+   - c. Sekaligus
+   - d. Dari bawah ke atas
+3. Contoh urutan yang benar untuk minum adalah...
+   - a. Minum → Isi air → Ambil gelas
+   - b. Ambil gelas → Isi air → Minum
+   - c. Isi air → Minum → Ambil gelas
+   - d. Ambil gelas → Minum → Isi air
+
+**Kunci Jawaban:** 1-a, 2-b, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Susun script: `when green flag clicked` → `say [Halo!] for 2 seconds` → `move 10 steps`.
+- [ ] Tukar urutan `say` dan `move`, jalankan, lalu catat perbedaannya.
+- [ ] Buat urutan 4 langkah: sprite bergerak, menyapa, bergerak lagi, menyapa lagi.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menjelaskan arti sekuensial.

@@ -45,6 +45,32 @@ Blok event berwarna **kuning**, misalnya:
 - [ ] Menyebutkan 3 contoh event.
 - [ ] Menemukan blok event di Scratch.
 
+## Latihan Literasi
+
+1. Apa itu event?
+   - a. Kejadian yang membuat komputer bereaksi terhadap input manusia
+   - b. Jenis sprite
+   - c. Warna blok
+   - d. Ukuran stage
+2. Blok event di Scratch berwarna...
+   - a. Biru
+   - b. Ungu
+   - c. Kuning
+   - d. Hijau
+3. Contoh event di Scratch adalah...
+   - a. `move 10 steps`
+   - b. `when green flag clicked`
+   - c. `say [Halo!]`
+   - d. `switch costume`
+
+**Kunci Jawaban:** 1-a, 2-c, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Buat script `when green flag clicked` → `say [Halo!]`.
+- [ ] Tambahkan script kedua: `when [space] key pressed` → `move 10 steps`.
+- [ ] Uji: klik Green Flag, lalu tekan spasi. Amati perbedaan reaksinya.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menjelaskan apa itu event.

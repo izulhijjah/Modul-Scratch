@@ -76,7 +76,7 @@ Setelah menyelesaikan Level 1, siswa diharapkan mampu:
 
 1. Baca [panduan-mentor.md](./panduan-mentor.md) sebelum mengajar.
 2. Ikuti materi secara berurutan dari `01-intro` sampai `10-project`.
-3. Setiap materi memiliki bagian: **Tujuan Pembelajaran**, **Estimasi Waktu**, **Prasyarat**, **Materi**, **Aktivitas**, **Latihan**, dan **Checklist**.
+3. Setiap materi memiliki bagian: **Tujuan Pembelajaran**, **Estimasi Waktu**, **Prasyarat**, **Materi**, **Aktivitas**, **Latihan**, **Latihan Literasi** (kuis pilihan ganda), **Praktek Langsung di Scratch**, dan **Checklist**.
 4. Gunakan [rubrik-penilaian.md](./10-project/rubrik-penilaian.md) untuk menilai proyek akhir.
 
 ---

@@ -48,6 +48,32 @@ say [Halo, namaku Kucing!] for 2 seconds
 - [ ] Membuat Sprite mengucapkan kalimat.
 - [ ] Mengganti kostum Sprite.
 
+## Latihan Literasi
+
+1. Blok Looks berwarna...
+   - a. Ungu
+   - b. Biru
+   - c. Kuning
+   - d. Hijau
+2. Blok untuk menampilkan balon kata adalah...
+   - a. `move 10 steps`
+   - b. `say [Hello!]`
+   - c. `when green flag clicked`
+   - d. `go to x: 0 y: 0`
+3. Perbedaan `say` dan `think` adalah...
+   - a. `say` menampilkan balon kata, `think` menampilkan balon pikiran
+   - b. Tidak ada perbedaan
+   - c. `think` menggerakkan sprite
+   - d. `say` menghapus sprite
+
+**Kunci Jawaban:** 1-a, 2-b, 3-a
+
+## Praktek Langsung di Scratch
+
+- [ ] Buat Sprite mengucapkan kalimat dengan `say ... for 2 seconds`.
+- [ ] Buat Sprite berpikir dengan `think ... for 2 seconds`.
+- [ ] Ganti kostum Sprite dengan `switch costume to ...`.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menggunakan blok `say`.

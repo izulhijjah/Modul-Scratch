@@ -43,6 +43,32 @@
 - [ ] Menambahkan 2 sprite ke proyek.
 - [ ] Mengubah kostum salah satu sprite.
 
+## Latihan Literasi
+
+1. Apa itu Sprite?
+   - a. Karakter atau objek dalam proyek Scratch
+   - b. Blok code
+   - c. Tombol jalankan
+   - d. Latar belakang
+2. Cara menambah Sprite adalah...
+   - a. Choose a Sprite, Paint, atau Upload
+   - b. Klik Stop Sign
+   - c. Tekan spasi
+   - d. Hapus blok
+3. Fungsi Costume adalah...
+   - a. Mengubah ukuran
+   - b. Mengganti tampilan Sprite
+   - c. Mengubah arah
+   - d. Menjalankan proyek
+
+**Kunci Jawaban:** 1-a, 2-a, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Tambahkan 2 Sprite berbeda ke proyek.
+- [ ] Ubah kostum salah satu Sprite.
+- [ ] Ubah ukuran dan arah hadap Sprite, lalu amati hasilnya.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menjelaskan apa itu Sprite.

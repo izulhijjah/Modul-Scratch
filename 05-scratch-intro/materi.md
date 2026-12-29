@@ -49,6 +49,32 @@ Scratch adalah bahasa pemrograman visual berbasis blok. Siswa menyusun blok code
 - [ ] Berhasil membuat akun Scratch.
 - [ ] Menyebutkan 4 bagian utama Scratch.
 
+## Latihan Literasi
+
+1. Apa itu Scratch?
+   - a. Bahasa pemrograman visual berbasis blok
+   - b. Aplikasi edit foto
+   - c. Browser internet
+   - d. Game
+2. Bagian Scratch yang menampilkan hasil proyek disebut...
+   - a. Scripts Area
+   - b. Stage
+   - c. Blocks Palette
+   - d. Sprite
+3. Tombol untuk menjalankan proyek adalah...
+   - a. Stop Sign
+   - b. Green Flag
+   - c. Join Scratch
+   - d. Paint
+
+**Kunci Jawaban:** 1-a, 2-b, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Buat akun Scratch di scratch.mit.edu.
+- [ ] Kenali tampilan Scratch: Stage, Sprite, Blocks Palette, Scripts Area.
+- [ ] Klik Green Flag dan Stop Sign untuk melihat cara kerjanya.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat menyebutkan fungsi Scratch.

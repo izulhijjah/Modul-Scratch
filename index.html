@@ -309,6 +309,41 @@
   .check-item.checked { background: #f0fdf4; border-color: #bbf7d0; }
   .check-item.checked span { text-decoration: line-through; color: #15803d; }
 
+  /* Quiz */
+  .quiz-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    background: #fff;
+  }
+  .quiz-q { margin: 0 0 10px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease;
+    color: var(--text);
+  }
+  .quiz-option:hover:not(:disabled) { background: #eef4ff; border-color: #bfdbfe; }
+  .quiz-option:disabled { cursor: default; opacity: .85; }
+  .quiz-option.correct { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 600; opacity: 1; }
+  .quiz-option.wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; opacity: 1; }
+  .quiz-feedback {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: .86rem;
+  }
+  .quiz-feedback.ok { background: #f0fdf4; color: #166534; }
+  .quiz-feedback.no { background: #fef2f2; color: #991b1b; }
+
   /* Notes */
   textarea.notes {
     width: 100%;
@@ -487,6 +522,31 @@
         "Siswa dapat menyebutkan fungsi Code.org.",
         "Siswa berhasil membuat akun Code.org.",
         "Siswa dapat masuk kembali ke akunnya."
+      ],
+      literacy: [
+        {
+          q: "Apa fungsi utama Code.org?",
+          options: ["Bermain game", "Belajar coding melalui kursus interaktif", "Mengedit foto", "Menonton video"],
+          answer: 1,
+          explain: "Code.org menyediakan kursus coding interaktif untuk pemula."
+        },
+        {
+          q: "Mengapa siswa perlu email sebelum membuat akun Code.org?",
+          options: ["Agar bisa bermain game", "Email digunakan untuk mendaftar akun dan terhubung ke Google Classroom", "Email membuat komputer cepat", "Email adalah blok code"],
+          answer: 1,
+          explain: "Email dipakai untuk pendaftaran akun dan terdaftar di Google Classroom."
+        },
+        {
+          q: "Siapa yang memandu pembuatan email dan akun?",
+          options: ["Teman sekelas", "Mentor", "Tidak ada", "Kepala sekolah"],
+          answer: 1,
+          explain: "Pembuatan email dan pendaftaran akun dipandu oleh mentor."
+        }
+      ],
+      practice: [
+        "Buka code.org dan buat akun Student dengan email dari Google Classroom.",
+        "Masuk ke kelas yang sudah disiapkan mentor.",
+        "Buka satu kursus pengenalan dan selesaikan level pertamanya."
       ]
     },
     {
@@ -529,6 +589,31 @@
       checklist: [
         "Siswa dapat melakukan drag & drop dengan benar.",
         "Siswa dapat meletakkan blok pada posisi yang tepat."
+      ],
+      literacy: [
+        {
+          q: "Apa itu drag & drop?",
+          options: ["Mengetik code", "Menekan, menahan, lalu menggeser objek ke tempat tujuan", "Menghapus file", "Menjalankan proyek"],
+          answer: 1,
+          explain: "Drag & drop adalah cara memindahkan objek dengan menekan, menahan, lalu menggesernya."
+        },
+        {
+          q: "Langkah pertama melakukan drag & drop adalah...",
+          options: ["Lepaskan blok", "Tekan dan tahan blok", "Klik Green Flag", "Hapus blok"],
+          answer: 1,
+          explain: "Mulailah dengan menekan dan menahan blok, lalu geser ke tujuan."
+        },
+        {
+          q: "Mengapa bentuk blok penting?",
+          options: ["Agar berwarna", "Blok yang cocok akan menyambung", "Agar lebih besar", "Tidak penting"],
+          answer: 1,
+          explain: "Bentuk blok yang saling cocok membuatnya bisa menyambung."
+        }
+      ],
+      practice: [
+        "Buka Scratch editor, seret blok when green flag clicked ke Scripts Area.",
+        "Seret blok say [Halo!] dan sambungkan di bawah blok event.",
+        "Jalankan dengan Green Flag, lalu pindahkan blok say ke atas dan amati perbedaannya."
       ]
     },
     {
@@ -569,6 +654,31 @@
       checklist: [
         "Siswa dapat menjelaskan arti sekuensial.",
         "Siswa dapat menyusun urutan instruksi dengan benar."
+      ],
+      literacy: [
+        {
+          q: "Apa itu sequencing?",
+          options: ["Urutan langkah yang dijalankan satu per satu dari atas ke bawah", "Menggambar karakter", "Menghapus blok", "Menambah sprite"],
+          answer: 0,
+          explain: "Sequencing adalah urutan langkah yang dijalankan satu per satu dari atas ke bawah."
+        },
+        {
+          q: "Bagaimana komputer menjalankan instruksi?",
+          options: ["Acak", "Sekuensial (berurutan)", "Sekaligus", "Dari bawah ke atas"],
+          answer: 1,
+          explain: "Komputer menjalankan instruksi secara sekuensial, satu per satu."
+        },
+        {
+          q: "Contoh urutan yang benar untuk minum adalah...",
+          options: ["Minum → Isi air → Ambil gelas", "Ambil gelas → Isi air → Minum", "Isi air → Minum → Ambil gelas", "Ambil gelas → Minum → Isi air"],
+          answer: 1,
+          explain: "Urutan yang benar: ambil gelas, isi air, lalu minum."
+        }
+      ],
+      practice: [
+        "Susun script: when green flag clicked → say [Halo!] for 2 seconds → move 10 steps.",
+        "Tukar urutan say dan move, jalankan, lalu catat perbedaannya.",
+        "Buat urutan 4 langkah: sprite bergerak, menyapa, bergerak lagi, menyapa lagi."
       ]
     },
     {
@@ -614,6 +724,31 @@
       checklist: [
         "Siswa dapat menjelaskan apa itu event.",
         "Siswa dapat menunjukkan blok event di Scratch."
+      ],
+      literacy: [
+        {
+          q: "Apa itu event?",
+          options: ["Kejadian yang membuat komputer bereaksi terhadap input manusia", "Jenis sprite", "Warna blok", "Ukuran stage"],
+          answer: 0,
+          explain: "Event adalah kejadian yang membuat komputer bereaksi terhadap input manusia."
+        },
+        {
+          q: "Blok event di Scratch berwarna...",
+          options: ["Biru", "Ungu", "Kuning", "Hijau"],
+          answer: 2,
+          explain: "Blok event berwarna kuning."
+        },
+        {
+          q: "Contoh event di Scratch adalah...",
+          options: ["move 10 steps", "when green flag clicked", "say [Halo!]", "switch costume"],
+          answer: 1,
+          explain: "when green flag clicked adalah blok event."
+        }
+      ],
+      practice: [
+        "Buat script when green flag clicked → say [Halo!].",
+        "Tambahkan script kedua: when [space] key pressed → move 10 steps.",
+        "Uji: klik Green Flag, lalu tekan spasi. Amati perbedaan reaksinya."
       ]
     },
     {
@@ -666,6 +801,31 @@
         "Siswa dapat menyebutkan fungsi Scratch.",
         "Siswa berhasil membuat akun Scratch.",
         "Siswa dapat menunjukkan bagian-bagian Scratch."
+      ],
+      literacy: [
+        {
+          q: "Apa itu Scratch?",
+          options: ["Bahasa pemrograman visual berbasis blok", "Aplikasi edit foto", "Browser internet", "Game"],
+          answer: 0,
+          explain: "Scratch adalah bahasa pemrograman visual berbasis blok."
+        },
+        {
+          q: "Bagian Scratch yang menampilkan hasil proyek disebut...",
+          options: ["Scripts Area", "Stage", "Blocks Palette", "Sprite"],
+          answer: 1,
+          explain: "Stage adalah tempat menampilkan hasil proyek."
+        },
+        {
+          q: "Tombol untuk menjalankan proyek adalah...",
+          options: ["Stop Sign", "Green Flag", "Join Scratch", "Paint"],
+          answer: 1,
+          explain: "Green Flag adalah tombol untuk menjalankan proyek."
+        }
+      ],
+      practice: [
+        "Buat akun Scratch di scratch.mit.edu.",
+        "Kenali tampilan Scratch: Stage, Sprite, Blocks Palette, Scripts Area.",
+        "Klik Green Flag dan Stop Sign untuk melihat cara kerjanya."
       ]
     },
     {
@@ -711,6 +871,31 @@
         "Siswa dapat menjelaskan apa itu Sprite.",
         "Siswa dapat menambahkan Sprite baru.",
         "Siswa dapat mengubah tampilan Sprite."
+      ],
+      literacy: [
+        {
+          q: "Apa itu Sprite?",
+          options: ["Karakter atau objek dalam proyek Scratch", "Blok code", "Tombol jalankan", "Latar belakang"],
+          answer: 0,
+          explain: "Sprite adalah karakter atau objek dalam proyek Scratch."
+        },
+        {
+          q: "Cara menambah Sprite adalah...",
+          options: ["Choose a Sprite, Paint, atau Upload", "Klik Stop Sign", "Tekan spasi", "Hapus blok"],
+          answer: 0,
+          explain: "Sprite dapat ditambah lewat Choose a Sprite, Paint, atau Upload."
+        },
+        {
+          q: "Fungsi Costume adalah...",
+          options: ["Mengubah ukuran", "Mengganti tampilan Sprite", "Mengubah arah", "Menjalankan proyek"],
+          answer: 1,
+          explain: "Costume digunakan untuk mengganti tampilan Sprite."
+        }
+      ],
+      practice: [
+        "Tambahkan 2 Sprite berbeda ke proyek.",
+        "Ubah kostum salah satu Sprite.",
+        "Ubah ukuran dan arah hadap Sprite, lalu amati hasilnya."
       ]
     },
     {
@@ -765,6 +950,31 @@
         "Siswa dapat meletakkan blok di Scripts Area.",
         "Siswa dapat menyambungkan blok dengan benar.",
         "Siswa dapat menjalankan script."
+      ],
+      literacy: [
+        {
+          q: "Tempat menyusun blok code disebut...",
+          options: ["Stage", "Scripts Area", "Blocks Palette", "Sprite"],
+          answer: 1,
+          explain: "Scripts Area adalah tempat menyusun blok code."
+        },
+        {
+          q: "Blok Motion berwarna...",
+          options: ["Biru", "Ungu", "Kuning", "Oranye"],
+          answer: 0,
+          explain: "Blok Motion berwarna biru."
+        },
+        {
+          q: "Langkah menjalankan script adalah...",
+          options: ["Klik Stop Sign", "Klik Green Flag", "Hapus blok", "Tutup browser"],
+          answer: 1,
+          explain: "Klik Green Flag untuk menjalankan script."
+        }
+      ],
+      practice: [
+        "Susun script when green flag clicked → say [Halo!] for 2 seconds.",
+        "Jalankan dengan Green Flag.",
+        "Ubah teks say menjadi namamu, lalu jalankan lagi."
       ]
     },
     {
@@ -813,6 +1023,31 @@
       checklist: [
         "Siswa dapat menggunakan blok say.",
         "Siswa dapat mengubah tampilan Sprite dengan blok Looks."
+      ],
+      literacy: [
+        {
+          q: "Blok Looks berwarna...",
+          options: ["Ungu", "Biru", "Kuning", "Hijau"],
+          answer: 0,
+          explain: "Blok Looks berwarna ungu."
+        },
+        {
+          q: "Blok untuk menampilkan balon kata adalah...",
+          options: ["move 10 steps", "say [Hello!]", "when green flag clicked", "go to x: 0 y: 0"],
+          answer: 1,
+          explain: "Blok say menampilkan balon kata."
+        },
+        {
+          q: "Perbedaan say dan think adalah...",
+          options: ["say menampilkan balon kata, think menampilkan balon pikiran", "Tidak ada perbedaan", "think menggerakkan sprite", "say menghapus sprite"],
+          answer: 0,
+          explain: "say menampilkan balon kata, sedangkan think menampilkan balon pikiran."
+        }
+      ],
+      practice: [
+        "Buat Sprite mengucapkan kalimat dengan say ... for 2 seconds.",
+        "Buat Sprite berpikir dengan think ... for 2 seconds.",
+        "Ganti kostum Sprite dengan switch costume to ..."
       ]
     },
     {
@@ -863,6 +1098,31 @@
       checklist: [
         "Siswa dapat menggunakan blok Motion.",
         "Siswa dapat memindahkan Sprite ke posisi tertentu."
+      ],
+      literacy: [
+        {
+          q: "Blok Motion berwarna...",
+          options: ["Biru", "Ungu", "Kuning", "Merah muda"],
+          answer: 0,
+          explain: "Blok Motion berwarna biru."
+        },
+        {
+          q: "Blok untuk memindahkan Sprite ke posisi tertentu adalah...",
+          options: ["say [Halo!]", "go to x: 0 y: 0", "switch costume", "when green flag clicked"],
+          answer: 1,
+          explain: "go to x: 0 y: 0 memindahkan Sprite ke posisi tertentu."
+        },
+        {
+          q: "Perbedaan go to dan glide adalah...",
+          options: ["go to langsung pindah, glide meluncur halus", "Sama saja", "glide menghapus sprite", "go to mengubah kostum"],
+          answer: 0,
+          explain: "go to langsung pindah, sedangkan glide meluncur dengan halus."
+        }
+      ],
+      practice: [
+        "Gerakkan Sprite dengan move 10 steps.",
+        "Pindahkan Sprite ke x: 100 y: 0 dengan go to.",
+        "Buat Sprite meluncur dari x: -100 y: 0 ke x: 100 y: 0 dengan glide 1 secs."
       ]
     },
     {
@@ -918,6 +1178,31 @@
         "Siswa dapat membuat proyek secara mandiri.",
         "Siswa dapat menjelaskan cara kerja proyeknya.",
         "Siswa dapat mempresentasikan proyeknya."
+      ],
+      literacy: [
+        {
+          q: "Berapa minimal Sprite dalam proyek Level 1?",
+          options: ["1", "2", "3", "5"],
+          answer: 1,
+          explain: "Proyek Level 1 minimal memiliki 2 Sprite."
+        },
+        {
+          q: "Blok yang wajib digunakan untuk memulai proyek adalah...",
+          options: ["when green flag clicked", "hide", "turn 15 degrees", "change size by 10"],
+          answer: 0,
+          explain: "Proyek dimulai dengan event when green flag clicked."
+        },
+        {
+          q: "Langkah terakhir pengerjaan proyek adalah...",
+          options: ["Presentasi", "Menambah sprite", "Menyusun blok", "Uji coba"],
+          answer: 0,
+          explain: "Setelah uji coba dan perbaikan, proyek dipresentasikan."
+        }
+      ],
+      practice: [
+        "Rancang ide cerita proyek dengan minimal 2 Sprite.",
+        "Susun script dengan event, Looks, dan Motion.",
+        "Uji dengan Green Flag, perbaiki, lalu presentasikan proyekmu."
       ],
       rubric: true
     }
@@ -1002,6 +1287,8 @@
       progress[m.id] = {
         exercises: m.exercises.map(function () { return false; }),
         checklist: m.checklist.map(function () { return false; }),
+        practice: m.practice.map(function () { return false; }),
+        literacy: m.literacy.map(function () { return null; }),
         notes: ""
       };
     });
@@ -1035,6 +1322,11 @@
           state.progress[m.id] = {
             exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
             checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
+            practice: m.practice.map(function (_, i) { return !!(p.practice && p.practice[i]); }),
+            literacy: m.literacy.map(function (_, i) {
+              const v = p.literacy && p.literacy[i];
+              return (typeof v === "number" && v >= 0 && v < m.literacy[i].options.length) ? v : null;
+            }),
             notes: typeof p.notes === "string" ? p.notes : ""
           };
         });
@@ -1097,7 +1389,9 @@
 
   function totalItems() {
     let total = 0;
-    MODULES.forEach(function (m) { total += m.exercises.length + m.checklist.length; });
+    MODULES.forEach(function (m) {
+      total += m.exercises.length + m.checklist.length + m.practice.length + m.literacy.length;
+    });
     return total;
   }
 
@@ -1107,6 +1401,8 @@
       const p = state.progress[m.id];
       if (!p) return;
       done += p.exercises.filter(Boolean).length + p.checklist.filter(Boolean).length;
+      done += p.practice.filter(Boolean).length;
+      done += p.literacy.filter(function (v) { return v !== null; }).length;
     });
     return done;
   }
@@ -1200,6 +1496,42 @@
     });
     html += '</ul>';
 
+    html += '<h3 class="section-title">Latihan Literasi</h3>';
+    html += '<p>Pilih satu jawaban yang paling tepat untuk setiap pertanyaan.</p>';
+    m.literacy.forEach(function (item, qi) {
+      const chosen = p.literacy[qi];
+      html += '<div class="quiz-item" data-quiz="' + qi + '">';
+      html += '<p class="quiz-q"><strong>' + (qi + 1) + '.</strong> ' + escapeHtml(item.q) + '</p>';
+      html += '<div class="quiz-options">';
+      item.options.forEach(function (opt, oi) {
+        const isChosen = chosen === oi;
+        const isCorrect = oi === item.answer;
+        let cls = "quiz-option";
+        if (chosen !== null) {
+          if (isCorrect) cls += " correct";
+          else if (isChosen) cls += " wrong";
+        }
+        html += '<button type="button" class="' + cls + '" data-quiz="' + qi + '" data-option="' + oi + '"' +
+          (chosen !== null ? " disabled" : "") + '>' + escapeHtml(opt) + '</button>';
+      });
+      html += '</div>';
+      if (chosen !== null) {
+        const ok = chosen === item.answer;
+        html += '<div class="quiz-feedback ' + (ok ? "ok" : "no") + '">' +
+          (ok ? "✅ Benar! " : "❌ Belum tepat. ") + escapeHtml(item.explain) + '</div>';
+      }
+      html += '</div>';
+    });
+
+    html += '<h3 class="section-title">Praktek Langsung di Scratch</h3><ul class="check-list">';
+    m.practice.forEach(function (pr, i) {
+      const checked = p.practice[i] ? " checked" : "";
+      html += '<li><label class="check-item' + checked + '">' +
+        '<input type="checkbox" data-kind="practice" data-index="' + i + '"' + (p.practice[i] ? " checked" : "") + '>' +
+        '<span>' + escapeHtml(pr) + '</span></label></li>';
+    });
+    html += '</ul>';
+
     html += '<h3 class="section-title">Checklist Pemahaman</h3><ul class="check-list">';
     m.checklist.forEach(function (c, i) {
       const checked = p.checklist[i] ? " checked" : "";
@@ -1277,6 +1609,17 @@
         updateRubricSummary();
       });
     });
+
+    $$(".quiz-option", content).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const qi = Number(btn.dataset.quiz);
+        const oi = Number(btn.dataset.option);
+        state.progress[m.id].literacy[qi] = oi;
+        saveState();
+        renderProgress();
+        renderModule(m.id);
+      });
+    });
   }
 
   function updateRubricSummary() {
@@ -1346,6 +1689,11 @@
             next.progress[m.id] = {
               exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
               checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
+              practice: m.practice.map(function (_, i) { return !!(p.practice && p.practice[i]); }),
+              literacy: m.literacy.map(function (_, i) {
+                const v = p.literacy && p.literacy[i];
+                return (typeof v === "number" && v >= 0 && v < m.literacy[i].options.length) ? v : null;
+              }),
               notes: typeof p.notes === "string" ? p.notes : ""
             };
           });

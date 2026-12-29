@@ -46,6 +46,32 @@ Buat sebuah proyek Scratch sederhana yang memenuhi kriteria berikut:
 - [ ] Proyek menggunakan event, Looks, dan Motion.
 - [ ] Proyek berjalan dengan benar saat Green Flag diklik.
 
+## Latihan Literasi
+
+1. Berapa minimal Sprite dalam proyek Level 1?
+   - a. 1
+   - b. 2
+   - c. 3
+   - d. 5
+2. Blok yang wajib digunakan untuk memulai proyek adalah...
+   - a. `when green flag clicked`
+   - b. `hide`
+   - c. `turn 15 degrees`
+   - d. `change size by 10`
+3. Langkah terakhir pengerjaan proyek adalah...
+   - a. Presentasi
+   - b. Menambah sprite
+   - c. Menyusun blok
+   - d. Uji coba
+
+**Kunci Jawaban:** 1-b, 2-a, 3-a
+
+## Praktek Langsung di Scratch
+
+- [ ] Rancang ide cerita proyek dengan minimal 2 Sprite.
+- [ ] Susun script dengan event, Looks, dan Motion.
+- [ ] Uji dengan Green Flag, perbaiki, lalu presentasikan proyekmu.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat membuat proyek secara mandiri.

@@ -41,6 +41,32 @@
 - [ ] Memindahkan minimal 3 blok ke area kerja.
 - [ ] Menyusun blok hingga membentuk urutan yang benar.
 
+## Latihan Literasi
+
+1. Apa itu drag & drop?
+   - a. Mengetik code
+   - b. Menekan, menahan, lalu menggeser objek ke tempat tujuan
+   - c. Menghapus file
+   - d. Menjalankan proyek
+2. Langkah pertama melakukan drag & drop adalah...
+   - a. Lepaskan blok
+   - b. Tekan dan tahan blok
+   - c. Klik Green Flag
+   - d. Hapus blok
+3. Mengapa bentuk blok penting?
+   - a. Agar berwarna
+   - b. Blok yang cocok akan menyambung
+   - c. Agar lebih besar
+   - d. Tidak penting
+
+**Kunci Jawaban:** 1-b, 2-b, 3-b
+
+## Praktek Langsung di Scratch
+
+- [ ] Buka Scratch editor, seret blok `when green flag clicked` ke Scripts Area.
+- [ ] Seret blok `say [Halo!]` dan sambungkan di bawah blok event.
+- [ ] Jalankan dengan Green Flag, lalu pindahkan blok `say` ke atas dan amati perbedaannya.
+
 ## Checklist Pemahaman
 
 - [ ] Siswa dapat melakukan drag & drop dengan benar.
