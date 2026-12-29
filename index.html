@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul Scratch Level 1 — Belajar Coding Visual Block</title>
+<style>
+  :root {
+    --orange: #ff8c1a;
+    --blue: #4c97ff;
+    --purple: #9966ff;
+    --green: #4cbf56;
+    --pink: #ff6680;
+    --yellow: #ffbf00;
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 4px 16px rgba(31, 41, 55, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    background: linear-gradient(120deg, #ff8c1a 0%, #ff6680 45%, #9966ff 100%);
+    color: #fff;
+    padding: 28px 24px 22px;
+  }
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand h1 { margin: 0; font-size: 1.7rem; letter-spacing: .2px; }
+  .brand p { margin: 4px 0 0; opacity: .92; font-size: .95rem; }
+  .header-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .student-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .18);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 12px;
+    padding: 6px 10px;
+  }
+  .student-box label { font-size: .82rem; opacity: .95; white-space: nowrap; }
+  .student-box input {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: .9rem;
+    width: 170px;
+    outline: none;
+    color: var(--text);
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    font-family: inherit;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+  .btn:active { transform: translateY(0); }
+  .btn-light { background: #fff; color: #7c3aed; }
+  .btn-ghost { background: rgba(255, 255, 255, .2); color: #fff; border: 1px solid rgba(255, 255, 255, .45); }
+  .btn-danger { background: #fee2e2; color: #b91c1c; }
+  .btn-primary { background: var(--blue); color: #fff; }
+
+  .progress-wrap {
+    max-width: 1180px;
+    margin: 16px auto 0;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: .82rem;
+    margin-bottom: 6px;
+    opacity: .95;
+  }
+  .progress-track {
+    height: 10px;
+    background: rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 999px;
+    transition: width .35s ease;
+  }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    max-width: 1180px;
+    margin: 24px auto 48px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* ---------- Sidebar ---------- */
+  aside {
+    position: sticky;
+    top: 16px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .nav-title {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 6px 8px 8px;
+    font-weight: 700;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .9rem;
+    color: var(--text);
+    transition: background .12s ease;
+  }
+  .nav-item:hover { background: #f1f5ff; }
+  .nav-item.active { background: #e8f0ff; color: #1d4ed8; font-weight: 700; }
+  .nav-num {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--blue);
+  }
+  .nav-item[data-color="orange"] .nav-num { background: var(--orange); }
+  .nav-item[data-color="pink"] .nav-num { background: var(--pink); }
+  .nav-item[data-color="purple"] .nav-num { background: var(--purple); }
+  .nav-item[data-color="green"] .nav-num { background: var(--green); }
+  .nav-item[data-color="yellow"] .nav-num { background: var(--yellow); color: #4b3a00; }
+  .nav-check {
+    margin-left: auto;
+    font-size: .8rem;
+    color: var(--green);
+    opacity: 0;
+    transition: opacity .15s ease;
+  }
+  .nav-item.done .nav-check { opacity: 1; }
+  .nav-divider { height: 1px; background: var(--border); margin: 10px 6px; }
+
+  /* ---------- Main ---------- */
+  main { min-width: 0; }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  .module-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef4ff;
+    color: #1d4ed8;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: .78rem;
+    font-weight: 700;
+  }
+  .badge.time { background: #fff4e5; color: #b45309; }
+  h2.module-title { margin: 0; font-size: 1.55rem; }
+  .module-desc { color: var(--muted); margin: 6px 0 0; }
+
+  h3.section-title {
+    font-size: 1.05rem;
+    margin: 26px 0 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--orange);
+  }
+  h4 { margin: 18px 0 6px; font-size: .98rem; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code {
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: .88em;
+    font-family: "Cascadia Code", Consolas, monospace;
+    color: #be185d;
+  }
+  blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    background: #fff8e6;
+    border-left: 4px solid var(--yellow);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: .9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f8fafc; font-weight: 700; }
+  tr:nth-child(even) td { background: #fcfdff; }
+
+  /* Scratch-like block chips */
+  .block {
+    display: inline-block;
+    color: #fff;
+    font-weight: 600;
+    font-size: .85rem;
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 3px 4px 3px 0;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+  }
+  .block.events { background: #ffbf00; color: #4b3a00; }
+  .block.looks { background: #9966ff; }
+  .block.motion { background: #4c97ff; }
+  .block.control { background: #ffab19; }
+  .block.sound { background: #cf63cf; }
+  .script-demo {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .script-demo .block { display: block; width: fit-content; margin: 4px 0; }
+
+  /* Checklist */
+  .check-list { list-style: none; padding: 0; margin: 10px 0; }
+  .check-list li { margin: 6px 0; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease;
+    background: #fff;
+  }
+  .check-item:hover { background: #f8fafc; }
+  .check-item input {
+    margin-top: 3px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  .check-item.checked { background: #f0fdf4; border-color: #bbf7d0; }
+  .check-item.checked span { text-decoration: line-through; color: #15803d; }
+
+  /* Notes */
+  textarea.notes {
+    width: 100%;
+    min-height: 110px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: .92rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  textarea.notes:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(76, 151, 255, .18);
+  }
+  .save-hint { font-size: .78rem; color: var(--muted); margin-top: 6px; }
+
+  /* Rubric */
+  .rubric-table select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: .85rem;
+    background: #fff;
+  }
+  .rubric-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: #f0f7ff;
+    border-radius: 12px;
+  }
+  .rubric-summary strong { font-size: 1.15rem; color: #1d4ed8; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+    padding: 0 20px 32px;
+  }
+  footer a { color: var(--blue); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f2937;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: .86rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: static; max-height: none; }
+    .card { padding: 20px 18px; }
+    .student-box input { width: 130px; }
+  }
+
+  @media print {
+    header, aside, .header-tools, .save-hint, footer { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🧩 Modul Scratch Level 1</h1>
+      <p>Belajar coding visual block secara sekuensial — untuk pemula</p>
+    </div>
+    <div class="header-tools">
+      <div class="student-box">
+        <label for="studentName">Nama siswa</label>
+        <input id="studentName" type="text" placeholder="Tulis namamu..." autocomplete="off">
+      </div>
+      <button class="btn btn-light" id="btnExport" title="Unduh data progres sebagai file JSON">⬇️ Ekspor Data</button>
+      <button class="btn btn-ghost" id="btnImport" title="Muat data progres dari file JSON">⬆️ Impor Data</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      <button class="btn btn-ghost" id="btnReset" title="Hapus semua data tersimpan">🗑️ Reset</button>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Progres belajar</span>
+      <span id="progressText">0 / 0 selesai</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="nav-title">Daftar Materi</div>
+    <nav id="nav"></nav>
+    <div class="nav-divider"></div>
+    <div class="nav-title">Panduan</div>
+    <nav id="navExtra"></nav>
+  </aside>
+  <main id="content"></main>
+</div>
+
+<footer>
+  Modul Scratch Level 1 · Data progres disimpan otomatis di browser ini (localStorage) ·
+  <a href="https://scratch.mit.edu" target="_blank" rel="noopener">Scratch</a> ·
+  <a href="https://code.org" target="_blank" rel="noopener">Code.org</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     DATA MODUL
+     ========================================================= */
+  const MODULES = [
+    {
+      id: "intro",
+      num: "01",
+      color: "orange",
+      title: "Intro",
+      short: "Pengenalan Code.org & akun",
+      duration: "30 menit",
+      desc: "Pengenalan platform Code.org kepada siswa. Siswa akan dipandu membuat akun di Code.org. Sebelumnya siswa memerlukan email yang mana akan didaftarkan di Google Classroom. Pembuatan email juga akan dipandu oleh mentor kami.",
+      prerequisite: "Siswa memiliki email yang terdaftar di Google Classroom.",
+      objectives: [
+        "Mengenal platform Code.org.",
+        "Membuat akun Code.org dengan pendampingan mentor.",
+        "Memahami pentingnya email dan Google Classroom."
+      ],
+      materi: `
+        <h4>Apa itu Code.org?</h4>
+        <p>Code.org adalah platform belajar coding yang menyediakan kursus interaktif untuk pemula. Di Code.org, siswa belajar coding melalui permainan dan teka-teki visual.</p>
+        <h4>Membuat Akun Code.org</h4>
+        <ol>
+          <li>Buka <a href="https://code.org" target="_blank" rel="noopener">https://code.org</a>.</li>
+          <li>Pilih <strong>Sign in</strong> / <strong>Masuk</strong>.</li>
+          <li>Pilih <strong>Student</strong> lalu daftar menggunakan email yang sudah terdaftar di Google Classroom.</li>
+          <li>Ikuti langkah pendaftaran hingga selesai.</li>
+          <li>Masuk ke kelas yang sudah disiapkan mentor.</li>
+        </ol>
+        <blockquote><strong>Catatan:</strong> Pembuatan email dan pendaftaran akun akan dipandu oleh mentor.</blockquote>
+      `,
+      activities: [
+        "Mentor memperkenalkan Code.org dan menunjukkan tampilan kursus.",
+        "Siswa membuat akun Code.org satu per satu dengan pendampingan.",
+        "Siswa mencoba membuka satu kursus pengenalan."
+      ],
+      exercises: [
+        "Berhasil masuk ke akun Code.org.",
+        "Berhasil membuka kursus pengenalan."
+      ],
+      checklist: [
+        "Siswa dapat menyebutkan fungsi Code.org.",
+        "Siswa berhasil membuat akun Code.org.",
+        "Siswa dapat masuk kembali ke akunnya."
+      ]
+    },
+    {
+      id: "drag-drop",
+      num: "02",
+      color: "pink",
+      title: "Drag & Drop",
+      short: "Memindahkan blok code",
+      duration: "30 menit",
+      desc: "Siswa diajarkan bagaimana meletakkan blok code.",
+      prerequisite: "Sudah menyelesaikan 01 — Intro.",
+      objectives: [
+        "Memahami cara memindahkan blok code dengan drag & drop.",
+        "Meletakkan blok code pada tempat yang benar."
+      ],
+      materi: `
+        <h4>Apa itu Drag &amp; Drop?</h4>
+        <p><strong>Drag &amp; drop</strong> adalah cara memindahkan objek dengan menekan, menahan, lalu menggesernya ke tempat tujuan. Di coding visual, blok code dipindahkan dengan cara ini.</p>
+        <h4>Cara Melakukan Drag &amp; Drop</h4>
+        <ol>
+          <li><strong>Tekan dan tahan</strong> blok code dengan mouse atau jari.</li>
+          <li><strong>Geser</strong> blok ke area tujuan.</li>
+          <li><strong>Lepaskan</strong> untuk meletakkan blok.</li>
+        </ol>
+        <h4>Tips</h4>
+        <ul>
+          <li>Perhatikan bentuk blok: blok yang saling cocok akan menyambung.</li>
+          <li>Jika salah tempat, blok dapat dipindahkan lagi.</li>
+        </ul>
+      `,
+      activities: [
+        "Mentor mendemonstrasikan drag & drop satu blok.",
+        "Siswa mencoba memindahkan blok di Code.org.",
+        "Siswa menyusun beberapa blok sederhana."
+      ],
+      exercises: [
+        "Memindahkan minimal 3 blok ke area kerja.",
+        "Menyusun blok hingga membentuk urutan yang benar."
+      ],
+      checklist: [
+        "Siswa dapat melakukan drag & drop dengan benar.",
+        "Siswa dapat meletakkan blok pada posisi yang tepat."
+      ]
+    },
+    {
+      id: "sequencing",
+      num: "03",
+      color: "blue",
+      title: "Sequencing",
+      short: "Urutan instruksi",
+      duration: "30 menit",
+      desc: "Komputer hanya dapat mengenal instruksi code secara sekuensial. Siswa akan bermain sebagaimana suatu komputer membaca code.",
+      prerequisite: "Sudah menyelesaikan 02 — Drag & Drop.",
+      objectives: [
+        "Memahami bahwa komputer mengeksekusi instruksi secara sekuensial.",
+        "Menyusun urutan instruksi yang benar."
+      ],
+      materi: `
+        <h4>Apa itu Sequencing?</h4>
+        <p><strong>Sequencing</strong> adalah urutan langkah yang dijalankan satu per satu dari atas ke bawah. Komputer hanya dapat mengenal instruksi code secara sekuensial: instruksi pertama dijalankan lebih dulu, lalu instruksi berikutnya.</p>
+        <h4>Analogi</h4>
+        <p>Bayangkan resep membuat roti. Jika urutan langkahnya diacak, hasilnya tidak akan jadi. Komputer bekerja seperti itu: urutan sangat penting.</p>
+        <h4>Contoh</h4>
+        <div class="script-demo">
+          <span class="block control">1. Ambil gelas</span>
+          <span class="block control">2. Isi air</span>
+          <span class="block control">3. Minum</span>
+        </div>
+        <p>Jika urutannya dibalik, hasilnya tidak masuk akal.</p>
+      `,
+      activities: [
+        "Siswa bermain peran sebagai komputer: mentor memberi instruksi, siswa menjalankannya satu per satu.",
+        "Siswa menyusun kartu langkah menjadi urutan yang benar.",
+        "Siswa mencoba teka-teki sequencing di Code.org."
+      ],
+      exercises: [
+        "Menyusun 4 langkah sederhana dalam urutan yang benar.",
+        "Menjelaskan mengapa urutan itu penting."
+      ],
+      checklist: [
+        "Siswa dapat menjelaskan arti sekuensial.",
+        "Siswa dapat menyusun urutan instruksi dengan benar."
+      ]
+    },
+    {
+      id: "events",
+      num: "04",
+      color: "yellow",
+      title: "Events",
+      short: "Pemicu reaksi komputer",
+      duration: "30 menit",
+      desc: "Bagaimana komputer akan bereaksi akan input dari manusia.",
+      prerequisite: "Sudah menyelesaikan 03 — Sequencing.",
+      objectives: [
+        "Memahami konsep event sebagai pemicu reaksi komputer.",
+        "Mengenali contoh event dalam kehidupan sehari-hari dan di Scratch."
+      ],
+      materi: `
+        <h4>Apa itu Event?</h4>
+        <p><strong>Event</strong> adalah kejadian yang membuat komputer bereaksi terhadap input dari manusia. Tanpa event, komputer tidak tahu kapan harus menjalankan instruksi.</p>
+        <h4>Contoh Event</h4>
+        <ul>
+          <li>Menekan tombol keyboard.</li>
+          <li>Mengklik mouse.</li>
+          <li>Menyentuh layar.</li>
+          <li>Menekan tombol <strong>bendera hijau</strong> di Scratch.</li>
+        </ul>
+        <h4>Event di Scratch</h4>
+        <p>Blok event berwarna <strong>kuning</strong>, misalnya:</p>
+        <div class="script-demo">
+          <span class="block events">when green flag clicked</span>
+          <span class="block events">when [space] key pressed</span>
+          <span class="block events">when this sprite clicked</span>
+        </div>
+      `,
+      activities: [
+        "Mentor menunjukkan contoh event di kehidupan sehari-hari (misalnya bel pintu).",
+        "Siswa menyebutkan contoh event lain.",
+        "Siswa mencoba blok event di Scratch."
+      ],
+      exercises: [
+        "Menyebutkan 3 contoh event.",
+        "Menemukan blok event di Scratch."
+      ],
+      checklist: [
+        "Siswa dapat menjelaskan apa itu event.",
+        "Siswa dapat menunjukkan blok event di Scratch."
+      ]
+    },
+    {
+      id: "scratch-intro",
+      num: "05",
+      color: "orange",
+      title: "Scratch Intro",
+      short: "Mengenal Scratch & akun",
+      duration: "30 menit",
+      desc: "Mengenal bahasa coding Scratch. Siswa akan dipandu membuat akun di Scratch.",
+      prerequisite: "Sudah menyelesaikan 04 — Events.",
+      objectives: [
+        "Mengenal bahasa coding Scratch.",
+        "Membuat akun Scratch dengan pendampingan mentor.",
+        "Mengenali bagian-bagian utama antarmuka Scratch."
+      ],
+      materi: `
+        <h4>Apa itu Scratch?</h4>
+        <p>Scratch adalah bahasa pemrograman visual berbasis blok. Siswa menyusun blok code untuk membuat cerita, animasi, dan permainan.</p>
+        <h4>Membuat Akun Scratch</h4>
+        <ol>
+          <li>Buka <a href="https://scratch.mit.edu" target="_blank" rel="noopener">https://scratch.mit.edu</a>.</li>
+          <li>Pilih <strong>Join Scratch</strong>.</li>
+          <li>Isi username dan password.</li>
+          <li>Ikuti langkah pendaftaran hingga selesai.</li>
+        </ol>
+        <h4>Bagian-Bagian Scratch</h4>
+        <table>
+          <thead><tr><th>Bagian</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td>Stage</td><td>Tempat menampilkan hasil proyek</td></tr>
+            <tr><td>Sprite</td><td>Karakter atau objek dalam proyek</td></tr>
+            <tr><td>Blocks Palette</td><td>Daftar blok code yang tersedia</td></tr>
+            <tr><td>Scripts Area</td><td>Tempat menyusun blok code</td></tr>
+            <tr><td>Green Flag</td><td>Tombol untuk menjalankan proyek</td></tr>
+            <tr><td>Stop Sign</td><td>Tombol untuk menghentikan proyek</td></tr>
+          </tbody>
+        </table>
+      `,
+      activities: [
+        "Mentor memperkenalkan tampilan Scratch.",
+        "Siswa membuat akun Scratch.",
+        "Siswa menjelajahi bagian-bagian Scratch."
+      ],
+      exercises: [
+        "Berhasil membuat akun Scratch.",
+        "Menyebutkan 4 bagian utama Scratch."
+      ],
+      checklist: [
+        "Siswa dapat menyebutkan fungsi Scratch.",
+        "Siswa berhasil membuat akun Scratch.",
+        "Siswa dapat menunjukkan bagian-bagian Scratch."
+      ]
+    },
+    {
+      id: "scratch-sprite",
+      num: "06",
+      color: "pink",
+      title: "Scratch Sprite",
+      short: "Karakter dalam Scratch",
+      duration: "30 menit",
+      desc: "Mengenal Sprite dalam Scratch untuk membuat karakter.",
+      prerequisite: "Sudah menyelesaikan 05 — Scratch Intro.",
+      objectives: [
+        "Mengenal Sprite dalam Scratch.",
+        "Membuat dan mengubah karakter (Sprite)."
+      ],
+      materi: `
+        <h4>Apa itu Sprite?</h4>
+        <p><strong>Sprite</strong> adalah karakter atau objek yang ada di dalam proyek Scratch. Sprite dapat digerakkan, diubah ukurannya, dan diberi kostum.</p>
+        <h4>Menambah Sprite</h4>
+        <ol>
+          <li>Klik tombol <strong>Choose a Sprite</strong> di bagian bawah Stage.</li>
+          <li>Pilih sprite dari pustaka, atau</li>
+          <li>Klik <strong>Paint</strong> untuk menggambar sprite sendiri, atau</li>
+          <li>Klik <strong>Upload</strong> untuk mengunggah gambar.</li>
+        </ol>
+        <h4>Mengubah Sprite</h4>
+        <ul>
+          <li><strong>Costume</strong>: mengganti tampilan sprite.</li>
+          <li><strong>Size</strong>: mengubah ukuran sprite.</li>
+          <li><strong>Direction</strong>: mengubah arah hadap sprite.</li>
+        </ul>
+      `,
+      activities: [
+        "Mentor menambahkan sprite baru ke proyek.",
+        "Siswa menambahkan minimal 2 sprite.",
+        "Siswa mengubah kostum dan ukuran sprite."
+      ],
+      exercises: [
+        "Menambahkan 2 sprite ke proyek.",
+        "Mengubah kostum salah satu sprite."
+      ],
+      checklist: [
+        "Siswa dapat menjelaskan apa itu Sprite.",
+        "Siswa dapat menambahkan Sprite baru.",
+        "Siswa dapat mengubah tampilan Sprite."
+      ]
+    },
+    {
+      id: "scratch-code",
+      num: "07",
+      color: "purple",
+      title: "Scratch Code",
+      short: "Menyusun blok instruksi",
+      duration: "30 menit",
+      desc: "Siswa belajar meletakkan instruksi blok dalam Scratch.",
+      prerequisite: "Sudah menyelesaikan 06 — Scratch Sprite.",
+      objectives: [
+        "Meletakkan blok instruksi di area script Scratch.",
+        "Menyusun blok code menjadi urutan yang berjalan."
+      ],
+      materi: `
+        <h4>Menyusun Blok Code</h4>
+        <ol>
+          <li>Pilih kategori blok di <strong>Blocks Palette</strong>.</li>
+          <li>Seret blok ke <strong>Scripts Area</strong>.</li>
+          <li>Sambungkan blok satu per satu dari atas ke bawah.</li>
+          <li>Klik <strong>Green Flag</strong> untuk menjalankan.</li>
+        </ol>
+        <h4>Kategori Blok</h4>
+        <table>
+          <thead><tr><th>Warna</th><th>Kategori</th></tr></thead>
+          <tbody>
+            <tr><td>Biru</td><td>Motion</td></tr>
+            <tr><td>Ungu</td><td>Looks</td></tr>
+            <tr><td>Merah muda</td><td>Sound</td></tr>
+            <tr><td>Kuning</td><td>Events</td></tr>
+            <tr><td>Oranye</td><td>Control</td></tr>
+            <tr><td>Hijau</td><td>Operators</td></tr>
+          </tbody>
+        </table>
+        <h4>Contoh Script Pertama</h4>
+        <div class="script-demo">
+          <span class="block events">when green flag clicked</span>
+          <span class="block looks">say [Halo!] for 2 seconds</span>
+        </div>
+      `,
+      activities: [
+        "Mentor menyusun script sederhana di depan kelas.",
+        "Siswa meniru dan menjalankannya.",
+        "Siswa mencoba mengubah isi blok."
+      ],
+      exercises: [
+        "Menyusun script when green flag clicked + say.",
+        "Menjalankan script dengan Green Flag."
+      ],
+      checklist: [
+        "Siswa dapat meletakkan blok di Scripts Area.",
+        "Siswa dapat menyambungkan blok dengan benar.",
+        "Siswa dapat menjalankan script."
+      ]
+    },
+    {
+      id: "scratch-looks",
+      num: "08",
+      color: "purple",
+      title: "Scratch Looks",
+      short: "Prompt / say",
+      duration: "30 menit",
+      desc: "Instruksi untuk mengeluarkan prompt/say.",
+      prerequisite: "Sudah menyelesaikan 07 — Scratch Code.",
+      objectives: [
+        "Menggunakan blok Looks untuk mengeluarkan prompt/say.",
+        "Mengubah tampilan Sprite dengan blok Looks."
+      ],
+      materi: `
+        <h4>Blok Looks</h4>
+        <p>Blok <strong>Looks</strong> berwarna <strong>ungu</strong> dan digunakan untuk mengatur tampilan Sprite.</p>
+        <h4>Blok Penting</h4>
+        <table>
+          <thead><tr><th>Blok</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><code>say [Hello!] for 2 seconds</code></td><td>Menampilkan balon kata selama 2 detik</td></tr>
+            <tr><td><code>say [Hello!]</code></td><td>Menampilkan balon kata terus-menerus</td></tr>
+            <tr><td><code>think [Hmm...] for 2 seconds</code></td><td>Menampilkan balon pikiran</td></tr>
+            <tr><td><code>switch costume to [...]</code></td><td>Mengganti kostum</td></tr>
+            <tr><td><code>change size by 10</code></td><td>Mengubah ukuran</td></tr>
+            <tr><td><code>show</code> / <code>hide</code></td><td>Menampilkan / menyembunyikan Sprite</td></tr>
+          </tbody>
+        </table>
+        <h4>Contoh</h4>
+        <div class="script-demo">
+          <span class="block events">when green flag clicked</span>
+          <span class="block looks">say [Halo, namaku Kucing!] for 2 seconds</span>
+        </div>
+      `,
+      activities: [
+        "Mentor mendemonstrasikan blok say.",
+        "Siswa membuat Sprite berbicara.",
+        "Siswa mencoba think dan switch costume."
+      ],
+      exercises: [
+        "Membuat Sprite mengucapkan kalimat.",
+        "Mengganti kostum Sprite."
+      ],
+      checklist: [
+        "Siswa dapat menggunakan blok say.",
+        "Siswa dapat mengubah tampilan Sprite dengan blok Looks."
+      ]
+    },
+    {
+      id: "scratch-motion",
+      num: "09",
+      color: "blue",
+      title: "Scratch Motion",
+      short: "Menggerakkan Sprite",
+      duration: "30 menit",
+      desc: "Instruksi dasar untuk menggerakkan Sprite ke sesuatu posisi.",
+      prerequisite: "Sudah menyelesaikan 08 — Scratch Looks.",
+      objectives: [
+        "Menggunakan blok Motion untuk menggerakkan Sprite.",
+        "Memindahkan Sprite ke posisi tertentu."
+      ],
+      materi: `
+        <h4>Blok Motion</h4>
+        <p>Blok <strong>Motion</strong> berwarna <strong>biru</strong> dan digunakan untuk menggerakkan Sprite.</p>
+        <h4>Blok Penting</h4>
+        <table>
+          <thead><tr><th>Blok</th><th>Fungsi</th></tr></thead>
+          <tbody>
+            <tr><td><code>move 10 steps</code></td><td>Bergerak maju 10 langkah</td></tr>
+            <tr><td><code>turn 15 degrees</code></td><td>Berputar 15 derajat</td></tr>
+            <tr><td><code>go to x: 0 y: 0</code></td><td>Pindah ke posisi tertentu</td></tr>
+            <tr><td><code>glide 1 secs to x: 0 y: 0</code></td><td>Meluncur ke posisi tertentu</td></tr>
+            <tr><td><code>change x by 10</code></td><td>Mengubah posisi x</td></tr>
+            <tr><td><code>change y by 10</code></td><td>Mengubah posisi y</td></tr>
+            <tr><td><code>if on edge, bounce</code></td><td>Memantul jika menyentuh tepi</td></tr>
+          </tbody>
+        </table>
+        <h4>Contoh</h4>
+        <div class="script-demo">
+          <span class="block events">when green flag clicked</span>
+          <span class="block motion">go to x: -100 y: 0</span>
+          <span class="block motion">glide 1 secs to x: 100 y: 0</span>
+        </div>
+      `,
+      activities: [
+        "Mentor mendemonstrasikan move dan go to.",
+        "Siswa menggerakkan Sprite ke posisi yang diminta.",
+        "Siswa mencoba glide untuk gerakan halus."
+      ],
+      exercises: [
+        "Menggerakkan Sprite dengan move.",
+        "Memindahkan Sprite ke posisi x: 100 y: 0."
+      ],
+      checklist: [
+        "Siswa dapat menggunakan blok Motion.",
+        "Siswa dapat memindahkan Sprite ke posisi tertentu."
+      ]
+    },
+    {
+      id: "project",
+      num: "10",
+      color: "green",
+      title: "Project",
+      short: "Proyek akhir Level 1",
+      duration: "60 menit",
+      desc: "Proyek akhir untuk menggabungkan seluruh konsep Level 1.",
+      prerequisite: "Sudah menyelesaikan 09 — Scratch Motion.",
+      objectives: [
+        "Menggabungkan seluruh konsep Level 1 dalam satu proyek.",
+        "Membuat proyek Scratch sederhana secara mandiri."
+      ],
+      materi: `
+        <h4>Tugas Proyek</h4>
+        <p>Buat sebuah proyek Scratch sederhana yang memenuhi kriteria berikut:</p>
+        <ol>
+          <li>Memiliki minimal <strong>2 Sprite</strong>.</li>
+          <li>Menggunakan <strong>event</strong> (<code>when green flag clicked</code>).</li>
+          <li>Menggunakan blok <strong>Looks</strong> (<code>say</code>).</li>
+          <li>Menggunakan blok <strong>Motion</strong> (<code>move</code> / <code>go to</code> / <code>glide</code>).</li>
+          <li>Menjalankan instruksi secara <strong>sekuensial</strong>.</li>
+        </ol>
+        <h4>Contoh Ide Proyek</h4>
+        <ul>
+          <li>Kucing berjalan lalu menyapa.</li>
+          <li>Dua karakter saling berbicara.</li>
+          <li>Karakter meluncur ke suatu posisi lalu mengucapkan sesuatu.</li>
+        </ul>
+        <h4>Langkah Pengerjaan</h4>
+        <ol>
+          <li>Tentukan ide cerita.</li>
+          <li>Tambahkan Sprite yang dibutuhkan.</li>
+          <li>Susun blok code untuk setiap Sprite.</li>
+          <li>Uji coba dengan Green Flag.</li>
+          <li>Perbaiki jika ada yang tidak berjalan.</li>
+          <li>Presentasikan proyek di depan kelas.</li>
+        </ol>
+      `,
+      activities: [
+        "Siswa merancang ide cerita proyek.",
+        "Siswa membuat proyek di Scratch secara mandiri.",
+        "Siswa mempresentasikan proyek di depan kelas."
+      ],
+      exercises: [
+        "Proyek memiliki minimal 2 Sprite.",
+        "Proyek menggunakan event, Looks, dan Motion.",
+        "Proyek berjalan dengan benar saat Green Flag diklik."
+      ],
+      checklist: [
+        "Siswa dapat membuat proyek secara mandiri.",
+        "Siswa dapat menjelaskan cara kerja proyeknya.",
+        "Siswa dapat mempresentasikan proyeknya."
+      ],
+      rubric: true
+    }
+  ];
+
+  const RUBRIC = [
+    { key: "sprite", label: "Sprite", levels: ["Tidak menambah Sprite", "1 Sprite", "2 Sprite", "Lebih dari 2 Sprite"] },
+    { key: "event", label: "Event", levels: ["Tidak menggunakan event", "Event tidak tepat", "Menggunakan when green flag clicked", "Menggunakan lebih dari satu jenis event"] },
+    { key: "looks", label: "Looks", levels: ["Tidak menggunakan blok Looks", "Blok Looks tidak berjalan", "Menggunakan say dengan benar", "Menggunakan say dan blok Looks lain"] },
+    { key: "motion", label: "Motion", levels: ["Tidak menggunakan blok Motion", "Blok Motion tidak berjalan", "Menggunakan move/go to dengan benar", "Menggunakan kombinasi blok Motion"] },
+    { key: "sequencing", label: "Sequencing", levels: ["Urutan tidak berjalan", "Sebagian urutan benar", "Urutan berjalan dengan benar", "Urutan benar dan rapi"] },
+    { key: "presentasi", label: "Presentasi", levels: ["Tidak dapat menjelaskan", "Menjelaskan sebagian", "Menjelaskan dengan jelas", "Menjelaskan dengan jelas dan percaya diri"] }
+  ];
+
+  const MENTOR_GUIDE = {
+    id: "panduan-mentor",
+    title: "Panduan Mentor",
+    desc: "Panduan mengajar untuk mentor Modul Scratch Level 1.",
+    html: `
+      <h3 class="section-title">Profil Siswa</h3>
+      <ul>
+        <li>Pemula, belum pernah coding sebelumnya.</li>
+        <li>Usia sekolah dasar (sesuaikan bahasa dan tempo).</li>
+        <li>Belajar paling efektif melalui bermain dan mencoba langsung.</li>
+      </ul>
+      <h3 class="section-title">Persiapan Sebelum Kelas</h3>
+      <ul>
+        <li>Pastikan setiap siswa memiliki email yang terdaftar di Google Classroom.</li>
+        <li>Siapkan akun Code.org dan Scratch (atau bantu siswa membuatnya).</li>
+        <li>Siapkan perangkat dengan browser dan koneksi internet.</li>
+        <li>Siapkan proyektor untuk demonstrasi.</li>
+        <li>Buka materi yang akan diajarkan.</li>
+      </ul>
+      <h3 class="section-title">Alur Mengajar per Pertemuan</h3>
+      <table>
+        <thead><tr><th>Tahap</th><th>Durasi</th><th>Kegiatan</th></tr></thead>
+        <tbody>
+          <tr><td>Pembuka</td><td>5 menit</td><td>Sapaan, review materi sebelumnya, sampaikan tujuan hari ini</td></tr>
+          <tr><td>Demonstrasi</td><td>10 menit</td><td>Mentor mencontohkan langkah di layar</td></tr>
+          <tr><td>Praktik Terbimbing</td><td>20 menit</td><td>Siswa mencoba sambil didampingi</td></tr>
+          <tr><td>Latihan Mandiri</td><td>15 menit</td><td>Siswa mengerjakan latihan</td></tr>
+          <tr><td>Penutup</td><td>5 menit</td><td>Refleksi, checklist, preview pertemuan berikutnya</td></tr>
+        </tbody>
+      </table>
+      <h3 class="section-title">Tips Mengajar</h3>
+      <ul>
+        <li>Gunakan bahasa sederhana dan banyak contoh visual.</li>
+        <li>Minta siswa <strong>memprediksi</strong> hasil sebelum menjalankan code.</li>
+        <li>Beri apresiasi pada setiap usaha, bukan hanya hasil akhir.</li>
+        <li>Jika siswa bingung, ajak kembali ke analogi sehari-hari (misalnya resep masakan untuk sequencing).</li>
+        <li>Pastikan setiap siswa mendapat giliran mencoba langsung.</li>
+      </ul>
+      <h3 class="section-title">Pemetaan Konsep ke Pertemuan</h3>
+      <table>
+        <thead><tr><th>Pertemuan</th><th>Konsep</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Intro, Drag &amp; Drop</td></tr>
+          <tr><td>2</td><td>Sequencing, Events</td></tr>
+          <tr><td>3</td><td>Scratch Intro, Scratch Sprite</td></tr>
+          <tr><td>4</td><td>Scratch Code, Scratch Looks</td></tr>
+          <tr><td>5</td><td>Scratch Motion</td></tr>
+          <tr><td>6</td><td>Project</td></tr>
+        </tbody>
+      </table>
+      <blockquote>Pemetaan ini fleksibel dan dapat disesuaikan dengan kecepatan siswa.</blockquote>
+      <h3 class="section-title">Penilaian</h3>
+      <ul>
+        <li>Gunakan checklist di setiap materi untuk memantau pemahaman.</li>
+        <li>Gunakan rubrik penilaian pada materi <strong>10 — Project</strong> untuk proyek akhir.</li>
+      </ul>
+    `
+  };
+
+  /* =========================================================
+     STATE & STORAGE
+     ========================================================= */
+  const STORAGE_KEY = "modul-scratch-level1-v1";
+
+  function defaultState() {
+    const progress = {};
+    MODULES.forEach(function (m) {
+      progress[m.id] = {
+        exercises: m.exercises.map(function () { return false; }),
+        checklist: m.checklist.map(function () { return false; }),
+        notes: ""
+      };
+    });
+    const rubric = {};
+    RUBRIC.forEach(function (r) { rubric[r.key] = 0; });
+    return {
+      studentName: "",
+      progress: progress,
+      rubric: rubric,
+      lastModule: MODULES[0].id
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      // Merge defensively so older/partial data still works
+      const state = {
+        studentName: typeof parsed.studentName === "string" ? parsed.studentName : "",
+        progress: base.progress,
+        rubric: base.rubric,
+        lastModule: parsed.lastModule || base.lastModule
+      };
+      if (parsed.progress && typeof parsed.progress === "object") {
+        MODULES.forEach(function (m) {
+          const p = parsed.progress[m.id];
+          if (!p) return;
+          state.progress[m.id] = {
+            exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
+            checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
+            notes: typeof p.notes === "string" ? p.notes : ""
+          };
+        });
+      }
+      if (parsed.rubric && typeof parsed.rubric === "object") {
+        RUBRIC.forEach(function (r) {
+          const v = Number(parsed.rubric[r.key]);
+          state.rubric[r.key] = (v >= 1 && v <= 4) ? v : 0;
+        });
+      }
+      return state;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let currentId = state.lastModule || MODULES[0].id;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Gagal menyimpan data (penyimpanan browser penuh?)");
+    }
+  }
+
+  /* =========================================================
+     HELPERS
+     ========================================================= */
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function moduleById(id) {
+    return MODULES.find(function (m) { return m.id === id; });
+  }
+
+  function isModuleDone(m) {
+    const p = state.progress[m.id];
+    if (!p) return false;
+    return p.checklist.every(Boolean) && p.exercises.every(Boolean);
+  }
+
+  function totalItems() {
+    let total = 0;
+    MODULES.forEach(function (m) { total += m.exercises.length + m.checklist.length; });
+    return total;
+  }
+
+  function doneItems() {
+    let done = 0;
+    MODULES.forEach(function (m) {
+      const p = state.progress[m.id];
+      if (!p) return;
+      done += p.exercises.filter(Boolean).length + p.checklist.filter(Boolean).length;
+    });
+    return done;
+  }
+
+  /* =========================================================
+     RENDER: NAV
+     ========================================================= */
+  function renderNav() {
+    const nav = $("#nav");
+    nav.innerHTML = "";
+    MODULES.forEach(function (m) {
+      const btn = document.createElement("button");
+      btn.className = "nav-item" + (m.id === currentId ? " active" : "") + (isModuleDone(m) ? " done" : "");
+      btn.dataset.color = m.color;
+      btn.dataset.id = m.id;
+      btn.innerHTML =
+        '<span class="nav-num">' + m.num + '</span>' +
+        '<span>' + escapeHtml(m.title) + '</span>' +
+        '<span class="nav-check" title="Selesai">✓</span>';
+      btn.addEventListener("click", function () { selectModule(m.id); });
+      nav.appendChild(btn);
+    });
+
+    const navExtra = $("#navExtra");
+    navExtra.innerHTML = "";
+    const guideBtn = document.createElement("button");
+    guideBtn.className = "nav-item" + (currentId === MENTOR_GUIDE.id ? " active" : "");
+    guideBtn.innerHTML = '<span class="nav-num" style="background:#64748b">📘</span><span>Panduan Mentor</span>';
+    guideBtn.addEventListener("click", function () { selectModule(MENTOR_GUIDE.id); });
+    navExtra.appendChild(guideBtn);
+  }
+
+  /* =========================================================
+     RENDER: PROGRESS
+     ========================================================= */
+  function renderProgress() {
+    const total = totalItems();
+    const done = doneItems();
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $("#progressFill").style.width = pct + "%";
+    $("#progressText").textContent = done + " / " + total + " selesai (" + pct + "%)";
+  }
+
+  /* =========================================================
+     RENDER: MODULE
+     ========================================================= */
+  function renderModule(id) {
+    const content = $("#content");
+
+    if (id === MENTOR_GUIDE.id) {
+      content.innerHTML =
+        '<div class="card">' +
+          '<div class="module-head"><span class="badge">📘 Panduan</span></div>' +
+          '<h2 class="module-title">' + escapeHtml(MENTOR_GUIDE.title) + '</h2>' +
+          '<p class="module-desc">' + escapeHtml(MENTOR_GUIDE.desc) + '</p>' +
+          MENTOR_GUIDE.html +
+        '</div>';
+      return;
+    }
+
+    const m = moduleById(id);
+    if (!m) return;
+    const p = state.progress[m.id];
+
+    let html = '<div class="card">';
+    html += '<div class="module-head">';
+    html += '<span class="badge">Materi ' + m.num + '</span>';
+    html += '<span class="badge time">⏱ ' + escapeHtml(m.duration) + '</span>';
+    html += '</div>';
+    html += '<h2 class="module-title">' + escapeHtml(m.title) + '</h2>';
+    html += '<p class="module-desc">' + escapeHtml(m.desc) + '</p>';
+
+    html += '<h3 class="section-title">Tujuan Pembelajaran</h3><ul>';
+    m.objectives.forEach(function (o) { html += '<li>' + escapeHtml(o) + '</li>'; });
+    html += '</ul>';
+
+    html += '<h3 class="section-title">Prasyarat</h3><p>' + escapeHtml(m.prerequisite) + '</p>';
+
+    html += '<h3 class="section-title">Materi</h3>' + m.materi;
+
+    html += '<h3 class="section-title">Aktivitas</h3><ol>';
+    m.activities.forEach(function (a) { html += '<li>' + escapeHtml(a) + '</li>'; });
+    html += '</ol>';
+
+    html += '<h3 class="section-title">Latihan</h3><ul class="check-list">';
+    m.exercises.forEach(function (ex, i) {
+      const checked = p.exercises[i] ? " checked" : "";
+      html += '<li><label class="check-item' + checked + '">' +
+        '<input type="checkbox" data-kind="exercises" data-index="' + i + '"' + (p.exercises[i] ? " checked" : "") + '>' +
+        '<span>' + escapeHtml(ex) + '</span></label></li>';
+    });
+    html += '</ul>';
+
+    html += '<h3 class="section-title">Checklist Pemahaman</h3><ul class="check-list">';
+    m.checklist.forEach(function (c, i) {
+      const checked = p.checklist[i] ? " checked" : "";
+      html += '<li><label class="check-item' + checked + '">' +
+        '<input type="checkbox" data-kind="checklist" data-index="' + i + '"' + (p.checklist[i] ? " checked" : "") + '>' +
+        '<span>' + escapeHtml(c) + '</span></label></li>';
+    });
+    html += '</ul>';
+
+    html += '<h3 class="section-title">Catatan</h3>';
+    html += '<textarea class="notes" id="notes" placeholder="Tulis catatan belajarmu di sini...">' + escapeHtml(p.notes) + '</textarea>';
+    html += '<div class="save-hint">💾 Catatan dan checklist tersimpan otomatis di browser ini.</div>';
+
+    if (m.rubric) {
+      html += '<h3 class="section-title">Rubrik Penilaian Proyek</h3>';
+      html += '<p>Pilih skor 1–4 untuk setiap kriteria. Nilai akhir dihitung otomatis.</p>';
+      html += '<table class="rubric-table"><thead><tr><th>Kriteria</th><th>Skor</th><th>Keterangan</th></tr></thead><tbody>';
+      RUBRIC.forEach(function (r) {
+        const val = state.rubric[r.key] || 0;
+        html += '<tr><td><strong>' + escapeHtml(r.label) + '</strong></td><td style="width:90px">' +
+          '<select data-rubric="' + r.key + '">' +
+          '<option value="0"' + (val === 0 ? " selected" : "") + '>—</option>';
+        for (let s = 1; s <= 4; s++) {
+          html += '<option value="' + s + '"' + (val === s ? " selected" : "") + '>' + s + '</option>';
+        }
+        html += '</select></td><td id="rubric-desc-' + r.key + '">' + (val ? escapeHtml(r.levels[val - 1]) : "Belum dinilai") + '</td></tr>';
+      });
+      html += '</tbody></table>';
+      html += '<div class="rubric-summary">' +
+        '<span>Total skor: <strong id="rubricTotal">0</strong> / 24</span>' +
+        '<span>Nilai akhir: <strong id="rubricFinal">0</strong></span>' +
+        '</div>';
+    }
+
+    html += '</div>';
+    content.innerHTML = html;
+
+    bindModuleEvents(m);
+    updateRubricSummary();
+  }
+
+  function bindModuleEvents(m) {
+    const content = $("#content");
+
+    $$('input[type="checkbox"]', content).forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        const kind = cb.dataset.kind;
+        const idx = Number(cb.dataset.index);
+        state.progress[m.id][kind][idx] = cb.checked;
+        const label = cb.closest(".check-item");
+        if (label) label.classList.toggle("checked", cb.checked);
+        saveState();
+        renderProgress();
+        renderNav();
+      });
+    });
+
+    const notes = $("#notes", content);
+    if (notes) {
+      notes.addEventListener("input", function () {
+        state.progress[m.id].notes = notes.value;
+        saveState();
+      });
+    }
+
+    $$("select[data-rubric]", content).forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        const key = sel.dataset.rubric;
+        const val = Number(sel.value);
+        state.rubric[key] = val;
+        const r = RUBRIC.find(function (x) { return x.key === key; });
+        const desc = $("#rubric-desc-" + key, content);
+        if (desc) desc.textContent = val ? r.levels[val - 1] : "Belum dinilai";
+        saveState();
+        updateRubricSummary();
+      });
+    });
+  }
+
+  function updateRubricSummary() {
+    const totalEl = $("#rubricTotal");
+    if (!totalEl) return;
+    let total = 0;
+    RUBRIC.forEach(function (r) { total += state.rubric[r.key] || 0; });
+    totalEl.textContent = total;
+    const finalEl = $("#rubricFinal");
+    if (finalEl) finalEl.textContent = Math.round((total / 24) * 100);
+  }
+
+  /* =========================================================
+     NAVIGATION
+     ========================================================= */
+  function selectModule(id) {
+    currentId = id;
+    state.lastModule = id;
+    saveState();
+    renderNav();
+    renderModule(id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* =========================================================
+     EXPORT / IMPORT / RESET
+     ========================================================= */
+  function exportData() {
+    const payload = {
+      app: "modul-scratch-level1",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: state
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const safeName = (state.studentName || "siswa").replace(/[^a-z0-9-_]+/gi, "-").toLowerCase();
+    a.href = url;
+    a.download = "progres-scratch-" + safeName + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Data progres berhasil diekspor");
+  }
+
+  function importData(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const incoming = parsed && parsed.data ? parsed.data : parsed;
+        if (!incoming || typeof incoming !== "object") throw new Error("Format tidak valid");
+
+        const base = defaultState();
+        const next = {
+          studentName: typeof incoming.studentName === "string" ? incoming.studentName : "",
+          progress: base.progress,
+          rubric: base.rubric,
+          lastModule: incoming.lastModule || base.lastModule
+        };
+        if (incoming.progress && typeof incoming.progress === "object") {
+          MODULES.forEach(function (m) {
+            const p = incoming.progress[m.id];
+            if (!p) return;
+            next.progress[m.id] = {
+              exercises: m.exercises.map(function (_, i) { return !!(p.exercises && p.exercises[i]); }),
+              checklist: m.checklist.map(function (_, i) { return !!(p.checklist && p.checklist[i]); }),
+              notes: typeof p.notes === "string" ? p.notes : ""
+            };
+          });
+        }
+        if (incoming.rubric && typeof incoming.rubric === "object") {
+          RUBRIC.forEach(function (r) {
+            const v = Number(incoming.rubric[r.key]);
+            next.rubric[r.key] = (v >= 1 && v <= 4) ? v : 0;
+          });
+        }
+        state = next;
+        saveState();
+        $("#studentName").value = state.studentName;
+        currentId = state.lastModule || MODULES[0].id;
+        renderNav();
+        renderModule(currentId);
+        renderProgress();
+        showToast("Data progres berhasil diimpor");
+      } catch (e) {
+        showToast("Gagal mengimpor: file tidak valid");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetData() {
+    if (!confirm("Hapus semua data progres, catatan, dan nilai rubrik? Tindakan ini tidak dapat dibatalkan.")) return;
+    state = defaultState();
+    saveState();
+    $("#studentName").value = "";
+    currentId = MODULES[0].id;
+    renderNav();
+    renderModule(currentId);
+    renderProgress();
+    showToast("Semua data telah direset");
+  }
+
+  /* =========================================================
+     INIT
+     ========================================================= */
+  function init() {
+    const nameInput = $("#studentName");
+    nameInput.value = state.studentName || "";
+    nameInput.addEventListener("input", function () {
+      state.studentName = nameInput.value;
+      saveState();
+    });
+
+    $("#btnExport").addEventListener("click", exportData);
+    $("#btnImport").addEventListener("click", function () { $("#fileImport").click(); });
+    $("#fileImport").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (file) importData(file);
+      e.target.value = "";
+    });
+    $("#btnReset").addEventListener("click", resetData);
+
+    renderNav();
+    renderProgress();
+    renderModule(currentId);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
