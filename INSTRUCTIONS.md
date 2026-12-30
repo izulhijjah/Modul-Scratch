@@ -9,8 +9,17 @@ Panduan menyiapkan backend **Google Sheets**, menghubungkannya ke `index.html`, 
 ```text
 Siswa buka index.html
         │
-        ├─ Email belum ada di Google Sheets  →  form Register (email, nama, kelas, absen)
-        └─ Email sudah ada di Google Sheets  →  form Login (cukup email)
+        ├─ Tab "Murid"
+        │     ├─ Akun dari guru (username + password)  →  Login
+        │     ├─ Email belum ada di Google Sheets       →  Register mandiri
+        │     └─ Email sudah ada di Google Sheets       →  Login
+        │
+        └─ Tab "Guru"
+              ├─ Register (email, nama, password)
+              └─ Login  →  Dashboard Guru
+                            ├─ Kelas Saya (buat kelas)
+                            ├─ Murid Saya (buat akun murid, reset password, hapus)
+                            └─ Aktivitas Murid (rekaman aktivitas belajar)
                     │
                     ▼
         Progres belajar (checklist, kuis, catatan, rubrik)
@@ -18,8 +27,8 @@ Siswa buka index.html
 ```
 
 - Tidak ada lagi penyimpanan `localStorage`, ekspor, atau impor file JSON.
-- Semua data siswa dan progres berada di satu Google Spreadsheet.
-- Sesi login disimpan di `sessionStorage` (key: `modul-scratch-session`), jadi siswa perlu login ulang saat menutup browser.
+- Semua data guru, kelas, siswa, aktivitas, dan progres berada di satu Google Spreadsheet.
+- Sesi login disimpan di `sessionStorage` (key: `modul-scratch-session`), jadi pengguna perlu login ulang saat menutup browser.
 
 ---
 
@@ -29,7 +38,7 @@ Siswa buka index.html
 
 1. Buka [sheets.new](https://sheets.new) untuk membuat spreadsheet baru.
 2. Beri nama, misalnya `Data Siswa Modul Scratch`.
-3. Tidak perlu membuat sheet/kolom manual — sheet `Siswa` dan header dibuat otomatis oleh script.
+3. Tidak perlu membuat sheet/kolom manual — sheet `Siswa`, `Guru`, `Kelas`, dan `Aktivitas` beserta header-nya dibuat otomatis oleh script.
 
 ### 2.2 Pasang Apps Script
 
@@ -75,18 +84,60 @@ Simpan file. Jika URL belum diisi atau formatnya salah, halaman akan menampilkan
 
 ---
 
-## 3. Struktur Sheet `Siswa`
+## 3. Struktur Sheet
 
-Sheet dibuat otomatis saat pertama kali dipakai:
+Semua sheet dibuat otomatis saat pertama kali dipakai.
+
+### `Siswa`
 
 | Kolom | Isi |
 |-------|-----|
-| A — `Email` | Email siswa (huruf kecil, unik) |
+| A — `Email` | Email siswa (register mandiri) atau username (akun buatan guru) |
 | B — `Nama` | Nama lengkap siswa |
-| C — `Kelas` | Kelas siswa |
+| C — `Kelas` | Nama kelas siswa |
 | D — `Absen` | Nomor absen siswa |
 | E — `Progress` | JSON progres belajar (checklist, kuis, catatan, rubrik) |
 | F — `TerakhirUpdate` | Waktu terakhir progres disimpan |
+| G — `Password` | Hash password (kosong untuk akun register mandiri) |
+| H — `GuruEmail` | Email guru pemilik akun (kosong untuk register mandiri) |
+| I — `KelasId` | ID kelas buatan guru |
+| J — `AktivitasTerakhir` | Waktu aktivitas terakhir siswa |
+| K — `Token` | Token sesi aktif siswa |
+
+### `Guru`
+
+| Kolom | Isi |
+|-------|-----|
+| A — `Email` | Email guru (unik) |
+| B — `Nama` | Nama guru |
+| C — `Password` | Hash password |
+| D — `Token` | Token sesi aktif guru |
+| E — `Dibuat` | Waktu pendaftaran |
+| F — `TerakhirLogin` | Waktu login terakhir |
+
+### `Kelas`
+
+| Kolom | Isi |
+|-------|-----|
+| A — `Id` | ID kelas (dibuat otomatis) |
+| B — `Nama` | Nama kelas |
+| C — `Deskripsi` | Deskripsi kelas |
+| D — `GuruEmail` | Email guru pemilik kelas |
+| E — `Dibuat` | Waktu pembuatan kelas |
+
+### `Aktivitas`
+
+| Kolom | Isi |
+|-------|-----|
+| A — `Waktu` | Waktu kejadian |
+| B — `Email` | Email/username siswa |
+| C — `Nama` | Nama siswa |
+| D — `GuruEmail` | Email guru pemilik siswa |
+| E — `KelasId` | ID kelas siswa |
+| F — `Aksi` | Jenis aktivitas (login, buka materi, centang latihan, jawab kuis, catatan, rubrik, dll.) |
+| G — `Detail` | Keterangan tambahan |
+
+> Sheet `Aktivitas` dibatasi maksimal 5.000 baris terbaru agar tidak membengkak.
 
 Data yang tersimpan di kolom `Progress`:
 
@@ -108,13 +159,28 @@ Anda juga bisa menambah baris langsung di spreadsheet (cukup isi kolom A–D). S
 
 ## 4. Alur Login & Register
 
-1. Saat halaman dibuka, muncul halaman utama dengan pilihan **Login** dan **Register**.
-2. **Login** — siswa memasukkan email:
-   - Jika email **sudah ada** di sheet `Siswa` → langsung masuk dan progresnya dimuat.
-   - Jika email **belum ada** → otomatis diarahkan ke tab **Register** dengan email terisi.
-3. **Register** — siswa mengisi email, nama, kelas, dan absen. Setelah berhasil, siswa langsung masuk.
-4. Setelah masuk, nama siswa tampil di header bersama kelas dan absen, serta tombol **Keluar**.
-5. Setiap perubahan (centang, jawaban kuis, catatan, skor rubrik) dikirim otomatis ke Google Sheets dengan jeda ±0,7 detik.
+### 4.1 Akun Murid
+
+1. Saat halaman dibuka, muncul halaman utama dengan pilihan tab **Murid** dan **Guru**.
+2. Pada tab **Murid**:
+   - **Login** — siswa memasukkan email/username dan password (password boleh kosong untuk akun register mandiri):
+     - Jika akun **sudah ada** di sheet `Siswa` → masuk dan progresnya dimuat.
+     - Jika akun **belum ada** → diarahkan ke tab **Register**.
+   - **Register** — siswa mengisi email, nama, kelas, dan absen. Setelah berhasil, siswa langsung masuk.
+3. Setelah masuk, nama siswa tampil di header bersama kelas dan absen, serta tombol **Keluar**.
+4. Setiap perubahan (centang, jawaban kuis, catatan, skor rubrik) dikirim otomatis ke Google Sheets dengan jeda ±0,7 detik dan tercatat di sheet `Aktivitas`.
+
+### 4.2 Akun Guru
+
+1. Pilih tab **Guru**, lalu **Register** (email, nama, password) atau **Login**.
+2. Setelah masuk, guru melihat menu:
+   - **Dashboard Guru** — ringkasan jumlah kelas, murid, dan aktivitas terbaru.
+   - **Kelas Saya** — membuat kelas baru dan melihat daftar kelas.
+   - **Murid Saya** — membuat akun murid (username & password dibuat otomatis), melihat progres, detail, reset password, dan menghapus murid.
+   - **Aktivitas Murid** — rekaman aktivitas belajar seluruh murid, bisa difilter per kelas.
+   - **Materi (lihat)** — guru dapat melihat materi dalam mode baca saja.
+3. Akun murid yang dibuat guru langsung bisa dipakai login di tab **Murid** menggunakan username dan password yang ditampilkan.
+4. Semua aktivitas murid (login, membuka materi, mengerjakan latihan/kuis, mengisi catatan, dll.) tercatat dan terlihat di akun guru.
 
 > Email bersifat unik: satu email hanya bisa terdaftar satu kali. Jika email sudah terdaftar, gunakan tab Login.
 
@@ -194,6 +260,8 @@ Jika menambah/menghapus item `exercises`, `checklist`, `literacy`, atau `practic
 | `Respons Google Sheets tidak valid` | Deploy ulang Web App dengan **Who has access: Anyone**, lalu pakai URL `/exec` (bukan `/dev`) |
 | `Tidak dapat terhubung ke Google Sheets` | Periksa koneksi internet dan pastikan URL Web App benar |
 | `Email sudah terdaftar` saat register | Gunakan tab **Login** dengan email tersebut |
+| `Password salah` saat login murid | Minta guru melakukan **Reset Password** di menu Murid Saya |
+| Murid tidak muncul di akun guru | Pastikan akun dibuat lewat menu **Murid Saya** pada akun guru tersebut |
 | Perubahan kode Apps Script tidak berlaku | **Deploy → Manage deployments → Edit → New version → Deploy** |
 | Progres tidak tersimpan | Pastikan sudah login, lalu cek kolom `Progress` dan `TerakhirUpdate` di sheet `Siswa` |
 | Halaman 404 di GitHub Pages | Cek Settings → Pages, pastikan branch `main` dan folder `/ (root)` |

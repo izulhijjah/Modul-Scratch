@@ -478,12 +478,105 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* Role tabs (auth) */
+  .role-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .role-tab {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: .92rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .12s ease;
+  }
+  .role-tab.active { background: #eef4ff; border-color: #bfdbfe; color: #1d4ed8; box-shadow: 0 2px 6px rgba(0, 0, 0, .06); }
+  .role-tab:hover { border-color: #bfdbfe; }
+
+  /* Teacher dashboard */
+  .dash-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+  .dash-tab {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: .86rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .dash-tab.active { background: #eef4ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .dash-form { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 10px 0 18px; }
+  .form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .form-row .field { flex: 1 1 160px; }
+  .form-row .btn { flex: 0 0 auto; }
+  .field select {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: .92rem;
+    background: #fff;
+    outline: none;
+  }
+  .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(76, 151, 255, .18); }
+  .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .class-card { border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #fff; box-shadow: 0 2px 8px rgba(31, 41, 55, .04); }
+  .class-card h4 { margin: 0 0 4px; font-size: 1.05rem; }
+  .class-desc { color: var(--muted); font-size: .86rem; margin: 0 0 10px; min-height: 1.2em; }
+  .class-meta { display: flex; justify-content: space-between; gap: 8px; font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+  .class-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn-sm { padding: 6px 10px; font-size: .8rem; border-radius: 8px; }
+  .btn-outline { background: #fff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+  .btn-outline:hover { background: #eef4ff; }
+  .dash-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; font-size: .86rem; color: var(--muted); }
+  .dash-toolbar select { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: .86rem; background: #fff; }
+  .dash-empty { color: var(--muted); font-size: .9rem; padding: 18px; text-align: center; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1; }
+  .table-wrap { overflow-x: auto; }
+  .dash-table { font-size: .84rem; }
+  .dash-table th, .dash-table td { padding: 8px 10px; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini-progress { width: 90px; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .mini-progress-fill { height: 100%; background: var(--green); border-radius: 999px; }
+  .mini-progress-text { font-size: .78rem; color: var(--muted); }
+  .readonly-note { background: #eff6ff; color: #1d4ed8; border-radius: 10px; padding: 10px 14px; font-size: .86rem; margin: 12px 0; }
+  .activity-list { list-style: none; padding: 0; margin: 0; }
+  .activity-list li { display: flex; flex-wrap: wrap; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .86rem; }
+  .activity-list li:last-child { border-bottom: none; }
+  .activity-time { color: var(--muted); font-size: .78rem; min-width: 150px; }
+  .activity-aksi { font-weight: 700; color: #1d4ed8; }
+  .activity-detail { color: var(--muted); }
+  .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat-box strong { display: block; font-size: 1.3rem; color: #1d4ed8; }
+  .stat-box span { font-size: .78rem; color: var(--muted); }
+  .module-progress-list { list-style: none; padding: 0; margin: 10px 0; }
+  .module-progress-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: .86rem; }
+  .module-progress-list .mini-progress { flex: 0 0 90px; }
+  .credential-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .credential-box p { margin: 4px 0; }
+  .credential-box code { font-size: 1rem; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 120; overflow-y: auto; }
+  .modal[hidden] { display: none; }
+  .modal-card { background: #fff; border-radius: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
+  .modal-close { position: absolute; top: 12px; right: 12px; border: none; background: #f1f5f9; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: .9rem; color: #475569; }
+  .modal-close:hover { background: #e2e8f0; }
+  .modal-card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+  .modal-card .modal-sub { color: var(--muted); font-size: .86rem; margin: 0 0 12px; }
+
   /* Responsive */
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
     aside { position: static; max-height: none; }
     .card { padding: 20px 18px; }
     .student-box input { width: 130px; }
+    .form-row .field { flex: 1 1 100%; }
   }
 
   @media print {
@@ -512,7 +605,7 @@
       <button class="btn btn-ghost" id="btnLogout" title="Keluar dari akun">Keluar</button>
     </div>
   </div>
-  <div class="progress-wrap">
+  <div class="progress-wrap" id="progressWrap">
     <div class="progress-label">
       <span>Progres belajar</span>
       <span id="progressText">0 / 0 selesai</span>
@@ -541,7 +634,12 @@
 <div class="auth-gate" id="authGate">
   <div class="auth-card">
     <h2>🧩 Modul Scratch Level 1</h2>
-    <p class="auth-sub">Masuk dengan email yang sudah terdaftar, atau daftar jika belum.</p>
+    <p class="auth-sub" id="authSub">Pilih jenis akun, lalu masuk atau daftar.</p>
+
+    <div class="role-tabs">
+      <button type="button" class="role-tab active" id="roleMurid">🎒 Murid</button>
+      <button type="button" class="role-tab" id="roleGuru">👩‍🏫 Guru</button>
+    </div>
 
     <div class="auth-tabs">
       <button type="button" class="auth-tab active" id="tabLogin">Login</button>
@@ -552,34 +650,46 @@
 
     <form class="auth-form" id="loginForm">
       <div class="field">
-        <label for="loginEmail">Email</label>
-        <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="loginEmail" id="loginEmailLabel">Email</label>
+        <input id="loginEmail" type="text" placeholder="nama@email.com" autocomplete="username" required>
+      </div>
+      <div class="field" id="loginPasswordField" hidden>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Password akun" autocomplete="current-password">
       </div>
       <button type="submit" class="btn btn-primary auth-submit" id="loginSubmit">Masuk</button>
     </form>
 
     <form class="auth-form" id="registerForm" hidden>
       <div class="field">
-        <label for="regEmail">Email</label>
-        <input id="regEmail" type="email" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="regEmail" id="regEmailLabel">Email</label>
+        <input id="regEmail" type="text" placeholder="nama@email.com" autocomplete="username" required>
       </div>
       <div class="field">
         <label for="regNama">Nama</label>
         <input id="regNama" type="text" placeholder="Nama lengkap" autocomplete="name" required>
       </div>
-      <div class="field">
+      <div class="field" id="regKelasField">
         <label for="regKelas">Kelas</label>
         <input id="regKelas" type="text" placeholder="Contoh: 5A" required>
       </div>
-      <div class="field">
+      <div class="field" id="regAbsenField">
         <label for="regAbsen">Absen</label>
         <input id="regAbsen" type="number" min="1" placeholder="Nomor absen" required>
+      </div>
+      <div class="field" id="regPasswordField" hidden>
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
       </div>
       <button type="submit" class="btn btn-primary auth-submit" id="registerSubmit">Daftar</button>
     </form>
 
-    <p class="auth-note">Data siswa dan progres belajar tersimpan di Google Sheets.</p>
+    <p class="auth-note" id="authNote">Data siswa dan progres belajar tersimpan di Google Sheets.</p>
   </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" id="modalCard"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1390,8 +1500,8 @@
      KONFIGURASI GOOGLE SHEETS
      ========================================================= */
   // Tempel URL Web App Google Apps Script di sini (lihat INSTRUCTIONS.md).
-  const SHEETS_API_URL = "AKfycbzabVN21A3iINQgKqWqdf2Ik3cGroaeRwWBbi8V3kMRMxHW8aYl9-4IAy0o-kAhLdFI";
-  const SESSION_KEY = "https://script.google.com/macros/s/AKfycbzabVN21A3iINQgKqWqdf2Ik3cGroaeRwWBbi8V3kMRMxHW8aYl9-4IAy0o-kAhLdFI/exec";
+  const SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbzabVN21A3iINQgKqWqdf2Ik3cGroaeRwWBbi8V3kMRMxHW8aYl9-4IAy0o-kAhLdFI/exec";
+  const SESSION_KEY = "modul-scratch-session";
 
   function apiConfigured() {
     return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(SHEETS_API_URL);
@@ -1416,8 +1526,8 @@
     });
   }
 
-  function apiGetStudent(email) {
-    return apiRequest({ action: "get", email: email });
+  function apiGetStudent(email, password) {
+    return apiRequest({ action: "get", email: email, password: password || "" });
   }
 
   function apiRegister(student) {
@@ -1430,8 +1540,73 @@
     });
   }
 
-  function apiSaveProgress(email, data) {
-    return apiRequest({ action: "save", email: email, progress: data });
+  function apiStudentResume(token) {
+    return apiRequest({ action: "studentResume", token: token });
+  }
+
+  function apiSaveProgress(token, data) {
+    return apiRequest({ action: "save", token: token, progress: data });
+  }
+
+  function apiLogActivity(token, aksi, detail) {
+    return apiRequest({ action: "log", token: token, aksi: aksi, detail: detail || "" });
+  }
+
+  function apiTeacherRegister(teacher) {
+    return apiRequest({
+      action: "teacherRegister",
+      email: teacher.email,
+      nama: teacher.nama,
+      password: teacher.password
+    });
+  }
+
+  function apiTeacherLogin(email, password) {
+    return apiRequest({ action: "teacherLogin", email: email, password: password });
+  }
+
+  function apiTeacherResume(token) {
+    return apiRequest({ action: "teacherResume", token: token });
+  }
+
+  function apiListClasses(token) {
+    return apiRequest({ action: "listClasses", token: token });
+  }
+
+  function apiCreateClass(token, nama, deskripsi) {
+    return apiRequest({ action: "createClass", token: token, nama: nama, deskripsi: deskripsi });
+  }
+
+  function apiListStudents(token, kelasId) {
+    return apiRequest({ action: "listStudents", token: token, kelasId: kelasId || "" });
+  }
+
+  function apiCreateStudent(token, data) {
+    return apiRequest({
+      action: "createStudent",
+      token: token,
+      kelasId: data.kelasId,
+      nama: data.nama,
+      absen: data.absen,
+      username: data.username,
+      password: data.password
+    });
+  }
+
+  function apiResetStudentPassword(token, email) {
+    return apiRequest({ action: "resetStudentPassword", token: token, email: email });
+  }
+
+  function apiDeleteStudent(token, email) {
+    return apiRequest({ action: "deleteStudent", token: token, email: email });
+  }
+
+  function apiGetStudentDetail(token, email) {
+    return apiRequest({ action: "getStudentDetail", token: token, email: email });
+  }
+
+  function apiListActivities(token, kelasId, email) {
+    return apiRequest({ action: "listActivities", token: token, kelasId: kelasId || "", email: email || "" });
   }
 
   /* =========================================================
@@ -1492,6 +1667,8 @@
 
   let state = defaultState();
   let currentUser = null;
+  let currentRole = null; // "student" | "teacher"
+  let currentToken = null;
   let currentId = state.lastModule || MODULES[0].id;
 
   let saveTimer = null;
@@ -1499,17 +1676,17 @@
   let pendingSave = false;
 
   function saveState() {
-    if (!currentUser) return;
+    if (!currentUser || currentRole !== "student") return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(pushState, 700);
   }
 
   function pushState() {
-    if (!currentUser) return;
+    if (!currentUser || currentRole !== "student" || !currentToken) return;
     if (saving) { pendingSave = true; return; }
     saving = true;
     pendingSave = false;
-    apiSaveProgress(currentUser.email, state)
+    apiSaveProgress(currentToken, state)
       .catch(function (err) {
         showToast("Gagal menyimpan ke Google Sheets: " + err.message);
       })
@@ -1517,6 +1694,11 @@
         saving = false;
         if (pendingSave) pushState();
       });
+  }
+
+  function logActivity(aksi, detail) {
+    if (!currentToken || currentRole !== "student") return;
+    apiLogActivity(currentToken, aksi, detail).catch(function () {});
   }
 
   /* =========================================================
@@ -1578,6 +1760,32 @@
   function renderNav() {
     const nav = $("#nav");
     nav.innerHTML = "";
+    const navExtra = $("#navExtra");
+    navExtra.innerHTML = "";
+
+    if (currentRole === "teacher") {
+      const teacherItems = [
+        { id: "teacher-dashboard", icon: "📊", label: "Dashboard Guru" },
+        { id: "teacher-classes", icon: "🏫", label: "Kelas Saya" },
+        { id: "teacher-students", icon: "🎒", label: "Murid Saya" },
+        { id: "teacher-activities", icon: "🕒", label: "Aktivitas Murid" }
+      ];
+      teacherItems.forEach(function (item) {
+        const btn = document.createElement("button");
+        btn.className = "nav-item" + (item.id === currentId ? " active" : "");
+        btn.innerHTML = '<span class="nav-num" style="background:#7c3aed">' + item.icon + '</span><span>' + escapeHtml(item.label) + '</span>';
+        btn.addEventListener("click", function () { selectModule(item.id); });
+        nav.appendChild(btn);
+      });
+      const divider = document.createElement("div");
+      divider.className = "nav-divider";
+      nav.appendChild(divider);
+      const title = document.createElement("div");
+      title.className = "nav-title";
+      title.textContent = "Materi (lihat)";
+      nav.appendChild(title);
+    }
+
     MODULES.forEach(function (m) {
       const btn = document.createElement("button");
       btn.className = "nav-item" + (m.id === currentId ? " active" : "") + (isModuleDone(m) ? " done" : "");
@@ -1591,8 +1799,6 @@
       nav.appendChild(btn);
     });
 
-    const navExtra = $("#navExtra");
-    navExtra.innerHTML = "";
     const guideBtn = document.createElement("button");
     guideBtn.className = "nav-item" + (currentId === MENTOR_GUIDE.id ? " active" : "");
     guideBtn.innerHTML = '<span class="nav-num" style="background:#64748b">📘</span><span>Panduan Mentor</span>';
@@ -1604,6 +1810,12 @@
      RENDER: PROGRESS
      ========================================================= */
   function renderProgress() {
+    const wrap = $("#progressWrap");
+    if (currentRole === "teacher") {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
     const total = totalItems();
     const done = doneItems();
     const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1616,6 +1828,11 @@
      ========================================================= */
   function renderModule(id) {
     const content = $("#content");
+
+    if (currentRole === "teacher" && id.indexOf("teacher-") === 0) {
+      renderTeacherView(id);
+      return;
+    }
 
     if (id === MENTOR_GUIDE.id) {
       content.innerHTML =
@@ -1631,8 +1848,12 @@
     const m = moduleById(id);
     if (!m) return;
     const p = state.progress[m.id];
+    const readOnly = currentRole === "teacher";
 
     let html = '<div class="card">';
+    if (readOnly) {
+      html += '<div class="readonly-note">👩‍🏫 Mode lihat materi. Progres dan aktivitas murid ada di menu <strong>Dashboard Guru</strong>.</div>';
+    }
     html += '<div class="module-head">';
     html += '<span class="badge">Materi ' + m.num + '</span>';
     html += '<span class="badge time">⏱ ' + escapeHtml(m.duration) + '</span>';
@@ -1656,7 +1877,7 @@
     m.exercises.forEach(function (ex, i) {
       const checked = p.exercises[i] ? " checked" : "";
       html += '<li><label class="check-item' + checked + '">' +
-        '<input type="checkbox" data-kind="exercises" data-index="' + i + '"' + (p.exercises[i] ? " checked" : "") + '>' +
+        '<input type="checkbox" data-kind="exercises" data-index="' + i + '"' + (p.exercises[i] ? " checked" : "") + (readOnly ? " disabled" : "") + '>' +
         '<span>' + escapeHtml(ex) + '</span></label></li>';
     });
     html += '</ul>';
@@ -1677,7 +1898,7 @@
           else if (isChosen) cls += " wrong";
         }
         html += '<button type="button" class="' + cls + '" data-quiz="' + qi + '" data-option="' + oi + '"' +
-          (chosen !== null ? " disabled" : "") + '>' + escapeHtml(opt) + '</button>';
+          (chosen !== null || readOnly ? " disabled" : "") + '>' + escapeHtml(opt) + '</button>';
       });
       html += '</div>';
       if (chosen !== null) {
@@ -1692,7 +1913,7 @@
     m.practice.forEach(function (pr, i) {
       const checked = p.practice[i] ? " checked" : "";
       html += '<li><label class="check-item' + checked + '">' +
-        '<input type="checkbox" data-kind="practice" data-index="' + i + '"' + (p.practice[i] ? " checked" : "") + '>' +
+        '<input type="checkbox" data-kind="practice" data-index="' + i + '"' + (p.practice[i] ? " checked" : "") + (readOnly ? " disabled" : "") + '>' +
         '<span>' + escapeHtml(pr) + '</span></label></li>';
     });
     html += '</ul>';
@@ -1701,14 +1922,18 @@
     m.checklist.forEach(function (c, i) {
       const checked = p.checklist[i] ? " checked" : "";
       html += '<li><label class="check-item' + checked + '">' +
-        '<input type="checkbox" data-kind="checklist" data-index="' + i + '"' + (p.checklist[i] ? " checked" : "") + '>' +
+        '<input type="checkbox" data-kind="checklist" data-index="' + i + '"' + (p.checklist[i] ? " checked" : "") + (readOnly ? " disabled" : "") + '>' +
         '<span>' + escapeHtml(c) + '</span></label></li>';
     });
     html += '</ul>';
 
     html += '<h3 class="section-title">Catatan</h3>';
-    html += '<textarea class="notes" id="notes" placeholder="Tulis catatan belajarmu di sini...">' + escapeHtml(p.notes) + '</textarea>';
-    html += '<div class="save-hint">💾 Catatan dan checklist tersimpan otomatis ke Google Sheets.</div>';
+    if (readOnly) {
+      html += '<p>' + (p.notes ? escapeHtml(p.notes) : '<em>Belum ada catatan.</em>') + '</p>';
+    } else {
+      html += '<textarea class="notes" id="notes" placeholder="Tulis catatan belajarmu di sini...">' + escapeHtml(p.notes) + '</textarea>';
+      html += '<div class="save-hint">💾 Catatan dan checklist tersimpan otomatis ke Google Sheets.</div>';
+    }
 
     if (m.rubric) {
       html += '<h3 class="section-title">Rubrik Penilaian Proyek</h3>';
@@ -1717,7 +1942,7 @@
       RUBRIC.forEach(function (r) {
         const val = state.rubric[r.key] || 0;
         html += '<tr><td><strong>' + escapeHtml(r.label) + '</strong></td><td style="width:90px">' +
-          '<select data-rubric="' + r.key + '">' +
+          '<select data-rubric="' + r.key + '"' + (readOnly ? " disabled" : "") + '>' +
           '<option value="0"' + (val === 0 ? " selected" : "") + '>—</option>';
         for (let s = 1; s <= 4; s++) {
           html += '<option value="' + s + '"' + (val === s ? " selected" : "") + '>' + s + '</option>';
@@ -1734,7 +1959,7 @@
     html += '</div>';
     content.innerHTML = html;
 
-    bindModuleEvents(m);
+    if (!readOnly) bindModuleEvents(m);
     updateRubricSummary();
   }
 
@@ -1751,6 +1976,7 @@
         saveState();
         renderProgress();
         renderNav();
+        logActivity("Checklist", m.title + " — " + (cb.checked ? "selesai" : "batal") + " (" + kind + " #" + (idx + 1) + ")");
       });
     });
 
@@ -1759,6 +1985,9 @@
       notes.addEventListener("input", function () {
         state.progress[m.id].notes = notes.value;
         saveState();
+      });
+      notes.addEventListener("blur", function () {
+        if (notes.value.trim()) logActivity("Catatan", "Menulis catatan di " + m.title);
       });
     }
 
@@ -1772,6 +2001,7 @@
         if (desc) desc.textContent = val ? r.levels[val - 1] : "Belum dinilai";
         saveState();
         updateRubricSummary();
+        logActivity("Rubrik", r.label + " = " + (val || "-"));
       });
     });
 
@@ -1783,6 +2013,8 @@
         saveState();
         renderProgress();
         renderModule(m.id);
+        const item = m.literacy[qi];
+        logActivity("Kuis", m.title + " — soal " + (qi + 1) + (oi === item.answer ? " benar" : " salah"));
       });
     });
   }
@@ -1802,8 +2034,10 @@
      ========================================================= */
   function selectModule(id) {
     currentId = id;
-    state.lastModule = id;
-    saveState();
+    if (currentRole === "student") {
+      state.lastModule = id;
+      saveState();
+    }
     renderNav();
     renderModule(id);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1813,10 +2047,38 @@
   /* =========================================================
      AUTH (LOGIN / REGISTER)
      ========================================================= */
+  let authRole = "student";
+
   function setAuthMsg(text, type) {
     const el = $("#authMsg");
     el.textContent = text || "";
     el.className = "auth-msg" + (text ? " show " + (type || "info") : "");
+  }
+
+  function switchAuthRole(role) {
+    authRole = role === "teacher" ? "teacher" : "student";
+    const isTeacher = authRole === "teacher";
+    $("#roleMurid").classList.toggle("active", !isTeacher);
+    $("#roleGuru").classList.toggle("active", isTeacher);
+    $("#loginEmailLabel").textContent = isTeacher ? "Email Guru" : "Email / Username";
+    $("#loginEmail").placeholder = isTeacher ? "guru@sekolah.id" : "nama@email.com atau username";
+    $("#loginPasswordField").hidden = !isTeacher;
+    $("#loginPassword").required = isTeacher;
+    $("#regEmailLabel").textContent = isTeacher ? "Email Guru" : "Email";
+    $("#regEmail").placeholder = isTeacher ? "guru@sekolah.id" : "nama@email.com";
+    $("#regKelasField").hidden = isTeacher;
+    $("#regAbsenField").hidden = isTeacher;
+    $("#regKelas").required = !isTeacher;
+    $("#regAbsen").required = !isTeacher;
+    $("#regPasswordField").hidden = !isTeacher;
+    $("#regPassword").required = isTeacher;
+    $("#authSub").textContent = isTeacher
+      ? "Masuk sebagai guru untuk membuat kelas dan akun murid."
+      : "Masuk dengan akun yang diberikan guru, atau daftar jika belum.";
+    $("#authNote").textContent = isTeacher
+      ? "Akun guru menyimpan kelas, akun murid, dan seluruh aktivitas belajar murid."
+      : "Data siswa dan progres belajar tersimpan di Google Sheets.";
+    setAuthMsg("");
   }
 
   function switchAuthTab(tab) {
@@ -1843,17 +2105,52 @@
     if (!currentUser) return;
     const nama = currentUser.nama || currentUser.email;
     $("#userName").textContent = nama;
-    $("#userMeta").textContent = "Kelas " + (currentUser.kelas || "-") + " · Absen " + (currentUser.absen || "-");
+    if (currentRole === "teacher") {
+      $("#userMeta").textContent = "Guru · " + currentUser.email;
+    } else {
+      $("#userMeta").textContent = "Kelas " + (currentUser.kelas || "-") + " · Absen " + (currentUser.absen || "-");
+    }
     const initials = nama.trim().split(/\s+/).slice(0, 2)
       .map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
     $("#userAvatar").textContent = initials || "?";
   }
 
-  function applySession(user, savedState) {
+  function saveSession(role, token) {
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify({ role: role, token: token })); } catch (e) {}
+  }
+
+  function readSession() {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY) || "";
+      if (!raw) return null;
+      if (raw.charAt(0) === "{") return JSON.parse(raw);
+      return { role: "student", token: raw };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyStudentSession(user, token, savedState) {
+    currentRole = "student";
     currentUser = user;
+    currentToken = token;
     state = normalizeState(savedState);
     currentId = state.lastModule || MODULES[0].id;
-    try { sessionStorage.setItem(SESSION_KEY, user.email); } catch (e) {}
+    saveSession("student", token);
+    hideAuthGate();
+    renderUserChip();
+    renderNav();
+    renderProgress();
+    renderModule(currentId);
+  }
+
+  function applyTeacherSession(teacher, token) {
+    currentRole = "teacher";
+    currentUser = teacher;
+    currentToken = token;
+    state = defaultState();
+    currentId = "teacher-dashboard";
+    saveSession("teacher", token);
     hideAuthGate();
     renderUserChip();
     renderNav();
@@ -1863,8 +2160,11 @@
 
   function clearSession() {
     currentUser = null;
+    currentRole = null;
+    currentToken = null;
     state = defaultState();
     currentId = MODULES[0].id;
+    teacherData = { classes: [], students: [], activities: [] };
     try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
     showAuthGate("login");
   }
@@ -1872,24 +2172,50 @@
   function handleLogin(e) {
     e.preventDefault();
     const email = $("#loginEmail").value.trim().toLowerCase();
+    const password = $("#loginPassword").value;
     if (!email) return;
     const btn = $("#loginSubmit");
     btn.disabled = true;
     btn.textContent = "Memeriksa...";
     setAuthMsg("");
-    apiGetStudent(email)
+
+    if (authRole === "teacher") {
+      apiTeacherLogin(email, password)
+        .then(function (res) {
+          if (!res || !res.ok) {
+            setAuthMsg((res && res.message) || "Login guru gagal.", "error");
+            return;
+          }
+          applyTeacherSession(res.teacher, res.token);
+          showToast("Selamat datang, " + (res.teacher.nama || email) + "!");
+        })
+        .catch(function (err) {
+          setAuthMsg(err.message || "Gagal memeriksa akun guru.", "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Masuk";
+        });
+      return;
+    }
+
+    apiGetStudent(email, password)
       .then(function (res) {
+        if (res && res.ok === false) {
+          setAuthMsg(res.message || "Login gagal.", "error");
+          return;
+        }
         if (!res || !res.found) {
           switchAuthTab("register");
           $("#regEmail").value = email;
-          setAuthMsg("Email belum terdaftar. Lengkapi data untuk mendaftar.", "info");
+          setAuthMsg("Akun belum terdaftar. Lengkapi data untuk mendaftar, atau minta akun ke guru.", "info");
           return;
         }
-        applySession(res.student, res.progress);
+        applyStudentSession(res.student, res.token, res.progress);
         showToast("Selamat datang, " + (res.student.nama || email) + "!");
       })
       .catch(function (err) {
-        setAuthMsg(err.message || "Gagal memeriksa email.", "error");
+        setAuthMsg(err.message || "Gagal memeriksa akun.", "error");
       })
       .then(function () {
         btn.disabled = false;
@@ -1901,23 +2227,51 @@
     e.preventDefault();
     const email = $("#regEmail").value.trim().toLowerCase();
     const nama = $("#regNama").value.trim();
+    const btn = $("#registerSubmit");
+    setAuthMsg("");
+
+    if (authRole === "teacher") {
+      const password = $("#regPassword").value;
+      if (!email || !nama || !password) {
+        setAuthMsg("Semua data wajib diisi.", "error");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Mendaftar...";
+      apiTeacherRegister({ email: email, nama: nama, password: password })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            setAuthMsg((res && res.message) || "Pendaftaran guru gagal.", "error");
+            return;
+          }
+          applyTeacherSession(res.teacher, res.token);
+          showToast("Akun guru berhasil dibuat. Selamat mengajar, " + nama + "!");
+        })
+        .catch(function (err) {
+          setAuthMsg(err.message || "Gagal mendaftar.", "error");
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Daftar";
+        });
+      return;
+    }
+
     const kelas = $("#regKelas").value.trim();
     const absen = $("#regAbsen").value.trim();
     if (!email || !nama || !kelas || !absen) {
       setAuthMsg("Semua data wajib diisi.", "error");
       return;
     }
-    const btn = $("#registerSubmit");
     btn.disabled = true;
     btn.textContent = "Mendaftar...";
-    setAuthMsg("");
     apiRegister({ email: email, nama: nama, kelas: kelas, absen: absen })
       .then(function (res) {
         if (!res || !res.ok) {
           setAuthMsg((res && res.message) || "Pendaftaran gagal.", "error");
           return;
         }
-        applySession(res.student, res.progress);
+        applyStudentSession(res.student, res.token, res.progress);
         showToast("Pendaftaran berhasil. Selamat belajar, " + nama + "!");
       })
       .catch(function (err) {
@@ -1930,18 +2284,466 @@
   }
 
   function resumeSession() {
-    let email = "";
-    try { email = sessionStorage.getItem(SESSION_KEY) || ""; } catch (e) {}
-    if (!email) { showAuthGate("login"); return; }
+    const sess = readSession();
+    if (!sess || !sess.token) { showAuthGate("login"); return; }
     showAuthGate("login");
     setAuthMsg("Memuat data...", "info");
-    apiGetStudent(email)
+    if (sess.role === "teacher") {
+      apiTeacherResume(sess.token)
+        .then(function (res) {
+          if (res && res.ok) applyTeacherSession(res.teacher, sess.token);
+          else clearSession();
+        })
+        .catch(function () { clearSession(); });
+      return;
+    }
+    apiStudentResume(sess.token)
       .then(function (res) {
-        if (res && res.found) applySession(res.student, res.progress);
+        if (res && res.ok) applyStudentSession(res.student, sess.token, res.progress);
         else clearSession();
       })
-      .catch(function () {
-        clearSession();
+      .catch(function () { clearSession(); });
+  }
+
+  /* =========================================================
+     TEACHER DASHBOARD
+     ========================================================= */
+  let teacherData = { classes: [], students: [], activities: [] };
+  let teacherFilter = { kelasId: "", studentEmail: "" };
+
+  function progressSummary(progress) {
+    const p = normalizeState(progress);
+    let done = 0;
+    let total = 0;
+    MODULES.forEach(function (m) {
+      const mp = p.progress[m.id];
+      total += m.exercises.length + m.checklist.length + m.practice.length + m.literacy.length;
+      done += mp.exercises.filter(Boolean).length + mp.checklist.filter(Boolean).length;
+      done += mp.practice.filter(Boolean).length;
+      done += mp.literacy.filter(function (v) { return v !== null; }).length;
+    });
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    return { done: done, total: total, pct: pct, state: p };
+  }
+
+  function formatTime(v) {
+    if (!v) return "-";
+    const d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    return d.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function classById(id) {
+    return teacherData.classes.find(function (c) { return c.id === id; });
+  }
+
+  function loadTeacherData() {
+    return Promise.all([
+      apiListClasses(currentToken),
+      apiListStudents(currentToken, ""),
+      apiListActivities(currentToken, "", "")
+    ]).then(function (results) {
+      teacherData.classes = (results[0] && results[0].classes) || [];
+      teacherData.students = (results[1] && results[1].students) || [];
+      teacherData.activities = (results[2] && results[2].activities) || [];
+    });
+  }
+
+  function renderTeacherView(id) {
+    const content = $("#content");
+    content.innerHTML = '<div class="card"><p>Memuat data guru...</p></div>';
+    loadTeacherData()
+      .then(function () {
+        if (id === "teacher-classes") renderTeacherClasses();
+        else if (id === "teacher-students") renderTeacherStudents();
+        else if (id === "teacher-activities") renderTeacherActivities();
+        else renderTeacherDashboard();
+      })
+      .catch(function (err) {
+        content.innerHTML = '<div class="card"><div class="auth-msg show error">Gagal memuat data: ' + escapeHtml(err.message) + '</div></div>';
+      });
+  }
+
+  function renderTeacherDashboard() {
+    const content = $("#content");
+    const totalStudents = teacherData.students.length;
+    const totalClasses = teacherData.classes.length;
+    const avgPct = totalStudents
+      ? Math.round(teacherData.students.reduce(function (acc, s) { return acc + progressSummary(s.progress).pct; }, 0) / totalStudents)
+      : 0;
+    const recent = teacherData.activities.slice(0, 8);
+
+    let html = '<div class="card">';
+    html += '<div class="module-head"><span class="badge">👩‍🏫 Dashboard Guru</span></div>';
+    html += '<h2 class="module-title">Halo, ' + escapeHtml(currentUser.nama || currentUser.email) + '!</h2>';
+    html += '<p class="module-desc">Kelola kelas, buat akun murid, dan pantau aktivitas belajar mereka.</p>';
+    html += '<div class="detail-grid">' +
+      '<div class="stat-box"><strong>' + totalClasses + '</strong><span>Kelas</span></div>' +
+      '<div class="stat-box"><strong>' + totalStudents + '</strong><span>Murid</span></div>' +
+      '<div class="stat-box"><strong>' + avgPct + '%</strong><span>Rata-rata progres</span></div>' +
+      '<div class="stat-box"><strong>' + teacherData.activities.length + '</strong><span>Aktivitas tercatat</span></div>' +
+      '</div>';
+    html += '<div class="class-actions" style="margin-top:14px">' +
+      '<button class="btn btn-primary btn-sm" id="dashGoClasses">🏫 Kelola Kelas</button>' +
+      '<button class="btn btn-outline btn-sm" id="dashGoStudents">🎒 Lihat Murid</button>' +
+      '<button class="btn btn-outline btn-sm" id="dashGoActivities">🕒 Aktivitas</button>' +
+      '</div>';
+    html += '</div>';
+
+    html += '<div class="card">';
+    html += '<h3 class="section-title" style="margin-top:0">Aktivitas Terbaru Murid</h3>';
+    if (!recent.length) {
+      html += '<div class="dash-empty">Belum ada aktivitas. Buat kelas dan akun murid terlebih dahulu.</div>';
+    } else {
+      html += '<ul class="activity-list">';
+      recent.forEach(function (a) {
+        html += '<li><span class="activity-time">' + escapeHtml(formatTime(a.waktu)) + '</span>' +
+          '<span><strong>' + escapeHtml(a.nama || a.email) + '</strong> <span class="activity-aksi">' + escapeHtml(a.aksi) + '</span> ' +
+          '<span class="activity-detail">' + escapeHtml(a.detail || "") + '</span></span></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    content.innerHTML = html;
+
+    $("#dashGoClasses").addEventListener("click", function () { selectModule("teacher-classes"); });
+    $("#dashGoStudents").addEventListener("click", function () { selectModule("teacher-students"); });
+    $("#dashGoActivities").addEventListener("click", function () { selectModule("teacher-activities"); });
+  }
+
+  function renderTeacherClasses() {
+    const content = $("#content");
+    let html = '<div class="card">';
+    html += '<div class="module-head"><span class="badge">🏫 Kelas Saya</span></div>';
+    html += '<h2 class="module-title">Kelas Saya</h2>';
+    html += '<p class="module-desc">Buat kelas, lalu buatkan akun murid di dalam kelas tersebut.</p>';
+
+    html += '<div class="dash-form">' +
+      '<h4 style="margin:0 0 10px">➕ Buat Kelas Baru</h4>' +
+      '<form id="createClassForm" class="form-row">' +
+      '<div class="field"><label for="classNama">Nama Kelas</label><input id="classNama" type="text" placeholder="Contoh: Scratch 5A" required></div>' +
+      '<div class="field"><label for="classDesc">Deskripsi (opsional)</label><input id="classDesc" type="text" placeholder="Contoh: Kelas Sabtu pagi"></div>' +
+      '<button type="submit" class="btn btn-primary" id="createClassBtn">Buat Kelas</button>' +
+      '</form></div>';
+
+    if (!teacherData.classes.length) {
+      html += '<div class="dash-empty">Belum ada kelas. Buat kelas pertama Anda di atas.</div>';
+    } else {
+      html += '<div class="class-grid">';
+      teacherData.classes.forEach(function (c) {
+        html += '<div class="class-card">' +
+          '<h4>' + escapeHtml(c.nama) + '</h4>' +
+          '<p class="class-desc">' + escapeHtml(c.deskripsi || "Tanpa deskripsi") + '</p>' +
+          '<div class="class-meta"><span>👥 ' + (c.jumlahMurid || 0) + ' murid</span><span>' + escapeHtml(formatTime(c.dibuat)) + '</span></div>' +
+          '<div class="class-actions">' +
+          '<button class="btn btn-primary btn-sm" data-add-student="' + escapeHtml(c.id) + '">➕ Tambah Murid</button>' +
+          '<button class="btn btn-outline btn-sm" data-view-class="' + escapeHtml(c.id) + '">Lihat Murid</button>' +
+          '</div></div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    content.innerHTML = html;
+
+    $("#createClassForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = $("#classNama").value.trim();
+      const deskripsi = $("#classDesc").value.trim();
+      if (!nama) return;
+      const btn = $("#createClassBtn");
+      btn.disabled = true;
+      btn.textContent = "Membuat...";
+      apiCreateClass(currentToken, nama, deskripsi)
+        .then(function (res) {
+          if (!res || !res.ok) {
+            showToast((res && res.message) || "Gagal membuat kelas.");
+            return;
+          }
+          showToast("Kelas \"" + nama + "\" berhasil dibuat.");
+          renderTeacherView("teacher-classes");
+        })
+        .catch(function (err) { showToast("Gagal membuat kelas: " + err.message); })
+        .then(function () { btn.disabled = false; btn.textContent = "Buat Kelas"; });
+    });
+
+    $$("[data-add-student]", content).forEach(function (btn) {
+      btn.addEventListener("click", function () { openCreateStudentModal(btn.dataset.addStudent); });
+    });
+    $$("[data-view-class]", content).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        teacherFilter.kelasId = btn.dataset.viewClass;
+        selectModule("teacher-students");
+      });
+    });
+  }
+
+  function renderTeacherStudents() {
+    const content = $("#content");
+    const filterId = teacherFilter.kelasId;
+    const students = teacherData.students.filter(function (s) {
+      return !filterId || s.kelasId === filterId;
+    });
+
+    let html = '<div class="card">';
+    html += '<div class="module-head"><span class="badge">🎒 Murid Saya</span></div>';
+    html += '<h2 class="module-title">Murid Saya</h2>';
+    html += '<p class="module-desc">Akun murid yang Anda buatkan. Klik detail untuk melihat progres dan aktivitasnya.</p>';
+
+    html += '<div class="dash-toolbar">' +
+      '<label for="filterKelas">Filter kelas:</label>' +
+      '<select id="filterKelas"><option value="">Semua Kelas</option>';
+    teacherData.classes.forEach(function (c) {
+      html += '<option value="' + escapeHtml(c.id) + '"' + (c.id === filterId ? " selected" : "") + '>' + escapeHtml(c.nama) + '</option>';
+    });
+    html += '</select>';
+    if (teacherData.classes.length) {
+      html += '<button class="btn btn-primary btn-sm" id="btnAddStudentTop">➕ Tambah Murid</button>';
+    }
+    html += '</div>';
+
+    if (!students.length) {
+      html += '<div class="dash-empty">' + (teacherData.classes.length
+        ? 'Belum ada murid di kelas ini. Klik "Tambah Murid" untuk membuatkan akun.'
+        : 'Buat kelas terlebih dahulu di menu Kelas Saya.') + '</div>';
+    } else {
+      html += '<div class="table-wrap"><table class="dash-table"><thead><tr>' +
+        '<th>Nama</th><th>Username</th><th>Kelas</th><th>Absen</th><th>Progres</th><th>Terakhir Update</th><th>Aksi</th>' +
+        '</tr></thead><tbody>';
+      students.forEach(function (s) {
+        const sum = progressSummary(s.progress);
+        html += '<tr>' +
+          '<td><strong>' + escapeHtml(s.nama) + '</strong></td>' +
+          '<td><code>' + escapeHtml(s.email) + '</code></td>' +
+          '<td>' + escapeHtml(s.kelas || "-") + '</td>' +
+          '<td>' + escapeHtml(s.absen || "-") + '</td>' +
+          '<td><span class="mini-progress"><span class="mini-progress-fill" style="width:' + sum.pct + '%"></span></span>' +
+          '<span class="mini-progress-text">' + sum.pct + '%</span></td>' +
+          '<td>' + escapeHtml(formatTime(s.terakhirUpdate)) + '</td>' +
+          '<td><div class="row-actions">' +
+          '<button class="btn btn-outline btn-sm" data-detail="' + escapeHtml(s.email) + '">Detail</button>' +
+          '<button class="btn btn-outline btn-sm" data-reset="' + escapeHtml(s.email) + '">Reset Password</button>' +
+          '<button class="btn btn-danger btn-sm" data-delete="' + escapeHtml(s.email) + '">Hapus</button>' +
+          '</div></td></tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</div>';
+    content.innerHTML = html;
+
+    $("#filterKelas").addEventListener("change", function () {
+      teacherFilter.kelasId = this.value;
+      renderTeacherStudents();
+    });
+    const addTop = $("#btnAddStudentTop");
+    if (addTop) addTop.addEventListener("click", function () { openCreateStudentModal(teacherFilter.kelasId); });
+
+    $$("[data-detail]", content).forEach(function (btn) {
+      btn.addEventListener("click", function () { openStudentDetailModal(btn.dataset.detail); });
+    });
+    $$("[data-reset]", content).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const email = btn.dataset.reset;
+        if (!confirm("Reset password untuk " + email + "?")) return;
+        apiResetStudentPassword(currentToken, email)
+          .then(function (res) {
+            if (!res || !res.ok) { showToast((res && res.message) || "Gagal reset password."); return; }
+            openCredentialModal(res.nama, email, res.password, res.kelas, "Password baru berhasil dibuat.");
+            renderTeacherView("teacher-students");
+          })
+          .catch(function (err) { showToast("Gagal reset password: " + err.message); });
+      });
+    });
+    $$("[data-delete]", content).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const email = btn.dataset.delete;
+        if (!confirm("Hapus akun murid " + email + "? Progres dan aktivitasnya tidak bisa dikembalikan.")) return;
+        apiDeleteStudent(currentToken, email)
+          .then(function (res) {
+            if (!res || !res.ok) { showToast((res && res.message) || "Gagal menghapus murid."); return; }
+            showToast("Akun murid dihapus.");
+            renderTeacherView("teacher-students");
+          })
+          .catch(function (err) { showToast("Gagal menghapus murid: " + err.message); });
+      });
+    });
+  }
+
+  function renderTeacherActivities() {
+    const content = $("#content");
+    const filterId = teacherFilter.kelasId;
+    const activities = teacherData.activities.filter(function (a) {
+      return !filterId || a.kelasId === filterId;
+    });
+
+    let html = '<div class="card">';
+    html += '<div class="module-head"><span class="badge">🕒 Aktivitas Murid</span></div>';
+    html += '<h2 class="module-title">Aktivitas Murid</h2>';
+    html += '<p class="module-desc">Rekaman aktivitas belajar murid: login, checklist, kuis, catatan, dan rubrik.</p>';
+    html += '<div class="dash-toolbar">' +
+      '<label for="filterKelasAct">Filter kelas:</label>' +
+      '<select id="filterKelasAct"><option value="">Semua Kelas</option>';
+    teacherData.classes.forEach(function (c) {
+      html += '<option value="' + escapeHtml(c.id) + '"' + (c.id === filterId ? " selected" : "") + '>' + escapeHtml(c.nama) + '</option>';
+    });
+    html += '</select></div>';
+
+    if (!activities.length) {
+      html += '<div class="dash-empty">Belum ada aktivitas tercatat.</div>';
+    } else {
+      html += '<ul class="activity-list">';
+      activities.forEach(function (a) {
+        html += '<li><span class="activity-time">' + escapeHtml(formatTime(a.waktu)) + '</span>' +
+          '<span><strong>' + escapeHtml(a.nama || a.email) + '</strong>' +
+          (a.kelas ? ' <span class="activity-detail">(' + escapeHtml(a.kelas) + ')</span>' : '') +
+          ' <span class="activity-aksi">' + escapeHtml(a.aksi) + '</span> ' +
+          '<span class="activity-detail">' + escapeHtml(a.detail || "") + '</span></span></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    content.innerHTML = html;
+
+    $("#filterKelasAct").addEventListener("change", function () {
+      teacherFilter.kelasId = this.value;
+      renderTeacherActivities();
+    });
+  }
+
+  /* =========================================================
+     MODALS
+     ========================================================= */
+  function openModal(html) {
+    const modal = $("#modal");
+    $("#modalCard").innerHTML = '<button type="button" class="modal-close" id="modalClose" title="Tutup">✕</button>' + html;
+    modal.hidden = false;
+    $("#modalClose").addEventListener("click", closeModal);
+  }
+
+  function closeModal() {
+    $("#modal").hidden = true;
+    $("#modalCard").innerHTML = "";
+  }
+
+  function openCredentialModal(nama, username, password, kelas, title) {
+    openModal(
+      '<h3>✅ Akun Murid Siap</h3>' +
+      '<p class="modal-sub">' + escapeHtml(title || "Berikan informasi login ini kepada murid.") + '</p>' +
+      '<div class="credential-box">' +
+      '<p><strong>Nama:</strong> ' + escapeHtml(nama) + '</p>' +
+      '<p><strong>Kelas:</strong> ' + escapeHtml(kelas || "-") + '</p>' +
+      '<p><strong>Username:</strong> <code>' + escapeHtml(username) + '</code></p>' +
+      '<p><strong>Password:</strong> <code>' + escapeHtml(password) + '</code></p>' +
+      '</div>' +
+      '<p class="save-hint">Murid login di menu <strong>Murid</strong> menggunakan username dan password di atas.</p>' +
+      '<div class="class-actions" style="margin-top:14px"><button class="btn btn-primary btn-sm" id="credClose">Selesai</button></div>'
+    );
+    $("#credClose").addEventListener("click", closeModal);
+  }
+
+  function openCreateStudentModal(preselectKelasId) {
+    if (!teacherData.classes.length) {
+      showToast("Buat kelas terlebih dahulu.");
+      return;
+    }
+    let options = "";
+    teacherData.classes.forEach(function (c) {
+      options += '<option value="' + escapeHtml(c.id) + '"' + (c.id === preselectKelasId ? " selected" : "") + '>' + escapeHtml(c.nama) + '</option>';
+    });
+    openModal(
+      '<h3>➕ Tambah Murid</h3>' +
+      '<p class="modal-sub">Buatkan akun untuk murid. Username dan password boleh dikosongkan agar dibuat otomatis.</p>' +
+      '<form id="createStudentForm" class="auth-form">' +
+      '<div class="field"><label for="stKelas">Kelas</label><select id="stKelas">' + options + '</select></div>' +
+      '<div class="field"><label for="stNama">Nama Murid</label><input id="stNama" type="text" placeholder="Nama lengkap" required></div>' +
+      '<div class="field"><label for="stAbsen">Nomor Absen</label><input id="stAbsen" type="number" min="1" placeholder="Contoh: 1"></div>' +
+      '<div class="field"><label for="stUsername">Username (opsional)</label><input id="stUsername" type="text" placeholder="Contoh: budi5a"></div>' +
+      '<div class="field"><label for="stPassword">Password (opsional)</label><input id="stPassword" type="text" placeholder="Kosongkan untuk dibuat otomatis"></div>' +
+      '<div class="auth-msg" id="stMsg"></div>' +
+      '<button type="submit" class="btn btn-primary auth-submit" id="stSubmit">Buat Akun Murid</button>' +
+      '</form>'
+    );
+
+    $("#createStudentForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const btn = $("#stSubmit");
+      const msg = $("#stMsg");
+      msg.className = "auth-msg";
+      btn.disabled = true;
+      btn.textContent = "Membuat...";
+      apiCreateStudent(currentToken, {
+        kelasId: $("#stKelas").value,
+        nama: $("#stNama").value.trim(),
+        absen: $("#stAbsen").value.trim(),
+        username: $("#stUsername").value.trim(),
+        password: $("#stPassword").value.trim()
+      })
+        .then(function (res) {
+          if (!res || !res.ok) {
+            msg.textContent = (res && res.message) || "Gagal membuat akun murid.";
+            msg.className = "auth-msg show error";
+            return;
+          }
+          openCredentialModal(res.student.nama, res.student.email, res.student.password, res.student.kelas, "Akun murid berhasil dibuat.");
+          renderTeacherView(currentId);
+        })
+        .catch(function (err) {
+          msg.textContent = err.message || "Gagal membuat akun murid.";
+          msg.className = "auth-msg show error";
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = "Buat Akun Murid";
+        });
+    });
+  }
+
+  function openStudentDetailModal(email) {
+    openModal('<h3>Memuat detail murid...</h3>');
+    apiGetStudentDetail(currentToken, email)
+      .then(function (res) {
+        if (!res || !res.ok) {
+          openModal('<h3>Detail Murid</h3><div class="auth-msg show error">' + escapeHtml((res && res.message) || "Gagal memuat detail.") + '</div>');
+          return;
+        }
+        const s = res.student;
+        const sum = progressSummary(res.progress);
+        let html = '<h3>🎒 ' + escapeHtml(s.nama) + '</h3>';
+        html += '<p class="modal-sub">Username: <code>' + escapeHtml(s.email) + '</code> · Kelas ' + escapeHtml(s.kelas || "-") + ' · Absen ' + escapeHtml(s.absen || "-") + '</p>';
+        html += '<div class="detail-grid">' +
+          '<div class="stat-box"><strong>' + sum.pct + '%</strong><span>Progres belajar</span></div>' +
+          '<div class="stat-box"><strong>' + sum.done + '/' + sum.total + '</strong><span>Item selesai</span></div>' +
+          '<div class="stat-box"><strong>' + (res.activities ? res.activities.length : 0) + '</strong><span>Aktivitas terbaru</span></div>' +
+          '</div>';
+
+        html += '<h4>Progres per Materi</h4><ul class="module-progress-list">';
+        MODULES.forEach(function (m) {
+          const mp = sum.state.progress[m.id];
+          const total = m.exercises.length + m.checklist.length + m.practice.length + m.literacy.length;
+          let done = mp.exercises.filter(Boolean).length + mp.checklist.filter(Boolean).length + mp.practice.filter(Boolean).length;
+          done += mp.literacy.filter(function (v) { return v !== null; }).length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          html += '<li><span style="flex:0 0 150px">' + m.num + ' — ' + escapeHtml(m.title) + '</span>' +
+            '<span class="mini-progress"><span class="mini-progress-fill" style="width:' + pct + '%"></span></span>' +
+            '<span class="mini-progress-text">' + pct + '%</span></li>';
+        });
+        html += '</ul>';
+
+        html += '<h4>Aktivitas Terbaru</h4>';
+        if (!res.activities || !res.activities.length) {
+          html += '<div class="dash-empty">Belum ada aktivitas.</div>';
+        } else {
+          html += '<ul class="activity-list">';
+          res.activities.forEach(function (a) {
+            html += '<li><span class="activity-time">' + escapeHtml(formatTime(a.waktu)) + '</span>' +
+              '<span><span class="activity-aksi">' + escapeHtml(a.aksi) + '</span> ' +
+              '<span class="activity-detail">' + escapeHtml(a.detail || "") + '</span></span></li>';
+          });
+          html += '</ul>';
+        }
+        openModal(html);
+      })
+      .catch(function (err) {
+        openModal('<h3>Detail Murid</h3><div class="auth-msg show error">' + escapeHtml(err.message) + '</div>');
       });
   }
 
@@ -1949,6 +2751,8 @@
      INIT
      ========================================================= */
   function init() {
+    $("#roleMurid").addEventListener("click", function () { switchAuthRole("student"); });
+    $("#roleGuru").addEventListener("click", function () { switchAuthRole("teacher"); });
     $("#tabLogin").addEventListener("click", function () { switchAuthTab("login"); });
     $("#tabRegister").addEventListener("click", function () { switchAuthTab("register"); });
     $("#loginForm").addEventListener("submit", handleLogin);
@@ -1956,7 +2760,14 @@
     $("#btnLogout").addEventListener("click", function () {
       if (confirm("Keluar dari akun ini?")) clearSession();
     });
+    $("#modal").addEventListener("click", function (e) {
+      if (e.target === $("#modal")) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+    });
 
+    switchAuthRole("student");
     renderNav();
     renderProgress();
     renderModule(currentId);

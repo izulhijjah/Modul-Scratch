@@ -87,7 +87,8 @@ Setelah menyelesaikan Level 1, siswa diharapkan mampu:
 `index.html` menyajikan seluruh modul dalam satu halaman. Data siswa dan progres belajar disimpan di **Google Sheets**:
 
 - **Register** — email belum terdaftar: isi email, nama, kelas, dan absen.
-- **Login** — email sudah terdaftar di Google Sheets: cukup masukkan email, progres otomatis dimuat.
+- **Login** — email sudah terdaftar di Google Sheets: masukkan email (dan password bila ada), progres otomatis dimuat.
+- **Akun Guru** — guru dapat membuat kelas dan akun murid; murid login dengan akun dari guru; aktivitas murid terekam di akun guru.
 - Progres (checklist, jawaban kuis, catatan, rubrik) tersimpan otomatis ke Google Sheets.
 
 Langkah menyiapkan spreadsheet dan menghubungkannya ke `index.html` ada di [INSTRUCTIONS.md](./INSTRUCTIONS.md).
