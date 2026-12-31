@@ -101,7 +101,7 @@ Semua sheet dibuat otomatis saat pertama kali dipakai.
 | G — `Password` | Hash password (kosong untuk akun register mandiri) |
 | H — `GuruEmail` | Email guru pemilik akun (kosong untuk register mandiri) |
 | I — `KelasId` | ID kelas buatan guru |
-| J — `AktivitasTerakhir` | Waktu aktivitas terakhir siswa |
+| J — `AktivitasTerakhir` | Aksi aktivitas terakhir siswa (mis. `Login`, `Checklist`, `Kuis`) |
 | K — `Token` | Token sesi aktif siswa |
 
 ### `Guru`

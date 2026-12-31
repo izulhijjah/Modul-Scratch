@@ -171,6 +171,7 @@ function studentGet_(body) {
   }
   var token = newToken_();
   sheet.getRange(row, 11).setValue(token);
+  sheet.getRange(row, 10).setValue("Login");
   logActivity_(data[0], data[1], data[7], data[8], "Login", "Masuk ke aplikasi");
   return json_({
     found: true,
@@ -231,7 +232,7 @@ function studentLog_(body) {
   if (row === -1) return json_({ ok: false, message: "Sesi tidak valid." });
   var data = readRow_(sheet, row, SISWA_HEADERS.length);
   logActivity_(data[0], data[1], data[7], data[8], body.aksi, body.detail);
-  sheet.getRange(row, 10).setValue(new Date());
+  sheet.getRange(row, 10).setValue(String(body.aksi || ""));
   return json_({ ok: true });
 }
 
