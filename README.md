@@ -90,7 +90,8 @@ Setelah menyelesaikan Level 1, siswa diharapkan mampu:
 - **Login** — email sudah terdaftar di Google Sheets: masukkan email dan password (tombol mata tersedia), progres otomatis dimuat.
 - **Password aman** — password di-hash SHA-256 + salt acak sebelum disimpan ke Google Sheets, tidak pernah disimpan sebagai teks biasa.
 - **Akun Guru** — guru dapat membuat kelas dan akun murid; murid login dengan akun dari guru; aktivitas murid terekam di akun guru.
-- **Dashboard, Ranking & Pengaturan Akun** — siswa dan guru memiliki menu Dashboard, Ranking (peringkat belajar dari Google Sheets), dan Pengaturan Akun (ubah profil serta ganti password).
+- **Dashboard, Ranking & Pengaturan Akun** — siswa dan guru memiliki menu Dashboard, Ranking (peringkat belajar dari Google Sheets dengan kartu profil saat hover dan Public Chat), dan Pengaturan Akun (foto profil, deskripsi, ubah profil, ganti password, serta hapus akun).
+- **Public Chat** — tersedia di halaman Ranking untuk siswa dan guru. Riwayat chat otomatis dihapus setiap 30 hari. Siswa harus menyelesaikan materi Intro terlebih dahulu agar bisa ikut chat. Pesan dari akun yang dihapus tetap tersimpan dengan nama "Deleted Account".
 - Progres (checklist, jawaban kuis, catatan, rubrik) tersimpan otomatis ke Google Sheets.
 
 Langkah menyiapkan spreadsheet dan menghubungkannya ke `index.html` ada di [INSTRUCTIONS.md](./INSTRUCTIONS.md).

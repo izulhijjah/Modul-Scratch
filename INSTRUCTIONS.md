@@ -110,6 +110,8 @@ Semua sheet dibuat otomatis saat pertama kali dipakai.
 | I — `KelasId` | ID kelas buatan guru |
 | J — `AktivitasTerakhir` | Aksi aktivitas terakhir siswa (mis. `Login`, `Checklist`, `Kuis`) |
 | K — `Token` | Token sesi aktif siswa |
+| L — `Foto` | Foto profil (URL `http(s)` atau data URL `data:image/...`, maks. 45.000 karakter) |
+| M — `Deskripsi` | Deskripsi profil siswa (maks. 300 karakter) |
 
 ### `Guru`
 
@@ -121,6 +123,8 @@ Semua sheet dibuat otomatis saat pertama kali dipakai.
 | D — `Token` | Token sesi aktif guru |
 | E — `Dibuat` | Waktu pendaftaran |
 | F — `TerakhirLogin` | Waktu login terakhir |
+| G — `Foto` | Foto profil guru (URL `http(s)` atau data URL `data:image/...`, maks. 45.000 karakter) |
+| H — `Deskripsi` | Deskripsi profil guru (maks. 300 karakter) |
 
 ### `Kelas`
 
@@ -145,6 +149,18 @@ Semua sheet dibuat otomatis saat pertama kali dipakai.
 | G — `Detail` | Keterangan tambahan |
 
 > Sheet `Aktivitas` dibatasi maksimal 5.000 baris terbaru agar tidak membengkak.
+
+### `Chat`
+
+| Kolom | Isi |
+|-------|-----|
+| A — `Waktu` | Waktu pesan dikirim |
+| B — `Email` | Email pengirim |
+| C — `Nama` | Nama pengirim saat pesan dikirim |
+| D — `Role` | `Siswa` atau `Guru` |
+| E — `Pesan` | Isi pesan (maks. 1.000 karakter) |
+
+> Public chat hanya menampilkan maksimal 200 pesan terbaru. Pesan yang lebih lama dari **30 hari** otomatis dihapus setiap kali chat dibuka atau pesan baru dikirim. Jika akun pengirim dihapus, pesannya tetap tampil dengan nama **Deleted Account** dan tanpa foto profil.
 
 Data yang tersimpan di kolom `Progress`:
 
@@ -173,12 +189,12 @@ Anda juga bisa menambah baris langsung di spreadsheet (cukup isi kolom A–D). S
    - **Login** — siswa memasukkan email/username dan password. Kolom password memiliki tombol mata untuk melihat/menyembunyikan password. Password boleh kosong hanya untuk akun lama yang belum punya password:
      - Jika akun **sudah ada** di sheet `Siswa` → masuk dan progresnya dimuat.
      - Jika akun **belum ada** → diarahkan ke tab **Register**.
-   - **Register** — siswa mengisi email, nama, kelas, absen, dan password (min. 6 karakter, dengan tombol mata). Password di-hash sebelum disimpan ke Google Sheets. Setelah berhasil, siswa langsung masuk.
+   - **Register** — siswa mengisi email, nama, kelas (dropdown 7A–7B, 8A–8B, 9A–9K), absen, dan password (min. 6 karakter, dengan tombol mata). Password di-hash sebelum disimpan ke Google Sheets. Setelah berhasil, siswa langsung masuk.
 3. Setelah masuk, nama siswa tampil di header bersama kelas dan absen, serta tombol **Keluar**. Klik nama di header untuk membuka **Pengaturan Akun**.
 4. Menu siswa:
    - **Dashboard** — ringkasan progres belajar, materi berikutnya, dan peringkat.
-   - **Ranking** — peringkat belajar seluruh siswa berdasarkan progres dan rubrik dari Google Sheets.
-   - **Pengaturan Akun** — ubah nama, kelas, absen, dan ganti password.
+   - **Ranking** — peringkat belajar seluruh siswa berdasarkan progres dan rubrik dari Google Sheets. Arahkan kursor ke nama akun untuk melihat kartu profil (foto, nama, email, role, deskripsi, status progres). Di halaman ini juga tersedia **Public Chat** untuk siswa dan guru; siswa baru bisa ikut chat setelah menyelesaikan materi **Intro** (semua latihan dan checklist).
+   - **Pengaturan Akun** — ubah foto profil, nama, kelas, absen, deskripsi profil, dan ganti password. Tersedia tombol merah **Hapus Akun** yang meminta konfirmasi dan pengetikan ulang email sebelum akun dihapus permanen dari Google Sheets.
    - **Daftar Materi** — materi belajar beserta progres.
 5. Setiap perubahan (centang, jawaban kuis, catatan, skor rubrik) dikirim otomatis ke Google Sheets dengan jeda ±0,7 detik dan tercatat di sheet `Aktivitas`.
 
@@ -191,7 +207,7 @@ Anda juga bisa menambah baris langsung di spreadsheet (cukup isi kolom A–D). S
    - **Murid Saya** — membuat akun murid (username & password dibuat otomatis), melihat progres, detail, reset password, dan menghapus murid.
    - **Aktivitas Murid** — rekaman aktivitas belajar seluruh murid, bisa difilter per kelas.
    - **Ranking Murid** — peringkat murid milik guru berdasarkan progres dan rubrik dari Google Sheets.
-   - **Pengaturan Akun** — ubah nama dan ganti password.
+   - **Pengaturan Akun** — ubah foto profil, nama, deskripsi profil, dan ganti password. Tersedia tombol merah **Hapus Akun** dengan konfirmasi email.
    - **Materi (lihat)** — guru dapat melihat materi dalam mode baca saja.
 3. Akun murid yang dibuat guru langsung bisa dipakai login di tab **Murid** menggunakan username dan password yang ditampilkan.
 4. Semua aktivitas murid (login, membuka materi, mengerjakan latihan/kuis, mengisi catatan, dll.) tercatat dan terlihat di akun guru.

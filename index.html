@@ -236,7 +236,10 @@ header {
   place-items: center;
   font-weight: 700;
   font-size: .78rem;
+  overflow: hidden;
+  flex: 0 0 auto;
 }
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .user-info { display: flex; flex-direction: column; line-height: 1.25; }
 .user-info strong { font-size: .84rem; color: #fff; }
 .user-info span { font-size: .72rem; color: #94a3b8; }
@@ -724,6 +727,381 @@ footer a { color: var(--brand-dark); }
 .account-card h4 { margin: 0 0 10px; }
 .account-card .auth-form { gap: 10px; }
 
+/* Custom animated dropdown */
+.cselect { position: relative; }
+.cselect-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: .9rem;
+  color: var(--text);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.cselect-btn:hover { border-color: #cbd5e1; }
+.cselect-btn:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.cselect.open .cselect-btn { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.cselect-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cselect-value.placeholder { color: #94a3b8; }
+.cselect-chevron { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; transition: transform .22s cubic-bezier(.34, 1.56, .64, 1); }
+.cselect.open .cselect-chevron { transform: rotate(180deg); color: var(--brand); }
+.cselect-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+  padding: 6px;
+  z-index: 60;
+  max-height: 240px;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-8px) scale(.98);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .22s cubic-bezier(.34, 1.4, .64, 1);
+}
+.cselect.open .cselect-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.cselect-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: .88rem;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background .12s ease, color .12s ease, transform .12s ease;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.cselect.open .cselect-option { opacity: 1; transform: translateY(0); transition: opacity .2s ease, transform .2s ease, background .12s ease, color .12s ease; transition-delay: calc(var(--i, 0) * 14ms), calc(var(--i, 0) * 14ms), 0s, 0s; }
+.cselect-option:hover, .cselect-option.active { background: var(--brand-soft); color: var(--brand-dark); }
+.cselect-option.selected { font-weight: 600; color: var(--brand-dark); }
+.cselect-option .cselect-check { width: 15px; height: 15px; opacity: 0; transition: opacity .15s ease; }
+.cselect-option.selected .cselect-check { opacity: 1; }
+
+/* Account settings (solid colors, no gradients) */
+.account-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f8fafc;
+  margin: 14px 0 20px;
+}
+.account-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+.account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.account-hero-info { min-width: 0; flex: 1 1 200px; }
+.account-hero-info h3 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+.account-hero-info p { margin: 2px 0 0; font-size: .84rem; color: var(--muted); word-break: break-word; }
+.account-hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.account-section {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.account-section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.account-section-head svg { width: 18px; height: 18px; color: var(--brand); }
+.account-section-head h4 { margin: 0; font-size: 1rem; color: var(--ink); }
+.account-section-sub { margin: 0 0 14px; font-size: .82rem; color: var(--muted); }
+.account-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.account-form-grid .field.full { grid-column: 1 / -1; }
+.field textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: .9rem;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  resize: vertical;
+  min-height: 84px;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.field textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.field-hint { font-size: .74rem; color: var(--muted); }
+.avatar-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.avatar-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  overflow: hidden;
+  flex: 0 0 auto;
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+.avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.avatar-actions input[type="file"] { display: none; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.danger-zone {
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  background: #fff;
+  padding: 20px;
+}
+.danger-zone h4 { margin: 0 0 4px; color: #b91c1c; display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.danger-zone h4 svg { width: 18px; height: 18px; }
+.danger-zone p { margin: 0 0 14px; font-size: .84rem; color: #7f1d1d; }
+.btn-danger-solid { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-danger-solid:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
+.delete-confirm-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 14px; margin-top: 12px; }
+.delete-confirm-box p { margin: 0 0 10px; font-size: .84rem; color: #7f1d1d; }
+.delete-confirm-box .field { margin-bottom: 10px; }
+
+/* Ranking hover card */
+.ranking-table tbody tr { cursor: default; }
+.ranking-table tbody tr:hover td { background: #f8fafc; }
+.ranking-table tbody tr.is-me:hover td { background: var(--brand-soft); }
+.rank-name-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline dotted #cbd5e1;
+  text-underline-offset: 3px;
+}
+.rank-name-btn:hover { color: var(--brand-dark); }
+.rank-hover-card {
+  position: fixed;
+  z-index: 150;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, .18);
+  padding: 16px;
+  opacity: 0;
+  transform: translateY(6px) scale(.98);
+  pointer-events: none;
+  transition: opacity .16s ease, transform .18s ease;
+}
+.rank-hover-card.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.rank-hover-head { display: flex; align-items: center; gap: 12px; }
+.rank-hover-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.rank-hover-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rank-hover-avatar.deleted { background: #e2e8f0; color: #64748b; }
+.rank-hover-avatar svg { width: 26px; height: 26px; }
+.rank-hover-name { font-weight: 700; color: var(--ink); font-size: .95rem; line-height: 1.25; }
+.rank-hover-email { font-size: .76rem; color: var(--muted); word-break: break-word; }
+.rank-hover-role { display: inline-flex; margin-top: 4px; }
+.rank-hover-desc { margin: 10px 0 0; font-size: .82rem; color: #334155; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.rank-hover-desc.empty { color: #94a3b8; font-style: italic; }
+.rank-hover-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.rank-hover-stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+.rank-hover-stat strong { display: block; font-size: .92rem; color: var(--ink); }
+.rank-hover-stat span { font-size: .68rem; color: var(--muted); }
+.rank-hover-progress { margin-top: 10px; }
+.rank-hover-progress-label { display: flex; justify-content: space-between; font-size: .74rem; color: var(--muted); margin-bottom: 4px; }
+.rank-hover-progress .mini-progress { width: 100%; display: block; margin: 0; }
+
+/* Public chat */
+.chat-panel { margin-top: 20px; }
+.chat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.chat-head h3 { margin: 0; font-size: 1.05rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.chat-head h3 svg { width: 18px; height: 18px; color: var(--brand); }
+.chat-retention { font-size: .74rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.chat-retention svg { width: 13px; height: 13px; }
+.chat-list {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 12px;
+  height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+.chat-empty { margin: auto; color: var(--muted); font-size: .84rem; text-align: center; }
+.chat-msg { display: flex; gap: 10px; align-items: flex-start; max-width: 88%; }
+.chat-msg.is-me { align-self: flex-end; flex-direction: row-reverse; }
+.chat-msg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: .72rem;
+  font-weight: 700;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.chat-msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chat-msg-avatar.deleted { background: #e2e8f0; color: #64748b; }
+.chat-msg-avatar.deleted svg { width: 18px; height: 18px; }
+.chat-msg-body { min-width: 0; }
+.chat-msg-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .72rem; color: var(--muted); margin-bottom: 3px; }
+.chat-msg.is-me .chat-msg-meta { justify-content: flex-end; }
+.chat-msg-meta strong { color: var(--ink); font-size: .78rem; }
+.chat-msg-role { font-size: .64rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid #dbeafe; }
+.chat-msg-role.guru { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+.chat-msg-bubble {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  border-top-left-radius: 4px;
+  padding: 8px 12px;
+  font-size: .86rem;
+  color: var(--text);
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.chat-msg.is-me .chat-msg-bubble { background: var(--brand-soft); border-color: #bfdbfe; border-top-left-radius: 12px; border-top-right-radius: 4px; }
+.chat-msg.deleted .chat-msg-bubble { background: #f1f5f9; border-style: dashed; color: #475569; }
+.chat-md p { margin: 0 0 6px; }
+.chat-md p:last-child { margin-bottom: 0; }
+.chat-md h4, .chat-md h5, .chat-md h6 { margin: 4px 0; font-size: .92rem; color: var(--ink); }
+.chat-md ul, .chat-md ol { margin: 4px 0; padding-left: 20px; }
+.chat-md li { margin: 2px 0; }
+.chat-md code { font-size: .82em; }
+.chat-md pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 8px 10px; overflow-x: auto; margin: 6px 0; font-size: .8rem; }
+.chat-md pre code { background: transparent; border: none; color: inherit; padding: 0; }
+.chat-md blockquote { margin: 6px 0; padding: 6px 10px; background: #fffbeb; border-left: 3px solid var(--warning); border-radius: 6px; color: #78350f; font-size: .84rem; }
+.chat-md a { color: var(--brand-dark); text-decoration: underline; }
+.chat-md del { color: var(--muted); }
+.chat-composer { border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: 10px; }
+.chat-editor-wrap { position: relative; border: 1px solid var(--border); border-radius: 10px; background: #fff; overflow: hidden; transition: border-color .12s ease, box-shadow .12s ease; }
+.chat-editor-wrap:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.chat-editor-backdrop, .chat-editor-input {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: "Cascadia Code", Consolas, "Segoe UI", monospace;
+  font-size: .86rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  border: none;
+  min-height: 76px;
+  max-height: 180px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.chat-editor-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--text);
+  background: #fff;
+}
+.chat-editor-input {
+  position: relative;
+  display: block;
+  resize: vertical;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ink);
+  outline: none;
+  overflow-y: auto;
+}
+.chat-editor-input::placeholder { color: #94a3b8; }
+.chat-editor-input::selection { background: rgba(37, 99, 235, .2); }
+.md-token-bold { color: #b91c1c; font-weight: 700; }
+.md-token-italic { color: #7c3aed; font-style: italic; }
+.md-token-code { color: #be185d; background: #fdf2f8; border-radius: 4px; }
+.md-token-heading { color: #1d4ed8; font-weight: 700; }
+.md-token-link { color: #0f766e; text-decoration: underline; }
+.md-token-quote { color: #b45309; }
+.md-token-list { color: #15803d; font-weight: 700; }
+.md-token-strike { color: #64748b; text-decoration: line-through; }
+.chat-composer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.chat-hint { font-size: .72rem; color: var(--muted); }
+.chat-hint code { font-size: .7rem; }
+.chat-send { display: inline-flex; align-items: center; gap: 6px; }
+.chat-send svg { width: 15px; height: 15px; }
+.chat-preview {
+  margin-top: 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: var(--brand-soft);
+  padding: 10px 12px;
+  animation: chatPreviewIn .22s ease;
+}
+.chat-preview[hidden] { display: none; }
+.chat-preview-label { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-dark); margin-bottom: 4px; }
+@keyframes chatPreviewIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.chat-locked {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #fde68a;
+  background: var(--warning-soft);
+  color: #78350f;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: .86rem;
+}
+.chat-locked svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 1px; }
+.chat-locked strong { display: block; margin-bottom: 2px; }
+.chat-msg-time { font-size: .68rem; color: #94a3b8; }
+
 /* Modal */
 .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, .5); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 120; overflow-y: auto; }
 .modal[hidden] { display: none; }
@@ -884,8 +1262,9 @@ footer a { color: var(--brand-dark); }
           <input id="regNama" type="text" placeholder="Nama lengkap" autocomplete="name" required>
         </div>
         <div class="field" id="regKelasField">
-          <label for="regKelas">Kelas</label>
-          <input id="regKelas" type="text" placeholder="Contoh: 5A" required>
+          <label for="regKelasBtn">Kelas</label>
+          <div id="regKelasSelect"></div>
+          <input id="regKelas" type="hidden">
         </div>
         <div class="field" id="regAbsenField">
           <label for="regAbsen">Absen</label>
@@ -1843,7 +2222,9 @@ footer a { color: var(--brand-dark); }
       role: role,
       nama: data.nama,
       kelas: data.kelas || "",
-      absen: data.absen || ""
+      absen: data.absen || "",
+      foto: data.foto || "",
+      deskripsi: data.deskripsi || ""
     });
   }
 
@@ -1855,6 +2236,18 @@ footer a { color: var(--brand-dark); }
       currentPassword: currentPassword,
       newPassword: newPassword
     });
+  }
+
+  function apiDeleteAccount(token, role, email) {
+    return apiRequest({ action: "deleteAccount", token: token, role: role, email: email });
+  }
+
+  function apiGetChat(token, role) {
+    return apiRequest({ action: "getChat", token: token, role: role });
+  }
+
+  function apiSendChat(token, role, pesan) {
+    return apiRequest({ action: "sendChat", token: token, role: role, pesan: pesan });
   }
 
   /* =========================================================
@@ -2065,8 +2458,585 @@ footer a { color: var(--brand-dark); }
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
     eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19M6.61 6.61A18.4 18.4 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/></svg>',
-    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>',
+    image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>',
+    chevronDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>'
   };
+
+  /* =========================================================
+     KELAS, DROPDOWN, AVATAR & MARKDOWN HELPERS
+     ========================================================= */
+  const CLASS_OPTIONS = ["7A", "7B", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "9I", "9J", "9K"];
+
+  function initialsOf(name) {
+    return String(name || "").trim().split(/\s+/).slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); }).join("") || "?";
+  }
+
+  function avatarInner(foto, name) {
+    if (foto) return '<img src="' + escapeHtml(foto) + '" alt="Foto profil">';
+    return escapeHtml(initialsOf(name));
+  }
+
+  function passwordFieldHtml(id, label, placeholder, autocomplete, required) {
+    return '<div class="field"><label for="' + id + '">' + escapeHtml(label) + '</label>' +
+      '<div class="password-wrap"><input id="' + id + '" type="password" placeholder="' + escapeHtml(placeholder) + '" autocomplete="' + autocomplete + '"' + (required ? ' required' : '') + '>' +
+      '<button type="button" class="password-toggle" data-toggle-password="' + id + '" aria-label="Tampilkan password" title="Tampilkan password"></button></div></div>';
+  }
+
+  function accountBadgesHtml(isTeacher, user) {
+    let html = '<span class="badge">' + (isTeacher ? "Guru" : "Siswa") + '</span>';
+    if (!isTeacher) {
+      html += '<span class="badge">Kelas ' + escapeHtml(user.kelas || "-") + '</span>';
+      html += '<span class="badge">Absen ' + escapeHtml(user.absen || "-") + '</span>';
+    }
+    return html;
+  }
+
+  function initClassDropdown(container, options, value, onChange) {
+    if (!container) return null;
+    const opts = options.slice();
+    if (value && opts.indexOf(value) === -1) opts.unshift(value);
+    let current = value || "";
+    container.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "cselect";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cselect-btn";
+    btn.id = container.id.replace(/Select$/, "") + "Btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<span class="cselect-value"></span><span class="cselect-chevron">' + ICONS.chevronDown + '</span>';
+    const menu = document.createElement("div");
+    menu.className = "cselect-menu";
+    menu.setAttribute("role", "listbox");
+    opts.forEach(function (opt, i) {
+      const o = document.createElement("button");
+      o.type = "button";
+      o.className = "cselect-option";
+      o.setAttribute("role", "option");
+      o.dataset.value = opt;
+      o.style.setProperty("--i", String(i));
+      o.innerHTML = '<span>' + escapeHtml(opt) + '</span><span class="cselect-check">' + ICONS.check + '</span>';
+      o.addEventListener("click", function () {
+        setValue(opt, true);
+        close();
+        btn.focus();
+      });
+      menu.appendChild(o);
+    });
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    container.appendChild(wrap);
+
+    const valueEl = $(".cselect-value", btn);
+    function renderValue() {
+      if (current) {
+        valueEl.textContent = current;
+        valueEl.classList.remove("placeholder");
+      } else {
+        valueEl.textContent = "Pilih kelas";
+        valueEl.classList.add("placeholder");
+      }
+      $$(".cselect-option", menu).forEach(function (o) {
+        const sel = o.dataset.value === current;
+        o.classList.toggle("selected", sel);
+        o.setAttribute("aria-selected", sel ? "true" : "false");
+      });
+    }
+    function open() {
+      $$(".cselect.open").forEach(function (el) { if (el !== wrap) el.classList.remove("open"); });
+      wrap.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+    }
+    function close() {
+      wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+    function setValue(v, notify) {
+      current = v || "";
+      renderValue();
+      if (notify && typeof onChange === "function") onChange(current);
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains("open")) close(); else open();
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        open();
+        const optsEls = $$(".cselect-option", menu);
+        const sel = optsEls.find(function (o) { return o.dataset.value === current; }) || optsEls[0];
+        if (sel) sel.focus();
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+    menu.addEventListener("keydown", function (e) {
+      const optsEls = $$(".cselect-option", menu);
+      const idx = optsEls.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (optsEls[idx + 1]) optsEls[idx + 1].focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (optsEls[idx - 1]) optsEls[idx - 1].focus();
+        else btn.focus();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        btn.focus();
+      } else if (e.key === "Tab") {
+        close();
+      }
+    });
+    renderValue();
+    return {
+      getValue: function () { return current; },
+      setValue: function (v) { setValue(v, false); },
+      close: close
+    };
+  }
+
+  function compressImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onerror = function () { reject(new Error("Gagal membaca file gambar.")); };
+      reader.onload = function () {
+        const img = new Image();
+        img.onerror = function () { reject(new Error("Gambar tidak valid.")); };
+        img.onload = function () {
+          const sizes = [160, 128, 96, 64];
+          const qualities = [0.82, 0.7, 0.58, 0.45];
+          let best = "";
+          for (let s = 0; s < sizes.length; s++) {
+            const max = sizes[s];
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            for (let q = 0; q < qualities.length; q++) {
+              const dataUrl = canvas.toDataURL("image/jpeg", qualities[q]);
+              best = dataUrl;
+              if (dataUrl.length <= 44000) { resolve(dataUrl); return; }
+            }
+          }
+          if (best && best.length <= 45000) resolve(best);
+          else reject(new Error("Gambar terlalu besar. Pilih gambar yang lebih kecil."));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderInlineMarkdown(raw) {
+    let s = escapeHtml(String(raw || ""));
+    const codeSpans = [];
+    s = s.replace(/`([^`\n]+)`/g, function (_, code) {
+      codeSpans.push(code);
+      return "\u0000CODE" + (codeSpans.length - 1) + "\u0000";
+    });
+    s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>';
+    });
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_\n]+)__/g, "<strong>$1</strong>");
+    s = s.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+    s = s.replace(/\u0000CODE(\d+)\u0000/g, function (_, i) {
+      return "<code>" + codeSpans[Number(i)] + "</code>";
+    });
+    return s;
+  }
+
+  function renderMarkdown(raw) {
+    const text = String(raw || "").replace(/\r\n?/g, "\n");
+    const lines = text.split("\n");
+    let html = "";
+    let i = 0;
+    let para = [];
+    function flushPara() {
+      if (!para.length) return;
+      html += "<p>" + para.map(renderInlineMarkdown).join("<br>") + "</p>";
+      para = [];
+    }
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^```/.test(line)) {
+        flushPara();
+        const code = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+        if (i < lines.length) i++;
+        html += "<pre><code>" + escapeHtml(code.join("\n")) + "</code></pre>";
+        continue;
+      }
+      if (/^\s*$/.test(line)) { flushPara(); i++; continue; }
+      const h = line.match(/^(#{1,6})\s+(.*)$/);
+      if (h) {
+        flushPara();
+        const level = Math.min(6, Math.max(4, h[1].length + 3));
+        html += "<h" + level + ">" + renderInlineMarkdown(h[2]) + "</h" + level + ">";
+        i++;
+        continue;
+      }
+      if (/^\s*>\s?/.test(line)) {
+        flushPara();
+        const quote = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+          quote.push(lines[i].replace(/^\s*>\s?/, ""));
+          i++;
+        }
+        html += "<blockquote>" + quote.map(renderInlineMarkdown).join("<br>") + "</blockquote>";
+        continue;
+      }
+      if (/^\s*([-*+])\s+/.test(line)) {
+        flushPara();
+        const items = [];
+        while (i < lines.length && /^\s*([-*+])\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*([-*+])\s+/, ""));
+          i++;
+        }
+        html += "<ul>" + items.map(function (it) { return "<li>" + renderInlineMarkdown(it) + "</li>"; }).join("") + "</ul>";
+        continue;
+      }
+      if (/^\s*\d+\.\s+/.test(line)) {
+        flushPara();
+        const items = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
+          i++;
+        }
+        html += "<ol>" + items.map(function (it) { return "<li>" + renderInlineMarkdown(it) + "</li>"; }).join("") + "</ol>";
+        continue;
+      }
+      para.push(line);
+      i++;
+    }
+    flushPara();
+    return html;
+  }
+
+  function highlightInlineMarkdown(raw) {
+    const text = String(raw || "");
+    const re = /(`[^`\n]+`)|(\*\*[^*\n]+\*\*)|(__[^_\n]+__)|(~~[^~\n]+~~)|(\*[^*\n]+\*)|(_[^_\n]+_)|(\[[^\]\n]+\]\([^)\s]+\))/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      out += escapeHtml(text.slice(last, m.index));
+      const tok = m[0];
+      let cls = "md-token-bold";
+      if (m[1]) cls = "md-token-code";
+      else if (m[2] || m[3]) cls = "md-token-bold";
+      else if (m[4]) cls = "md-token-strike";
+      else if (m[5] || m[6]) cls = "md-token-italic";
+      else if (m[7]) cls = "md-token-link";
+      out += '<span class="' + cls + '">' + escapeHtml(tok) + '</span>';
+      last = m.index + tok.length;
+    }
+    out += escapeHtml(text.slice(last));
+    return out;
+  }
+
+  function highlightMarkdown(raw) {
+    const text = String(raw || "").replace(/\r\n?/g, "\n");
+    const lines = text.split("\n");
+    const out = [];
+    let inCode = false;
+    lines.forEach(function (line) {
+      if (/^```/.test(line)) {
+        inCode = !inCode;
+        out.push('<span class="md-token-code">' + escapeHtml(line) + '</span>');
+        return;
+      }
+      if (inCode) {
+        out.push('<span class="md-token-code">' + escapeHtml(line) + '</span>');
+        return;
+      }
+      const h = line.match(/^(#{1,6}\s+)(.*)$/);
+      if (h) {
+        out.push('<span class="md-token-heading">' + escapeHtml(h[1]) + highlightInlineMarkdown(h[2]) + '</span>');
+        return;
+      }
+      const q = line.match(/^(\s*>\s?)(.*)$/);
+      if (q) {
+        out.push('<span class="md-token-quote">' + escapeHtml(q[1]) + highlightInlineMarkdown(q[2]) + '</span>');
+        return;
+      }
+      const l = line.match(/^(\s*(?:[-*+]|\d+\.)\s+)(.*)$/);
+      if (l) {
+        out.push('<span class="md-token-list">' + escapeHtml(l[1]) + '</span>' + highlightInlineMarkdown(l[2]));
+        return;
+      }
+      out.push(highlightInlineMarkdown(line));
+    });
+    return out.join("\n");
+  }
+
+  /* =========================================================
+     PUBLIC CHAT & RANKING HOVER
+     ========================================================= */
+  let chatPollTimer = null;
+  let chatLoading = false;
+  let chatLastJson = "";
+  let chatMessages = [];
+
+  function stopChatPolling() {
+    if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
+    chatLoading = false;
+    chatLastJson = "";
+    chatMessages = [];
+  }
+
+  function cleanupRankingUi() {
+    stopChatPolling();
+    const card = $("#rankHoverCard");
+    if (card) card.remove();
+  }
+
+  function rankHoverHtml(r) {
+    const avatar = r.foto
+      ? '<div class="rank-hover-avatar"><img src="' + escapeHtml(r.foto) + '" alt="Foto profil"></div>'
+      : '<div class="rank-hover-avatar">' + escapeHtml(initialsOf(r.nama)) + '</div>';
+    const desc = r.deskripsi
+      ? '<p class="rank-hover-desc">' + escapeHtml(r.deskripsi) + '</p>'
+      : '<p class="rank-hover-desc empty">Belum ada deskripsi profil.</p>';
+    return '<div class="rank-hover-head">' + avatar +
+      '<div><div class="rank-hover-name">' + escapeHtml(r.nama || "-") + '</div>' +
+      '<div class="rank-hover-email">' + escapeHtml(r.email || "-") + '</div>' +
+      '<span class="badge rank-hover-role">' + escapeHtml(r.role || "Siswa") + '</span></div></div>' +
+      desc +
+      '<div class="rank-hover-stats">' +
+        '<div class="rank-hover-stat"><strong>#' + r.rank + '</strong><span>Peringkat</span></div>' +
+        '<div class="rank-hover-stat"><strong>' + r.pct + '%</strong><span>Progres</span></div>' +
+        '<div class="rank-hover-stat"><strong>' + r.rubric + '/24</strong><span>Rubrik</span></div>' +
+      '</div>' +
+      '<div class="rank-hover-progress">' +
+        '<div class="rank-hover-progress-label"><span>Progress belajar</span><span>' + r.done + '/' + r.total + ' item</span></div>' +
+        '<span class="mini-progress"><span class="mini-progress-fill" style="width:' + r.pct + '%"></span></span>' +
+      '</div>';
+  }
+
+  function initRankingHover(ranking) {
+    const old = $("#rankHoverCard");
+    if (old) old.remove();
+    const card = document.createElement("div");
+    card.className = "rank-hover-card";
+    card.id = "rankHoverCard";
+    document.body.appendChild(card);
+    let hideTimer = null;
+    function show(index, anchor) {
+      const r = ranking[index];
+      if (!r) return;
+      clearTimeout(hideTimer);
+      card.innerHTML = rankHoverHtml(r);
+      card.classList.add("show");
+      const rect = anchor.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      let left = rect.left;
+      if (left + cardRect.width > window.innerWidth - 12) left = window.innerWidth - cardRect.width - 12;
+      if (left < 12) left = 12;
+      let top = rect.bottom + 8;
+      if (top + cardRect.height > window.innerHeight - 12) top = rect.top - cardRect.height - 8;
+      if (top < 12) top = 12;
+      card.style.left = left + "px";
+      card.style.top = top + "px";
+    }
+    function hide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { card.classList.remove("show"); }, 120);
+    }
+    $$(".ranking-table tbody tr").forEach(function (row) {
+      const index = Number(row.dataset.rankIndex);
+      const btn = $(".rank-name-btn", row);
+      row.addEventListener("mouseenter", function () { show(index, btn || row); });
+      row.addEventListener("mouseleave", hide);
+      if (btn) {
+        btn.addEventListener("focus", function () { show(index, btn); });
+        btn.addEventListener("blur", hide);
+      }
+    });
+    card.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+    card.addEventListener("mouseleave", hide);
+  }
+
+  function renderChatMessages(messages, forceScroll) {
+    const list = $("#chatList");
+    if (!list) return;
+    const json = JSON.stringify(messages);
+    if (!forceScroll && json === chatLastJson) return;
+    chatLastJson = json;
+    const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
+    if (!messages.length) {
+      list.innerHTML = '<div class="chat-empty">Belum ada pesan. Mulai percakapan!</div>';
+      return;
+    }
+    let html = "";
+    messages.forEach(function (m) {
+      const deleted = !!m.deleted;
+      const avatar = deleted
+        ? '<div class="chat-msg-avatar deleted">' + ICONS.user + '</div>'
+        : (m.foto
+          ? '<div class="chat-msg-avatar"><img src="' + escapeHtml(m.foto) + '" alt="Foto profil"></div>'
+          : '<div class="chat-msg-avatar">' + escapeHtml(initialsOf(m.nama)) + '</div>');
+      const roleCls = m.role === "Guru" ? " guru" : "";
+      html += '<div class="chat-msg' + (m.isMe ? " is-me" : "") + (deleted ? " deleted" : "") + '">' +
+        avatar +
+        '<div class="chat-msg-body">' +
+          '<div class="chat-msg-meta">' +
+            '<strong>' + escapeHtml(m.nama || "Deleted Account") + '</strong>' +
+            '<span class="chat-msg-role' + roleCls + '">' + escapeHtml(m.role || "-") + '</span>' +
+            '<span class="chat-msg-time">' + escapeHtml(formatTime(m.waktu)) + '</span>' +
+          '</div>' +
+          '<div class="chat-msg-bubble"><div class="chat-md">' + renderMarkdown(m.pesan || "") + '</div></div>' +
+        '</div>' +
+      '</div>';
+    });
+    list.innerHTML = html;
+    if (forceScroll || nearBottom) list.scrollTop = list.scrollHeight;
+  }
+
+  function buildChatUI(role) {
+    const area = $("#chatArea");
+    if (!area) return;
+    area.innerHTML =
+      '<div class="chat-list" id="chatList"><div class="chat-empty">Belum ada pesan. Mulai percakapan!</div></div>' +
+      '<div class="chat-composer">' +
+        '<div class="chat-editor-wrap">' +
+          '<div class="chat-editor-backdrop" id="chatBackdrop" aria-hidden="true"></div>' +
+          '<textarea class="chat-editor-input" id="chatInput" placeholder="Tulis pesan... (mendukung Markdown)" maxlength="1000"></textarea>' +
+        '</div>' +
+        '<div class="chat-composer-bar">' +
+          '<span class="chat-hint">Markdown: <code>**tebal**</code> <code>*miring*</code> <code>`kode`</code> <code># judul</code> <code>- list</code> <code>&gt; kutipan</code> · Enter kirim, Shift+Enter baris baru</span>' +
+          '<button type="button" class="btn btn-primary btn-sm chat-send" id="chatSend">' + ICONS.send + ' Kirim</button>' +
+        '</div>' +
+        '<div class="chat-preview" id="chatPreview" hidden>' +
+          '<div class="chat-preview-label">Preview Markdown</div>' +
+          '<div class="chat-md" id="chatPreviewBody"></div>' +
+        '</div>' +
+      '</div>';
+    const input = $("#chatInput");
+    const backdrop = $("#chatBackdrop");
+    const preview = $("#chatPreview");
+    function syncBackdrop() {
+      const val = input.value;
+      backdrop.innerHTML = highlightMarkdown(val) + (val.endsWith("\n") ? " " : "");
+      backdrop.scrollTop = input.scrollTop;
+    }
+    input.addEventListener("input", function () {
+      syncBackdrop();
+      preview.hidden = true;
+    });
+    input.addEventListener("scroll", function () { backdrop.scrollTop = input.scrollTop; });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        sendChatMessage(role);
+      }
+    });
+    $("#chatSend").addEventListener("click", function () { sendChatMessage(role); });
+    syncBackdrop();
+  }
+
+  function sendChatMessage(role) {
+    const input = $("#chatInput");
+    const sendBtn = $("#chatSend");
+    if (!input || !sendBtn) return;
+    const pesan = input.value.trim();
+    if (!pesan) { showToast("Tulis pesan terlebih dahulu."); return; }
+    if (pesan.length > 1000) { showToast("Pesan maksimal 1000 karakter."); return; }
+    sendBtn.disabled = true;
+    apiSendChat(currentToken, role, pesan)
+      .then(function (res) {
+        if (!res || !res.ok) {
+          if (res && res.locked) {
+            stopChatPolling();
+            const area = $("#chatArea");
+            if (area) {
+              area.innerHTML = '<div class="chat-locked">' + ICONS.lock +
+                '<div><strong>Public chat terkunci</strong>Selesaikan materi <strong>Intro</strong> terlebih dahulu (semua latihan dan checklist) untuk bisa ikut public chat.</div></div>';
+            }
+            return;
+          }
+          showToast((res && res.message) || "Gagal mengirim pesan.");
+          return;
+        }
+        input.value = "";
+        const backdrop = $("#chatBackdrop");
+        if (backdrop) backdrop.innerHTML = "";
+        const preview = $("#chatPreview");
+        const previewBody = $("#chatPreviewBody");
+        if (preview && previewBody) {
+          previewBody.innerHTML = renderMarkdown(pesan);
+          preview.hidden = false;
+        }
+        chatMessages = chatMessages.concat([res.message]);
+        renderChatMessages(chatMessages, true);
+      })
+      .catch(function (err) {
+        showToast(err.message || "Gagal mengirim pesan.");
+      })
+      .then(function () { sendBtn.disabled = false; });
+  }
+
+  function loadChat(role, initial) {
+    if (chatLoading) return;
+    const viewId = role === "teacher" ? "teacher-ranking" : "student-ranking";
+    if (currentId !== viewId) return;
+    chatLoading = true;
+    apiGetChat(currentToken, role)
+      .then(function (res) {
+        if (currentId !== viewId) return;
+        const area = $("#chatArea");
+        if (!area) return;
+        if (!res || !res.ok) {
+          if (initial) area.innerHTML = '<div class="auth-msg show error">' + escapeHtml((res && res.message) || "Gagal memuat chat.") + '</div>';
+          return;
+        }
+        if (res.locked) {
+          stopChatPolling();
+          area.innerHTML = '<div class="chat-locked">' + ICONS.lock +
+            '<div><strong>Public chat terkunci</strong>Selesaikan materi <strong>Intro</strong> terlebih dahulu (semua latihan dan checklist) untuk bisa ikut public chat.</div></div>';
+          return;
+        }
+        if (!$("#chatList")) buildChatUI(role);
+        chatMessages = res.messages || [];
+        renderChatMessages(chatMessages, initial);
+        if (!chatPollTimer) {
+          chatPollTimer = setInterval(function () { loadChat(role, false); }, 5000);
+        }
+      })
+      .catch(function (err) {
+        if (initial) {
+          const area = $("#chatArea");
+          if (area) area.innerHTML = '<div class="auth-msg show error">Gagal memuat chat: ' + escapeHtml(err.message || "") + '</div>';
+        }
+      })
+      .then(function () { chatLoading = false; });
+  }
+
+  function initChat(role) {
+    chatLastJson = "";
+    chatMessages = [];
+    loadChat(role, true);
+  }
 
   /* =========================================================
      RENDER: NAV
@@ -2166,6 +3136,7 @@ footer a { color: var(--brand-dark); }
      ========================================================= */
   function renderModule(id) {
     const content = $("#content");
+    cleanupRankingUi();
 
     if (currentRole === "teacher" && id.indexOf("teacher-") === 0) {
       renderTeacherView(id);
@@ -2383,6 +3354,7 @@ footer a { color: var(--brand-dark); }
      NAVIGATION
      ========================================================= */
   function selectModule(id) {
+    cleanupRankingUi();
     currentId = id;
     if (currentRole === "student" && id.indexOf("student-") !== 0) {
       state.lastModule = id;
@@ -2398,6 +3370,7 @@ footer a { color: var(--brand-dark); }
      AUTH (LOGIN / REGISTER)
      ========================================================= */
   let authRole = "student";
+  let regKelasDropdown = null;
 
   function setAuthMsg(text, type) {
     const el = $("#authMsg");
@@ -2419,7 +3392,7 @@ footer a { color: var(--brand-dark); }
     $("#regEmail").placeholder = isTeacher ? "guru@sekolah.id" : "nama@email.com";
     $("#regKelasField").hidden = isTeacher;
     $("#regAbsenField").hidden = isTeacher;
-    $("#regKelas").required = !isTeacher;
+    if (regKelasDropdown) regKelasDropdown.close();
     $("#regAbsen").required = !isTeacher;
     $("#regPasswordField").hidden = false;
     $("#regPassword").required = true;
@@ -2462,9 +3435,7 @@ footer a { color: var(--brand-dark); }
     } else {
       $("#userMeta").textContent = "Kelas " + (currentUser.kelas || "-") + " · Absen " + (currentUser.absen || "-");
     }
-    const initials = nama.trim().split(/\s+/).slice(0, 2)
-      .map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
-    $("#userAvatar").textContent = initials || "?";
+    $("#userAvatar").innerHTML = avatarInner(currentUser.foto, nama);
   }
 
   function saveSession(role, token) {
@@ -2511,8 +3482,9 @@ footer a { color: var(--brand-dark); }
     renderModule(currentId);
   }
 
-  function clearSession() {
-    flushSave();
+  function clearSession(skipFlush) {
+    if (!skipFlush) flushSave();
+    cleanupRankingUi();
     clearTimeout(saveTimer);
     clearTimeout(saveRetryTimer);
     clearTimeout(saveStatusTimer);
@@ -2625,11 +3597,15 @@ footer a { color: var(--brand-dark); }
       return;
     }
 
-    const kelas = $("#regKelas").value.trim();
+    const kelas = (regKelasDropdown ? regKelasDropdown.getValue() : $("#regKelas").value).trim();
     const absen = $("#regAbsen").value.trim();
     const password = $("#regPassword").value;
-    if (!email || !nama || !kelas || !absen || !password) {
+    if (!email || !nama || !absen || !password) {
       setAuthMsg("Semua data wajib diisi.", "error");
+      return;
+    }
+    if (!kelas) {
+      setAuthMsg("Kelas wajib dipilih.", "error");
       return;
     }
     if (password.length < 6) {
@@ -3053,9 +4029,11 @@ footer a { color: var(--brand-dark); }
   function renderRankingView(role) {
     const content = $("#content");
     const isTeacher = role === "teacher";
+    cleanupRankingUi();
     content.innerHTML = '<div class="card"><p><span class="spinner"></span>Memuat ranking...</p></div>';
     apiGetRanking(currentToken, role)
       .then(function (res) {
+        if (currentId !== (isTeacher ? "teacher-ranking" : "student-ranking")) return;
         if (!res || !res.ok) {
           content.innerHTML = '<div class="card"><div class="auth-msg show error">' + escapeHtml((res && res.message) || "Gagal memuat ranking.") + '</div></div>';
           return;
@@ -3065,8 +4043,8 @@ footer a { color: var(--brand-dark); }
         html += '<div class="module-head"><span class="badge">' + ICONS.trophy + ' Ranking</span></div>';
         html += '<h2 class="module-title">' + (isTeacher ? "Ranking Murid" : "Ranking Belajar") + '</h2>';
         html += '<p class="module-desc">' + (isTeacher
-          ? "Peringkat murid Anda berdasarkan progres belajar dan skor rubrik di Google Sheets."
-          : "Peringkat seluruh murid berdasarkan progres belajar dan skor rubrik di Google Sheets.") + '</p>';
+          ? "Peringkat murid Anda berdasarkan progres belajar dan skor rubrik di Google Sheets. Arahkan kursor ke nama untuk melihat profil."
+          : "Peringkat seluruh murid berdasarkan progres belajar dan skor rubrik di Google Sheets. Arahkan kursor ke nama untuk melihat profil.") + '</p>';
         if (!isTeacher && res.myRank) {
           html += '<div class="detail-grid"><div class="stat-box"><strong>#' + res.myRank + '</strong><span>Peringkat kamu</span></div>' +
             '<div class="stat-box"><strong>' + ranking.length + '</strong><span>Total murid</span></div></div>';
@@ -3077,11 +4055,11 @@ footer a { color: var(--brand-dark); }
           html += '<div class="table-wrap"><table class="dash-table ranking-table"><thead><tr>' +
             '<th>#</th><th>Nama</th><th>Kelas</th><th>Absen</th><th>Progres</th><th>Rubrik</th><th>Terakhir Update</th>' +
             '</tr></thead><tbody>';
-          ranking.forEach(function (r) {
+          ranking.forEach(function (r, idx) {
             const cls = (r.isMe ? " is-me" : "") + (r.rank <= 3 ? " top-" + r.rank : "");
-            html += '<tr class="' + cls.trim() + '">' +
+            html += '<tr class="' + cls.trim() + '" data-rank-index="' + idx + '">' +
               '<td><span class="rank-badge">' + r.rank + '</span></td>' +
-              '<td><strong>' + escapeHtml(r.nama || "-") + '</strong>' + (r.isMe ? ' <span class="badge">Kamu</span>' : '') + '</td>' +
+              '<td><button type="button" class="rank-name-btn">' + escapeHtml(r.nama || "-") + '</button>' + (r.isMe ? ' <span class="badge">Kamu</span>' : '') + '</td>' +
               '<td>' + escapeHtml(r.kelas || "-") + '</td>' +
               '<td>' + escapeHtml(r.absen || "-") + '</td>' +
               '<td><span class="mini-progress"><span class="mini-progress-fill" style="width:' + r.pct + '%"></span></span>' +
@@ -3093,9 +4071,22 @@ footer a { color: var(--brand-dark); }
           html += '</tbody></table></div>';
         }
         html += '</div>';
+
+        html += '<div class="card chat-panel">' +
+          '<div class="chat-head">' +
+            '<h3>' + ICONS.chat + ' Public Chat</h3>' +
+            '<span class="chat-retention">' + ICONS.clock + ' Riwayat chat dihapus otomatis setiap 30 hari</span>' +
+          '</div>' +
+          '<p class="module-desc">Semua siswa dan guru bisa ikut percakapan. Siswa perlu menyelesaikan materi <strong>Intro</strong> terlebih dahulu.</p>' +
+          '<div id="chatArea"><p><span class="spinner"></span>Memuat chat...</p></div>' +
+        '</div>';
+
         content.innerHTML = html;
+        initRankingHover(ranking);
+        initChat(role);
       })
       .catch(function (err) {
+        if (currentId !== (isTeacher ? "teacher-ranking" : "student-ranking")) return;
         content.innerHTML = '<div class="card"><div class="auth-msg show error">Gagal memuat ranking: ' + escapeHtml(err.message) + '</div></div>';
       });
   }
@@ -3104,60 +4095,147 @@ footer a { color: var(--brand-dark); }
     const content = $("#content");
     const isTeacher = role === "teacher";
     const user = currentUser || {};
+    let accFoto = user.foto || "";
+    let accKelasDropdown = null;
+
     let html = '<div class="card">';
     html += '<div class="module-head"><span class="badge">' + ICONS.user + ' Pengaturan Akun</span></div>';
     html += '<h2 class="module-title">Pengaturan Akun</h2>';
-    html += '<p class="module-desc">Ubah data akun dan password. Password disimpan sebagai hash terenkripsi di Google Sheets.</p>';
-    html += '<div class="account-grid">';
+    html += '<p class="module-desc">Kelola profil, foto, deskripsi, dan password akun. Password disimpan sebagai hash terenkripsi di Google Sheets.</p>';
 
-    html += '<div class="account-card">' +
-      '<h4>' + ICONS.user + ' Profil</h4>' +
+    html += '<div class="account-hero">' +
+      '<div class="account-avatar" id="accHeroAvatar">' + avatarInner(accFoto, user.nama || user.email) + '</div>' +
+      '<div class="account-hero-info">' +
+        '<h3 id="accHeroName">' + escapeHtml(user.nama || "-") + '</h3>' +
+        '<p id="accHeroEmail">' + escapeHtml(user.email || "-") + '</p>' +
+        '<div class="account-hero-badges" id="accHeroBadges">' + accountBadgesHtml(isTeacher, user) + '</div>' +
+      '</div>' +
+    '</div>';
+
+    html += '<div class="account-section">' +
+      '<div class="account-section-head">' + ICONS.user + '<h4>Profil Akun</h4></div>' +
+      '<p class="account-section-sub">Foto profil dan deskripsi akan tampil di ranking saat akun dihover.</p>' +
       '<form id="profileForm" class="auth-form">' +
-      '<div class="field"><label for="accEmail">Email / Username</label><input id="accEmail" type="text" value="' + escapeHtml(user.email || "") + '" readonly></div>' +
-      '<div class="field"><label for="accNama">Nama</label><input id="accNama" type="text" value="' + escapeHtml(user.nama || "") + '" required></div>' +
-      (isTeacher ? '' :
-        '<div class="field"><label for="accKelas">Kelas</label><input id="accKelas" type="text" value="' + escapeHtml(user.kelas || "") + '" required></div>' +
-        '<div class="field"><label for="accAbsen">Absen</label><input id="accAbsen" type="number" min="1" value="' + escapeHtml(user.absen || "") + '" required></div>') +
-      '<div class="auth-msg" id="profileMsg"></div>' +
-      '<button type="submit" class="btn btn-primary" id="profileSubmit">Simpan Profil</button>' +
-      '</form></div>';
+        '<div class="avatar-editor">' +
+          '<div class="avatar-preview" id="accAvatarPreview">' + avatarInner(accFoto, user.nama || user.email) + '</div>' +
+          '<div class="avatar-actions">' +
+            '<input type="file" id="accFotoFile" accept="image/*">' +
+            '<button type="button" class="btn btn-outline btn-sm" id="accFotoPick">' + ICONS.upload + ' Upload Foto</button>' +
+            '<button type="button" class="btn btn-outline btn-sm" id="accFotoRemove"' + (accFoto ? '' : ' hidden') + '>' + ICONS.trash + ' Hapus Foto</button>' +
+            '<span class="field-hint">JPG/PNG, otomatis dikompres.</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="account-form-grid">' +
+          '<div class="field"><label for="accEmail">Email / Username</label><input id="accEmail" type="text" value="' + escapeHtml(user.email || "") + '" readonly></div>' +
+          '<div class="field"><label for="accNama">Nama</label><input id="accNama" type="text" value="' + escapeHtml(user.nama || "") + '" required></div>' +
+          (isTeacher ? '' :
+            '<div class="field"><label for="accKelasBtn">Kelas</label><div id="accKelasSelect"></div><input id="accKelas" type="hidden" value="' + escapeHtml(user.kelas || "") + '"></div>' +
+            '<div class="field"><label for="accAbsen">Absen</label><input id="accAbsen" type="number" min="1" value="' + escapeHtml(user.absen || "") + '" required></div>') +
+          '<div class="field full"><label for="accDeskripsi">Deskripsi Profil</label>' +
+            '<textarea id="accDeskripsi" maxlength="300" placeholder="Ceritakan sedikit tentang dirimu...">' + escapeHtml(user.deskripsi || "") + '</textarea>' +
+            '<span class="field-hint"><span id="accDescCount">' + String((user.deskripsi || "").length) + '</span>/300 karakter</span></div>' +
+        '</div>' +
+        '<div class="auth-msg" id="profileMsg"></div>' +
+        '<div class="account-actions"><button type="submit" class="btn btn-primary" id="profileSubmit">' + ICONS.save + ' Simpan Profil</button></div>' +
+      '</form>' +
+    '</div>';
 
-    html += '<div class="account-card">' +
-      '<h4>' + ICONS.lock + ' Ubah Password</h4>' +
+    html += '<div class="account-section">' +
+      '<div class="account-section-head">' + ICONS.lock + '<h4>Ubah Password</h4></div>' +
+      '<p class="account-section-sub">Gunakan password yang kuat dan mudah kamu ingat.</p>' +
       '<form id="passwordForm" class="auth-form">' +
-      '<div class="field"><label for="accCurrentPassword">Password Saat Ini</label>' +
-      '<div class="password-wrap"><input id="accCurrentPassword" type="password" placeholder="Password saat ini" autocomplete="current-password">' +
-      '<button type="button" class="password-toggle" data-toggle-password="accCurrentPassword" aria-label="Tampilkan password" title="Tampilkan password"></button></div></div>' +
-      '<div class="field"><label for="accNewPassword">Password Baru</label>' +
-      '<div class="password-wrap"><input id="accNewPassword" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required>' +
-      '<button type="button" class="password-toggle" data-toggle-password="accNewPassword" aria-label="Tampilkan password" title="Tampilkan password"></button></div></div>' +
-      '<div class="field"><label for="accConfirmPassword">Konfirmasi Password Baru</label>' +
-      '<div class="password-wrap"><input id="accConfirmPassword" type="password" placeholder="Ulangi password baru" autocomplete="new-password" required>' +
-      '<button type="button" class="password-toggle" data-toggle-password="accConfirmPassword" aria-label="Tampilkan password" title="Tampilkan password"></button></div></div>' +
-      '<div class="auth-msg" id="passwordMsg"></div>' +
-      '<button type="submit" class="btn btn-primary" id="passwordSubmit">Ubah Password</button>' +
-      '</form></div>';
+        '<div class="account-form-grid">' +
+          passwordFieldHtml("accCurrentPassword", "Password Saat Ini", "Password saat ini", "current-password", false) +
+          passwordFieldHtml("accNewPassword", "Password Baru", "Minimal 6 karakter", "new-password", true) +
+          passwordFieldHtml("accConfirmPassword", "Konfirmasi Password Baru", "Ulangi password baru", "new-password", true) +
+        '</div>' +
+        '<div class="auth-msg" id="passwordMsg"></div>' +
+        '<div class="account-actions"><button type="submit" class="btn btn-primary" id="passwordSubmit">' + ICONS.key + ' Ubah Password</button></div>' +
+      '</form>' +
+    '</div>';
 
-    html += '</div></div>';
+    html += '<div class="danger-zone">' +
+      '<h4>' + ICONS.trash + ' Hapus Akun</h4>' +
+      '<p>Menghapus akun akan menghapus data akun dari Google Sheets secara permanen. Riwayat public chat tetap tersimpan dengan nama <strong>Deleted Account</strong>.</p>' +
+      '<button type="button" class="btn btn-danger-solid" id="accDeleteBtn">' + ICONS.trash + ' Hapus Akun</button>' +
+    '</div>';
+
+    html += '</div>';
     content.innerHTML = html;
     initPasswordToggles(content);
+
+    if (!isTeacher) {
+      accKelasDropdown = initClassDropdown($("#accKelasSelect"), CLASS_OPTIONS, user.kelas || "", function (v) {
+        $("#accKelas").value = v;
+      });
+    }
+
+    function updateAvatarPreview() {
+      const preview = $("#accAvatarPreview");
+      const hero = $("#accHeroAvatar");
+      const removeBtn = $("#accFotoRemove");
+      const inner = avatarInner(accFoto, $("#accNama").value.trim() || user.nama || user.email);
+      if (preview) preview.innerHTML = inner;
+      if (hero) hero.innerHTML = inner;
+      if (removeBtn) removeBtn.hidden = !accFoto;
+    }
+
+    function updateHero() {
+      const u = currentUser || {};
+      $("#accHeroName").textContent = u.nama || "-";
+      $("#accHeroEmail").textContent = u.email || "-";
+      $("#accHeroBadges").innerHTML = accountBadgesHtml(isTeacher, u);
+      updateAvatarPreview();
+    }
+
+    $("#accFotoPick").addEventListener("click", function () { $("#accFotoFile").click(); });
+    $("#accFotoFile").addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const msg = $("#profileMsg");
+      msg.className = "auth-msg";
+      compressImageFile(file)
+        .then(function (dataUrl) {
+          accFoto = dataUrl;
+          updateAvatarPreview();
+          showToast("Foto siap disimpan. Tekan Simpan Profil.");
+        })
+        .catch(function (err) {
+          msg.textContent = err.message || "Gagal memproses gambar.";
+          msg.className = "auth-msg show error";
+        })
+        .then(function () { $("#accFotoFile").value = ""; });
+    });
+    $("#accFotoRemove").addEventListener("click", function () {
+      accFoto = "";
+      updateAvatarPreview();
+    });
+    $("#accDeskripsi").addEventListener("input", function () {
+      $("#accDescCount").textContent = String(this.value.length);
+    });
 
     $("#profileForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const msg = $("#profileMsg");
       const btn = $("#profileSubmit");
       const nama = $("#accNama").value.trim();
-      const kelas = isTeacher ? "" : $("#accKelas").value.trim();
+      const kelas = isTeacher ? "" : (accKelasDropdown ? accKelasDropdown.getValue() : $("#accKelas").value).trim();
       const absen = isTeacher ? "" : $("#accAbsen").value.trim();
+      const deskripsi = $("#accDeskripsi").value.trim();
       msg.className = "auth-msg";
       if (!nama || (!isTeacher && (!kelas || !absen))) {
         msg.textContent = "Semua data wajib diisi.";
         msg.className = "auth-msg show error";
         return;
       }
+      if (deskripsi.length > 300) {
+        msg.textContent = "Deskripsi maksimal 300 karakter.";
+        msg.className = "auth-msg show error";
+        return;
+      }
       btn.disabled = true;
       btn.textContent = "Menyimpan...";
-      apiUpdateAccount(currentToken, role, { nama: nama, kelas: kelas, absen: absen })
+      apiUpdateAccount(currentToken, role, { nama: nama, kelas: kelas, absen: absen, foto: accFoto, deskripsi: deskripsi })
         .then(function (res) {
           if (!res || !res.ok) {
             msg.textContent = (res && res.message) || "Gagal menyimpan profil.";
@@ -3167,6 +4245,7 @@ footer a { color: var(--brand-dark); }
           if (isTeacher && res.teacher) currentUser = res.teacher;
           else if (res.student) currentUser = res.student;
           renderUserChip();
+          updateHero();
           msg.textContent = "Profil berhasil disimpan.";
           msg.className = "auth-msg show info";
           showToast("Profil berhasil disimpan.");
@@ -3177,7 +4256,7 @@ footer a { color: var(--brand-dark); }
         })
         .then(function () {
           btn.disabled = false;
-          btn.textContent = "Simpan Profil";
+          btn.innerHTML = ICONS.save + ' Simpan Profil';
         });
     });
 
@@ -3219,8 +4298,76 @@ footer a { color: var(--brand-dark); }
         })
         .then(function () {
           btn.disabled = false;
-          btn.textContent = "Ubah Password";
+          btn.innerHTML = ICONS.key + ' Ubah Password';
         });
+    });
+
+    $("#accDeleteBtn").addEventListener("click", function () {
+      openModal(
+        '<h3>' + ICONS.alert + ' Hapus Akun?</h3>' +
+        '<p class="modal-sub">Apakah Anda ingin menghapus akun <strong>' + escapeHtml(user.email || "") + '</strong>? Tindakan ini tidak dapat dibatalkan.</p>' +
+        '<div class="class-actions" style="margin-top:14px">' +
+          '<button type="button" class="btn btn-danger-solid" id="delConfirmYes">Ya, lanjutkan</button>' +
+          '<button type="button" class="btn btn-outline" id="delConfirmNo">Batal</button>' +
+        '</div>'
+      );
+      $("#delConfirmNo").addEventListener("click", closeModal);
+      $("#delConfirmYes").addEventListener("click", function () {
+        openModal(
+          '<h3>' + ICONS.trash + ' Konfirmasi Hapus Akun</h3>' +
+          '<p class="modal-sub">Ketik email akun Anda (<strong>' + escapeHtml(user.email || "") + '</strong>) untuk mengonfirmasi penghapusan.</p>' +
+          '<div class="delete-confirm-box">' +
+            '<div class="field"><label for="delEmailInput">Email Akun</label>' +
+            '<input id="delEmailInput" type="text" placeholder="' + escapeHtml(user.email || "") + '" autocomplete="off"></div>' +
+            '<div class="auth-msg" id="delMsg"></div>' +
+            '<div class="class-actions" style="margin-top:10px">' +
+              '<button type="button" class="btn btn-danger-solid" id="delSubmit" disabled>' + ICONS.trash + ' Hapus</button>' +
+              '<button type="button" class="btn btn-outline" id="delCancel">Batal</button>' +
+            '</div>' +
+          '</div>'
+        );
+        const input = $("#delEmailInput");
+        const submit = $("#delSubmit");
+        const msg = $("#delMsg");
+        const targetEmail = String(user.email || "").trim().toLowerCase();
+        function sync() {
+          submit.disabled = input.value.trim().toLowerCase() !== targetEmail || !targetEmail;
+        }
+        input.addEventListener("input", sync);
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (!submit.disabled) submit.click();
+          }
+        });
+        $("#delCancel").addEventListener("click", closeModal);
+        submit.addEventListener("click", function () {
+          if (submit.disabled) return;
+          submit.disabled = true;
+          submit.textContent = "Menghapus...";
+          msg.className = "auth-msg";
+          apiDeleteAccount(currentToken, role, input.value.trim())
+            .then(function (res) {
+              if (!res || !res.ok) {
+                msg.textContent = (res && res.message) || "Gagal menghapus akun.";
+                msg.className = "auth-msg show error";
+                submit.disabled = false;
+                submit.innerHTML = ICONS.trash + ' Hapus';
+                return;
+              }
+              closeModal();
+              clearSession(true);
+              showToast("Akun berhasil dihapus.");
+            })
+            .catch(function (err) {
+              msg.textContent = err.message || "Gagal menghapus akun.";
+              msg.className = "auth-msg show error";
+              submit.disabled = false;
+              submit.innerHTML = ICONS.trash + ' Hapus';
+            });
+        });
+        input.focus();
+      });
     });
   }
 
@@ -3401,6 +4548,14 @@ footer a { color: var(--brand-dark); }
       else if (currentRole === "student") selectModule("student-account");
     });
     initPasswordToggles(document);
+    regKelasDropdown = initClassDropdown($("#regKelasSelect"), CLASS_OPTIONS, $("#regKelas").value, function (v) {
+      $("#regKelas").value = v;
+    });
+    document.addEventListener("click", function (e) {
+      $$(".cselect.open").forEach(function (el) {
+        if (!el.contains(e.target)) el.classList.remove("open");
+      });
+    });
     $("#modal").addEventListener("click", function (e) {
       if (e.target === $("#modal")) closeModal();
     });
