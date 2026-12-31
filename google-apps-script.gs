@@ -14,7 +14,12 @@
  * - "Guru"      : Email | Nama | Password | Token | Dibuat | TerakhirLogin
  * - "Kelas"     : Id | Nama | Deskripsi | GuruEmail | Dibuat
  * - "Aktivitas" : Waktu | Email | Nama | GuruEmail | KelasId | Aksi | Detail
+ *
+ * Password disimpan sebagai hash SHA-256 bersalt (format: sha256$salt$hash).
+ * Hash lama tanpa salt tetap didukung dan otomatis di-upgrade saat login berhasil.
  */
+
+var API_VERSION = "2.0";
 
 var SHEET_SISWA = "Siswa";
 var SISWA_HEADERS = ["Email", "Nama", "Kelas", "Absen", "Progress", "TerakhirUpdate", "Password", "GuruEmail", "KelasId", "AktivitasTerakhir", "Token"];
@@ -73,6 +78,32 @@ function hash_(password) {
   return out;
 }
 
+function hashWithSalt_(password, salt) {
+  var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ":" + String(password || ""));
+  var out = "";
+  for (var i = 0; i < bytes.length; i++) {
+    var b = bytes[i] < 0 ? bytes[i] + 256 : bytes[i];
+    out += (b < 16 ? "0" : "") + b.toString(16);
+  }
+  return out;
+}
+
+function hashPassword_(password) {
+  var salt = Utilities.getUuid().replace(/-/g, "");
+  return "sha256$" + salt + "$" + hashWithSalt_(password, salt);
+}
+
+function verifyPassword_(password, stored) {
+  stored = String(stored || "");
+  if (!stored) return false;
+  if (stored.indexOf("sha256$") === 0) {
+    var parts = stored.split("$");
+    if (parts.length !== 3) return false;
+    return hashWithSalt_(password, parts[1]) === parts[2];
+  }
+  return hash_(password) === stored;
+}
+
 function newToken_() {
   return Utilities.getUuid().replace(/-/g, "");
 }
@@ -109,7 +140,8 @@ function studentPublic_(data) {
     kelas: String(data[2] || ""),
     absen: String(data[3] || ""),
     guruEmail: String(data[7] || ""),
-    kelasId: String(data[8] || "")
+    kelasId: String(data[8] || ""),
+    hasPassword: !!String(data[6] || "")
   };
 }
 
@@ -131,6 +163,7 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     var action = body.action;
     switch (action) {
+      case "ping": return json_({ ok: true, version: API_VERSION });
       case "get": return studentGet_(body);
       case "register": return studentRegister_(body);
       case "studentResume": return studentResume_(body);
@@ -147,6 +180,9 @@ function doPost(e) {
       case "deleteStudent": return deleteStudent_(body);
       case "getStudentDetail": return getStudentDetail_(body);
       case "listActivities": return listActivities_(body);
+      case "getRanking": return getRanking_(body);
+      case "updateAccount": return updateAccount_(body);
+      case "changePassword": return changePassword_(body);
       default: return json_({ ok: false, message: "Aksi tidak dikenal." });
     }
   } catch (err) {
@@ -166,8 +202,17 @@ function studentGet_(body) {
   if (row === -1) return json_({ found: false });
   var data = readRow_(sheet, row, SISWA_HEADERS.length);
   var stored = String(data[6] || "");
-  if (stored && hash_(body.password || "") !== stored) {
-    return json_({ ok: false, message: "Password salah." });
+  var password = String(body.password || "");
+  if (stored) {
+    if (!verifyPassword_(password, stored)) {
+      return json_({ ok: false, message: "Password salah." });
+    }
+    if (stored.indexOf("sha256$") !== 0) {
+      sheet.getRange(row, 7).setValue(hashPassword_(password));
+    }
+  } else if (password) {
+    // Akun lama tanpa password: password pertama yang dipakai saat login disimpan sebagai hash.
+    sheet.getRange(row, 7).setValue(hashPassword_(password));
   }
   var token = newToken_();
   sheet.getRange(row, 11).setValue(token);
@@ -187,20 +232,24 @@ function studentRegister_(body) {
   var nama = String(body.nama || "").trim();
   var kelas = String(body.kelas || "").trim();
   var absen = String(body.absen || "").trim();
+  var password = String(body.password || "");
   if (!email || !nama || !kelas || !absen) {
     return json_({ ok: false, message: "Email, nama, kelas, dan absen wajib diisi." });
+  }
+  if (!password || password.length < 6) {
+    return json_({ ok: false, message: "Password minimal 6 karakter." });
   }
   var sheet = getSheet_(SHEET_SISWA, SISWA_HEADERS);
   if (findRowByValue_(sheet, 1, email) !== -1) {
     return json_({ ok: false, message: "Email sudah terdaftar. Silakan gunakan menu Login." });
   }
   var token = newToken_();
-  sheet.appendRow([email, nama, kelas, absen, "", new Date(), "", "", "", "", token]);
+  sheet.appendRow([email, nama, kelas, absen, "", new Date(), hashPassword_(password), "", "", "", token]);
   logActivity_(email, nama, "", "", "Daftar", "Mendaftar akun mandiri");
   return json_({
     ok: true,
     token: token,
-    student: { email: email, nama: nama, kelas: kelas, absen: absen, guruEmail: "", kelasId: "" },
+    student: { email: email, nama: nama, kelas: kelas, absen: absen, guruEmail: "", kelasId: "", hasPassword: true },
     progress: null
   });
 }
@@ -255,7 +304,7 @@ function teacherRegister_(body) {
     return json_({ ok: false, message: "Email guru sudah terdaftar. Silakan login." });
   }
   var token = newToken_();
-  sheet.appendRow([email, nama, hash_(password), token, new Date(), new Date()]);
+  sheet.appendRow([email, nama, hashPassword_(password), token, new Date(), new Date()]);
   return json_({ ok: true, token: token, teacher: { email: email, nama: nama } });
 }
 
@@ -267,8 +316,12 @@ function teacherLogin_(body) {
   var row = findRowByValue_(sheet, 1, email);
   if (row === -1) return json_({ ok: false, message: "Email guru belum terdaftar." });
   var data = readRow_(sheet, row, GURU_HEADERS.length);
-  if (hash_(password) !== String(data[2] || "")) {
+  var stored = String(data[2] || "");
+  if (!verifyPassword_(password, stored)) {
     return json_({ ok: false, message: "Password salah." });
+  }
+  if (stored.indexOf("sha256$") !== 0) {
+    sheet.getRange(row, 3).setValue(hashPassword_(password));
   }
   var token = newToken_();
   sheet.getRange(row, 4).setValue(token);
@@ -289,7 +342,35 @@ function authTeacher_(body) {
   var row = findRowByValue_(sheet, 4, token);
   if (row === -1) return null;
   var data = readRow_(sheet, row, GURU_HEADERS.length);
-  return { sheet: sheet, row: row, email: normEmail_(data[0]), nama: String(data[1] || "") };
+  return { role: "teacher", sheet: sheet, row: row, email: normEmail_(data[0]), nama: String(data[1] || "") };
+}
+
+function authStudent_(body) {
+  var token = String(body.token || "");
+  if (!token) return null;
+  var sheet = getSheet_(SHEET_SISWA, SISWA_HEADERS);
+  var row = findRowByValue_(sheet, 11, token);
+  if (row === -1) return null;
+  var data = readRow_(sheet, row, SISWA_HEADERS.length);
+  return {
+    role: "student",
+    sheet: sheet,
+    row: row,
+    data: data,
+    email: String(data[0] || ""),
+    nama: String(data[1] || ""),
+    kelas: String(data[2] || ""),
+    absen: String(data[3] || ""),
+    guruEmail: String(data[7] || ""),
+    kelasId: String(data[8] || "")
+  };
+}
+
+function authByRole_(body) {
+  var role = String(body.role || "").toLowerCase();
+  if (role === "teacher") return authTeacher_(body);
+  if (role === "student") return authStudent_(body);
+  return authTeacher_(body) || authStudent_(body);
 }
 
 function listClasses_(body) {
@@ -391,7 +472,7 @@ function createStudent_(body) {
   if (!password) password = generatePassword_();
   if (password.length < 4) return json_({ ok: false, message: "Password minimal 4 karakter." });
 
-  sheet.appendRow([username, nama, kelas.nama, absen, "", new Date(), hash_(password), t.email, kelasId, "", ""]);
+  sheet.appendRow([username, nama, kelas.nama, absen, "", new Date(), hashPassword_(password), t.email, kelasId, "", ""]);
   logActivity_(username, nama, t.email, kelasId, "Akun dibuat", "Akun murid dibuat oleh guru " + t.nama);
   return json_({
     ok: true,
@@ -434,7 +515,7 @@ function resetStudentPassword_(body) {
   var data = readRow_(sheet, row, SISWA_HEADERS.length);
   if (normEmail_(data[7]) !== t.email) return json_({ ok: false, message: "Murid ini bukan milik Anda." });
   var password = generatePassword_();
-  sheet.getRange(row, 7).setValue(hash_(password));
+  sheet.getRange(row, 7).setValue(hashPassword_(password));
   sheet.getRange(row, 11).setValue("");
   logActivity_(data[0], data[1], t.email, data[8], "Password direset", "Password direset oleh guru");
   return json_({ ok: true, password: password, nama: String(data[1] || ""), kelas: String(data[2] || "") });
@@ -515,4 +596,146 @@ function listActivities_(body) {
   if (limit > 500) limit = 500;
   var activities = readActivities_(t.email, String(body.kelasId || ""), normEmail_(body.email), limit);
   return json_({ ok: true, activities: activities });
+}
+
+/* =========================================================
+   RANKING & PENGATURAN AKUN
+   ========================================================= */
+
+function progressScore_(raw) {
+  var p = parseProgress_(raw);
+  if (!p || !p.progress || typeof p.progress !== "object") {
+    return { done: 0, total: 0, pct: 0 };
+  }
+  var done = 0;
+  var total = 0;
+  Object.keys(p.progress).forEach(function (key) {
+    var mp = p.progress[key];
+    if (!mp) return;
+    ["exercises", "checklist", "practice"].forEach(function (kind) {
+      var arr = mp[kind];
+      if (Array.isArray(arr)) {
+        total += arr.length;
+        done += arr.filter(Boolean).length;
+      }
+    });
+    if (Array.isArray(mp.literacy)) {
+      total += mp.literacy.length;
+      done += mp.literacy.filter(function (v) { return v !== null && v !== undefined; }).length;
+    }
+  });
+  return { done: done, total: total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+function rubricScore_(raw) {
+  var p = parseProgress_(raw);
+  if (!p || !p.rubric || typeof p.rubric !== "object") return 0;
+  var total = 0;
+  Object.keys(p.rubric).forEach(function (key) {
+    var v = Number(p.rubric[key]);
+    if (v >= 1 && v <= 4) total += v;
+  });
+  return total;
+}
+
+function getRanking_(body) {
+  var auth = authByRole_(body);
+  if (!auth) return json_({ ok: false, message: "Sesi tidak valid. Silakan login ulang." });
+  var sheet = getSheet_(SHEET_SISWA, SISWA_HEADERS);
+  var last = sheet.getLastRow();
+  var rows = last > 1 ? sheet.getRange(2, 1, last - 1, SISWA_HEADERS.length).getValues() : [];
+  var isTeacher = auth.role === "teacher";
+  var list = [];
+  var maxTotal = 0;
+  rows.forEach(function (r) {
+    if (isTeacher && normEmail_(r[7]) !== auth.email) return;
+    var score = progressScore_(r[4]);
+    if (score.total > maxTotal) maxTotal = score.total;
+    list.push({
+      email: String(r[0] || ""),
+      nama: String(r[1] || ""),
+      kelas: String(r[2] || ""),
+      absen: String(r[3] || ""),
+      done: score.done,
+      total: score.total,
+      rubric: rubricScore_(r[4]),
+      terakhirUpdate: r[5] || "",
+      isMe: !isTeacher && normEmail_(r[0]) === normEmail_(auth.email)
+    });
+  });
+  list.forEach(function (item) {
+    item.pct = maxTotal ? Math.round((item.done / maxTotal) * 100) : 0;
+  });
+  list.sort(function (a, b) {
+    if (b.pct !== a.pct) return b.pct - a.pct;
+    if (b.done !== a.done) return b.done - a.done;
+    if (b.rubric !== a.rubric) return b.rubric - a.rubric;
+    return a.nama.localeCompare(b.nama, "id");
+  });
+  var ranking = list.map(function (item, i) {
+    var out = {
+      rank: i + 1,
+      nama: item.nama,
+      kelas: item.kelas,
+      absen: item.absen,
+      pct: item.pct,
+      done: item.done,
+      total: maxTotal,
+      rubric: item.rubric,
+      terakhirUpdate: item.terakhirUpdate,
+      isMe: item.isMe
+    };
+    if (isTeacher) out.email = item.email;
+    return out;
+  });
+  var myRank = null;
+  if (!isTeacher) {
+    for (var i = 0; i < ranking.length; i++) {
+      if (ranking[i].isMe) { myRank = ranking[i].rank; break; }
+    }
+  }
+  return json_({ ok: true, role: auth.role, ranking: ranking, myRank: myRank });
+}
+
+function updateAccount_(body) {
+  var auth = authByRole_(body);
+  if (!auth) return json_({ ok: false, message: "Sesi tidak valid. Silakan login ulang." });
+  var nama = String(body.nama || "").trim();
+  if (!nama) return json_({ ok: false, message: "Nama wajib diisi." });
+
+  if (auth.role === "teacher") {
+    auth.sheet.getRange(auth.row, 2).setValue(nama);
+    return json_({ ok: true, teacher: { email: auth.email, nama: nama } });
+  }
+
+  var kelas = String(body.kelas || "").trim();
+  var absen = String(body.absen || "").trim();
+  if (!kelas || !absen) {
+    return json_({ ok: false, message: "Nama, kelas, dan absen wajib diisi." });
+  }
+  auth.sheet.getRange(auth.row, 2).setValue(nama);
+  auth.sheet.getRange(auth.row, 3).setValue(kelas);
+  auth.sheet.getRange(auth.row, 4).setValue(absen);
+  var data = readRow_(auth.sheet, auth.row, SISWA_HEADERS.length);
+  return json_({ ok: true, student: studentPublic_(data) });
+}
+
+function changePassword_(body) {
+  var auth = authByRole_(body);
+  if (!auth) return json_({ ok: false, message: "Sesi tidak valid. Silakan login ulang." });
+  var currentPassword = String(body.currentPassword || "");
+  var newPassword = String(body.newPassword || "");
+  if (!newPassword || newPassword.length < 6) {
+    return json_({ ok: false, message: "Password baru minimal 6 karakter." });
+  }
+  var passwordCol = auth.role === "teacher" ? 3 : 7;
+  var stored = String(readRow_(auth.sheet, auth.row, auth.role === "teacher" ? GURU_HEADERS.length : SISWA_HEADERS.length)[passwordCol - 1] || "");
+  if (stored && !verifyPassword_(currentPassword, stored)) {
+    return json_({ ok: false, message: "Password saat ini salah." });
+  }
+  auth.sheet.getRange(auth.row, passwordCol).setValue(hashPassword_(newPassword));
+  if (auth.role === "student") {
+    logActivity_(auth.email, auth.nama, auth.guruEmail, auth.kelasId, "Password diubah", "Password akun diubah sendiri");
+  }
+  return json_({ ok: true, message: "Password berhasil diubah." });
 }
