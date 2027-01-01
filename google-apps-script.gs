@@ -12,7 +12,7 @@
  * Sheet yang dibuat otomatis:
  * - "Siswa"     : Email | Nama | Kelas | Absen | Progress | TerakhirUpdate | Password | GuruEmail | KelasId | AktivitasTerakhir | Token | Foto | Deskripsi
  * - "Guru"      : Email | Nama | Password | Token | Dibuat | TerakhirLogin | Foto | Deskripsi
- * - "Kelas"     : Id | Nama | Deskripsi | GuruEmail | Dibuat
+ * - "Kelas"     : Id | Nama | Deskripsi | GuruEmail | Dibuat | Kelas
  * - "Aktivitas" : Waktu | Email | Nama | GuruEmail | KelasId | Aksi | Detail
  * - "Chat"      : Waktu | Email | Nama | Role | Pesan (riwayat otomatis dihapus setelah 30 hari)
  *
@@ -20,7 +20,7 @@
  * Hash lama tanpa salt tetap didukung dan otomatis di-upgrade saat login berhasil.
  */
 
-var API_VERSION = "2.1";
+var API_VERSION = "2.2";
 
 var SHEET_SISWA = "Siswa";
 var SISWA_HEADERS = ["Email", "Nama", "Kelas", "Absen", "Progress", "TerakhirUpdate", "Password", "GuruEmail", "KelasId", "AktivitasTerakhir", "Token", "Foto", "Deskripsi"];
@@ -29,7 +29,8 @@ var SHEET_GURU = "Guru";
 var GURU_HEADERS = ["Email", "Nama", "Password", "Token", "Dibuat", "TerakhirLogin", "Foto", "Deskripsi"];
 
 var SHEET_KELAS = "Kelas";
-var KELAS_HEADERS = ["Id", "Nama", "Deskripsi", "GuruEmail", "Dibuat"];
+var KELAS_HEADERS = ["Id", "Nama", "Deskripsi", "GuruEmail", "Dibuat", "Kelas"];
+var CLASS_OPTIONS = ["7A", "7B", "8A", "8B", "9A", "9B", "9C", "9D", "9E", "9F", "9G", "9H", "9I", "9J", "9K"];
 
 var SHEET_AKTIVITAS = "Aktivitas";
 var AKTIVITAS_HEADERS = ["Waktu", "Email", "Nama", "GuruEmail", "KelasId", "Aksi", "Detail"];
@@ -422,6 +423,7 @@ function listClasses_(body) {
       id: id,
       nama: String(r[1] || ""),
       deskripsi: String(r[2] || ""),
+      kelas: String(r[5] || ""),
       dibuat: r[4] || "",
       jumlahMurid: counts[id] || 0
     });
@@ -434,11 +436,14 @@ function createClass_(body) {
   if (!t) return json_({ ok: false, message: "Sesi guru tidak valid." });
   var nama = String(body.nama || "").trim();
   var deskripsi = String(body.deskripsi || "").trim();
+  var kelas = String(body.kelas || "").trim().toUpperCase();
   if (!nama) return json_({ ok: false, message: "Nama kelas wajib diisi." });
+  if (!kelas) return json_({ ok: false, message: "Kelas wajib dipilih." });
+  if (CLASS_OPTIONS.indexOf(kelas) === -1) return json_({ ok: false, message: "Kelas tidak valid." });
   var sheet = getSheet_(SHEET_KELAS, KELAS_HEADERS);
   var id = "K" + newToken_().slice(0, 8);
-  sheet.appendRow([id, nama, deskripsi, t.email, new Date()]);
-  return json_({ ok: true, kelas: { id: id, nama: nama, deskripsi: deskripsi, jumlahMurid: 0 } });
+  sheet.appendRow([id, nama, deskripsi, t.email, new Date(), kelas]);
+  return json_({ ok: true, kelas: { id: id, nama: nama, deskripsi: deskripsi, kelas: kelas, jumlahMurid: 0 } });
 }
 
 function findClass_(guruEmail, kelasId) {
@@ -448,7 +453,7 @@ function findClass_(guruEmail, kelasId) {
   var rows = sheet.getRange(2, 1, last - 1, KELAS_HEADERS.length).getValues();
   for (var i = 0; i < rows.length; i++) {
     if (String(rows[i][0]) === String(kelasId) && normEmail_(rows[i][3]) === guruEmail) {
-      return { id: String(rows[i][0]), nama: String(rows[i][1] || ""), deskripsi: String(rows[i][2] || "") };
+      return { id: String(rows[i][0]), nama: String(rows[i][1] || ""), deskripsi: String(rows[i][2] || ""), kelas: String(rows[i][5] || "") };
     }
   }
   return null;
@@ -495,11 +500,12 @@ function createStudent_(body) {
   if (!password) password = generatePassword_();
   if (password.length < 4) return json_({ ok: false, message: "Password minimal 4 karakter." });
 
-  sheet.appendRow([username, nama, kelas.nama, absen, "", new Date(), hashPassword_(password), t.email, kelasId, "", "", "", ""]);
+  var kelasLabel = kelas.kelas || kelas.nama;
+  sheet.appendRow([username, nama, kelasLabel, absen, "", new Date(), hashPassword_(password), t.email, kelasId, "", "", "", ""]);
   logActivity_(username, nama, t.email, kelasId, "Akun dibuat", "Akun murid dibuat oleh guru " + t.nama);
   return json_({
     ok: true,
-    student: { email: username, nama: nama, kelas: kelas.nama, absen: absen, password: password, kelasId: kelasId }
+    student: { email: username, nama: nama, kelas: kelasLabel, absen: absen, password: password, kelasId: kelasId }
   });
 }
 
@@ -522,7 +528,9 @@ function listStudents_(body) {
       progress: parseProgress_(r[4]),
       terakhirUpdate: r[5] || "",
       kelasId: String(r[8] || ""),
-      aktivitasTerakhir: r[9] || ""
+      aktivitasTerakhir: r[9] || "",
+      foto: String(r[11] || ""),
+      deskripsi: String(r[12] || "")
     });
   });
   return json_({ ok: true, students: students });
@@ -677,6 +685,7 @@ function getRanking_(body) {
     list.push({
       email: String(r[0] || ""),
       nama: String(r[1] || ""),
+      role: "Siswa",
       kelas: String(r[2] || ""),
       absen: String(r[3] || ""),
       done: score.done,
@@ -697,12 +706,38 @@ function getRanking_(body) {
     if (b.rubric !== a.rubric) return b.rubric - a.rubric;
     return a.nama.localeCompare(b.nama, "id");
   });
-  var ranking = list.map(function (item, i) {
+
+  var guruSheet = getSheet_(SHEET_GURU, GURU_HEADERS);
+  var guruLast = guruSheet.getLastRow();
+  var guruRows = guruLast > 1 ? guruSheet.getRange(2, 1, guruLast - 1, GURU_HEADERS.length).getValues() : [];
+  var teachers = [];
+  guruRows.forEach(function (r) {
+    var email = String(r[0] || "");
+    if (!email) return;
+    teachers.push({
+      email: email,
+      nama: String(r[1] || ""),
+      role: "Guru",
+      kelas: "",
+      absen: "",
+      done: 0,
+      total: maxTotal,
+      rubric: 0,
+      pct: 0,
+      terakhirUpdate: r[5] || "",
+      foto: String(r[6] || ""),
+      deskripsi: String(r[7] || ""),
+      isMe: isTeacher && normEmail_(email) === normEmail_(auth.email)
+    });
+  });
+  teachers.sort(function (a, b) { return a.nama.localeCompare(b.nama, "id"); });
+
+  var ranking = list.concat(teachers).map(function (item, i) {
     return {
       rank: i + 1,
       nama: item.nama,
       email: item.email,
-      role: "Siswa",
+      role: item.role,
       kelas: item.kelas,
       absen: item.absen,
       pct: item.pct,

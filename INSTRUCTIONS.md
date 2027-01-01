@@ -21,10 +21,10 @@ Siswa buka index.html
         └─ Tab "Guru"
               ├─ Register (email, nama, password, tombol mata)
               └─ Login  →  Dashboard Guru
-                            ├─ Kelas Saya (buat kelas)
-                            ├─ Murid Saya (buat akun murid, reset password, hapus)
+                            ├─ Kelas Saya (buat kelas + pilih kelas 7A–9K)
+                            ├─ Murid Saya (pilih kelas, filter nama/email, tambah murid lewat tombol +)
                             ├─ Aktivitas Murid (rekaman aktivitas belajar)
-                            ├─ Ranking Murid (peringkat murid dari Google Sheets)
+                            ├─ Ranking (peringkat murid dan guru dari Google Sheets)
                             └─ Pengaturan Akun (ubah nama, ganti password)
                     │
                     ▼
@@ -135,6 +135,7 @@ Semua sheet dibuat otomatis saat pertama kali dipakai.
 | C — `Deskripsi` | Deskripsi kelas |
 | D — `GuruEmail` | Email guru pemilik kelas |
 | E — `Dibuat` | Waktu pembuatan kelas |
+| F — `Kelas` | Tingkat kelas (7A, 7B, 8A, 8B, 9A–9K) |
 
 ### `Aktivitas`
 
@@ -203,10 +204,10 @@ Anda juga bisa menambah baris langsung di spreadsheet (cukup isi kolom A–D). S
 1. Pilih tab **Guru**, lalu **Register** (email, nama, password min. 6 karakter) atau **Login**. Kolom password memiliki tombol mata untuk melihat/menyembunyikan password.
 2. Setelah masuk, guru melihat menu:
    - **Dashboard Guru** — ringkasan jumlah kelas, murid, dan aktivitas terbaru.
-   - **Kelas Saya** — membuat kelas baru dan melihat daftar kelas.
-   - **Murid Saya** — membuat akun murid (username & password dibuat otomatis), melihat progres, detail, reset password, dan menghapus murid.
+   - **Kelas Saya** — membuat kelas baru (nama, pilihan kelas 7A–9K, deskripsi) dan melihat daftar kelas.
+   - **Murid Saya** — pilih kelas lewat dropdown, filter nama/email, lalu lihat daftar murid dalam kotak (foto profil, nama, kelas, deskripsi, role). Tombol biru **+** di kanan daftar untuk menambah murid ke kelas tersebut. Klik kartu murid untuk detail progres, reset password, atau hapus murid.
    - **Aktivitas Murid** — rekaman aktivitas belajar seluruh murid, bisa difilter per kelas.
-   - **Ranking Murid** — peringkat murid milik guru berdasarkan progres dan rubrik dari Google Sheets.
+   - **Ranking** — peringkat murid milik guru dan seluruh guru berdasarkan progres dan rubrik dari Google Sheets. Arahkan kursor ke nama untuk melihat kartu profil (foto, nama, email, role, deskripsi, progres).
    - **Pengaturan Akun** — ubah foto profil, nama, deskripsi profil, dan ganti password. Tersedia tombol merah **Hapus Akun** dengan konfirmasi email.
    - **Materi (lihat)** — guru dapat melihat materi dalam mode baca saja.
 3. Akun murid yang dibuat guru langsung bisa dipakai login di tab **Murid** menggunakan username dan password yang ditampilkan.
